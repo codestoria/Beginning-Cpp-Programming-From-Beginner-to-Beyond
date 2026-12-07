@@ -3,7 +3,7 @@
 ## Table of Contents
 
 1. [Why Iterators Exist](#1-why-iterators-exist)
-    - [The $M \times N$ Engineering Problem](#the-m-times-n-engineering-problem)
+    - [The M × N Engineering Problem](#the-m-times-n-engineering-problem)
 2. [Half-Open Ranges `[begin, end)` & Iterator Variants](#2-half-open-ranges-begin-end--iterator-variants)
     - [Why Half-Open Ranges `[begin, end)`?](#why-half-open-ranges-begin-end)
     - [Standard, Const, and Reverse Iterators](#standard-const-and-reverse-iterators)
