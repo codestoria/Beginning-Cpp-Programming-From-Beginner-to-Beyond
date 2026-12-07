@@ -7,7 +7,7 @@
     - [Value Semantics & Automatic RAII Cleanup](#value-semantics--automatic-raii-cleanup)
 3. [Sequence Containers (Order-Preserving)](#3-sequence-containers-order-preserving)
     - [3.1 `std::vector` (Dynamic Contiguous Array)](#31-stdvector-dynamic-contiguous-array)
-        - [Why `size()` Differs from `capacity()` (Amortized $O(1)$ Growth)](#why-size-differs-from-capacity-amortized-o1-growth)
+        - [Why `size()` Differs from `capacity()` (Amortized O(1) Growth)](#why-size-differs-from-capacity-amortized-o1-growth)
         - [Performance Profile & Key Operations](#performance-profile--key-operations)
     - [3.2 `std::deque` (Double-Ended Queue)](#32-stddeque-double-ended-queue)
         - [The Motivation](#the-motivation)
@@ -49,7 +49,7 @@ Because the STL is built around uniform interfaces, most containers share a cons
 
 - **Capacity Queries:**
   - `.size()` returns the number of elements currently stored.
-  - `.empty()` returns `true` if the container holds zero elements. *(Best practice: Always prefer `.empty()` over `.size() == 0`, as `.empty()` is guaranteed $O(1)$ across every standard container.)*
+  - `.empty()` returns `true` if the container holds zero elements. *(Best practice: Always prefer `.empty()` over `.size() == 0`, as `.empty()` is guaranteed O(1) across every standard container.)*
 - **Modifiers:**
   - `.insert(...)` and `.erase(...)` add or remove elements.
   - `.clear()` destroys all elements, leaving `.size() == 0`.
