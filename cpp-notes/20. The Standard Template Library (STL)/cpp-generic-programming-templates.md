@@ -101,8 +101,6 @@ int result = 100 / SQUARE(2 + 3);
 // Blindly expands to: 100 / 2 + 3 * 2 + 3
 // Evaluates as: (100 / 2) + (3 * 2) + 3 = 59 (Expected: 4!)
 ```
-
-
 3. **Multiple Evaluation Side Effects:** Calling `MAX(++x, ++y)` expands to `((++x) > (++y) ? (++x) : (++y))`. Whichever variable is larger gets evaluated — and therefore incremented — **twice**, corrupting program state.
 
 ### When Are Macros Acceptable Today?
