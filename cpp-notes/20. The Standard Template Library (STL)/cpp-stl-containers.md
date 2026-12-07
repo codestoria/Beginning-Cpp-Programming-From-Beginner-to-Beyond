@@ -203,7 +203,7 @@ While sequence containers locate elements by *position*, associative containers 
 A `std::set` stores a collection of **unique, sorted keys** (the element itself is the key).
 
 - **Automatic Deduplication:** Inserting an existing key is a no-op. `.insert(val)` returns a `std::pair<iterator, bool>`, where `.second` is `true` if insertion succeeded and `false` if the key already existed.
-- **Logarithmic Lookup** ($O(\log n)$): Always prefer the member function `my_set.find(key)` over the generic `std::find()`. The member function walks the binary tree in $O(\log n)$ steps, whereas generic `std::find()` performs a linear $O(n)$ scan.
+- **Logarithmic Lookup**: Always prefer the member function `my_set.find(key)` over the generic `std::find()`. The member function walks the binary tree in $O(\log n)$ steps, whereas generic `std::find()` performs a linear $O(n)$ scan.
 - **Read-Only Keys:** Elements in a `std::set` are immutable (`const`). Modifying a key in-place could violate the binary search tree's sorted invariant; instead, erase the old value and insert the updated one.
 
 **`std::multiset`** behaves identically to `std::set`, except it **permits duplicate keys**. Calling `.count(key)` returns the exact number of matching elements.
