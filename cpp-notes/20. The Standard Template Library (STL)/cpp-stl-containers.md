@@ -173,9 +173,9 @@ If an application frequently inserts or removes items in the **middle** of a lar
 
 Each node stores a value alongside two pointers: `prev` and `next`.
 
-- **Insert/Erase Anywhere ($O(1)$):** Given an iterator to a position, inserting or erasing only rewires adjacent pointers — no elements ever move in memory.
+- **Insert/Erase Anywhere (O(1)):** Given an iterator to a position, inserting or erasing only rewires adjacent pointers — no elements ever move in memory.
 - **Strong Iterator Stability:** Inserting or erasing elements **never invalidates** iterators or references to other elements (only iterators pointing directly to an erased node become invalid).
-- **No Random Access ($O(n)$ traversal):** Because nodes are scattered across the heap, `[]` and `.at()` do not exist. Reaching the $k$-th element requires walking $k$ pointers sequentially.
+- **No Random Access (O(n) traversal):** Because nodes are scattered across the heap, `[]` and `.at()` do not exist. Reaching the $k$-th element requires walking $k$ pointers sequentially.
 - **Memory & Cache Trade-off:** Every node incurs two pointers of memory overhead (16 bytes on 64-bit systems), and non-contiguous memory causes frequent CPU cache misses — meaning iterating over a `std::list` is noticeably slower than iterating over a `std::vector`.
 - **Member Sort:** Always call `my_list.sort()` instead of `std::sort()`, because `std::sort()` requires random-access iterators.
 
@@ -194,7 +194,7 @@ A minimal linked list designed for strict memory constraints, where each node st
 While sequence containers locate elements by *position*, associative containers organize and retrieve elements by **key**. Internally, `std::set` and `std::map` are almost always implemented as **Red-Black Trees** (self-balancing binary search trees), guaranteeing **$O(\log n)$** search, insertion, and deletion.
 
 > **Key Ordering Requirement:** Because balanced search trees keep keys sorted automatically, they compare keys using `operator<` by default. If you use a custom `struct` or `class` as a key, you must either overload `operator<` for that type or supply a custom comparator.
-> *(Note: C++11 also provides `std::unordered_set` and `std::unordered_map`, which use hash tables to achieve **$O(1)$ average** lookup without maintaining sorted order.)*
+> *(Note: C++11 also provides `std::unordered_set` and `std::unordered_map`, which use hash tables to achieve **O(1) average** lookup without maintaining sorted order.)*
 
 ### 4.1 `std::set` & `std::multiset`
 
@@ -203,7 +203,7 @@ While sequence containers locate elements by *position*, associative containers 
 A `std::set` stores a collection of **unique, sorted keys** (the element itself is the key).
 
 - **Automatic Deduplication:** Inserting an existing key is a no-op. `.insert(val)` returns a `std::pair<iterator, bool>`, where `.second` is `true` if insertion succeeded and `false` if the key already existed.
-- **Logarithmic Lookup ($O(\log n)$):** Always prefer the member function `my_set.find(key)` over the generic `std::find()`. The member function walks the binary tree in $O(\log n)$ steps, whereas generic `std::find()` performs a linear $O(n)$ scan.
+- **Logarithmic Lookup** ($O(\log n)$): Always prefer the member function `my_set.find(key)` over the generic `std::find()`. The member function walks the binary tree in $O(\log n)$ steps, whereas generic `std::find()` performs a linear $O(n)$ scan.
 - **Read-Only Keys:** Elements in a `std::set` are immutable (`const`). Modifying a key in-place could violate the binary search tree's sorted invariant; instead, erase the old value and insert the updated one.
 
 **`std::multiset`** behaves identically to `std::set`, except it **permits duplicate keys**. Calling `.count(key)` returns the exact number of matching elements.
