@@ -348,7 +348,7 @@ This exact mechanism powers C++11's **`std::array<T, N>`**. Whenever you manage 
 
 ---
 
-## 7. Summary & Key Takeaways
+## 7. Summary
 
 1. **Generic Programming** lets you write a single type-independent blueprint that the compiler instantiates into concrete, type-safe code at compile time — eliminating code duplication with zero runtime overhead.
 2. **Avoid Preprocessor Macros** for generic logic; macros perform blind text substitution without respecting C++ types, scoping, operator precedence, or single evaluation.
