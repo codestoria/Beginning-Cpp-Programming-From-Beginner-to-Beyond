@@ -7,7 +7,7 @@
 #include <numeric>  // Provides numeric algorithms such as std::accumulate
 
 // Print contents of an std::array.
-// The template size parameter must be specified when passing std::array to a function.
+// The size N is deduced automatically from the argument, so one function template works for arrays of any length.
 template <std::size_t N>
 void display(const std::array<int, N> &arr) {
     std::cout << "[ ";
