@@ -102,9 +102,9 @@ Because geometric growth ensures expensive reallocations happen exponentially le
 
 #### Performance Profile & Key Operations
 
-- **Random Access ($O(1)$):** `vec[i]` performs direct pointer arithmetic (`base + i`) with zero overhead (out-of-bounds access causes undefined behavior). `vec.at(i)` checks bounds and throws `std::out_of_range` if `i >= vec.size()`.
-- **Back Operations ($O(1)$ amortized):** `vec.push_back(val)` appends an element; `vec.emplace_back(args...)` constructs the element directly inside the vector's memory buffer, avoiding temporary objects; `vec.pop_back()` removes the last element.
-- **Front/Middle Insert & Erase ($O(n)$):** Slow, because preserving memory contiguity requires shifting every subsequent element left or right.
+- **Random Access (O(1)):** `vec[i]` performs direct pointer arithmetic (`base + i`) with zero overhead (out-of-bounds access causes undefined behavior). `vec.at(i)` checks bounds and throws `std::out_of_range` if `i >= vec.size()`.
+- **Back Operations (O(1) amortized):** `vec.push_back(val)` appends an element; `vec.emplace_back(args...)` constructs the element directly inside the vector's memory buffer, avoiding temporary objects; `vec.pop_back()` removes the last element.
+- **Front/Middle Insert & Erase (O(n)):** Slow, because preserving memory contiguity requires shifting every subsequent element left or right.
 
 ```cpp
 #include <iostream>
