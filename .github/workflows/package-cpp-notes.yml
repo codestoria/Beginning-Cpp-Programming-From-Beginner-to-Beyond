@@ -29,7 +29,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: cpp-notes-latest
-          name: Latest C++ Notes Archive
+          name: C++ Notes Archive
           body: "Automatically built from `cpp-notes/` on `main` (`${{ github.sha }}`)."
           files: cpp-notes.zip
           make_latest: false
