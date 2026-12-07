@@ -8,7 +8,8 @@
 
 // Print contents of an std::array.
 // The template size parameter must be specified when passing std::array to a function.
-void display(const std::array<int, 5> &arr) {
+template <std::size_t N>
+void display(const std::array<int, N> &arr) {
     std::cout << "[ ";
 
     for (const auto &i : arr) {
