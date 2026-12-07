@@ -281,9 +281,9 @@ Container adapters are not standalone data structures with new memory layouts. I
 
 Enforces **Last-In, First-Out (LIFO)** access — like a vertical stack of plates. Wraps `std::deque` by default.
 
-- `.push(val)` / `.emplace(args...)`: Places a new element onto the top of the stack ($O(1)$).
-- `.top()`: Returns a reference to the top element without removing it ($O(1)$).
-- `.pop()`: Removes the top element ($O(1)$). *(Note: `.pop()` returns `void` rather than the popped value to guarantee strong exception safety — call `.top()` first if you need the value.)*
+- `.push(val)` / `.emplace(args...)`: Places a new element onto the top of the stack (O(1)).
+- `.top()`: Returns a reference to the top element without removing it (O(1)).
+- `.pop()`: Removes the top element (O(1)). *(Note: `.pop()` returns `void` rather than the popped value to guarantee strong exception safety — call `.top()` first if you need the value.)*
 
 ### 5.2 `std::queue` (FIFO)
 
@@ -291,8 +291,8 @@ Enforces **Last-In, First-Out (LIFO)** access — like a vertical stack of plate
 
 Enforces **First-In, First-Out (FIFO)** access — like a ticket queue. Wraps `std::deque` by default.
 
-- `.push(val)` / `.emplace(args...)`: Adds an element to the **back** of the queue ($O(1)$).
-- `.front()` / `.back()`: Inspects the oldest or newest element without removing it ($O(1)$).
+- `.push(val)` / `.emplace(args...)`: Adds an element to the **back** of the queue (O(1)).
+- `.front()` / `.back()`: Inspects the oldest or newest element without removing it (O(1)).
 - `.pop()`: Removes the element at the **front** of the queue ($O(1)$, returns `void`).
 
 ### 5.3 `std::priority_queue` (Heap)
