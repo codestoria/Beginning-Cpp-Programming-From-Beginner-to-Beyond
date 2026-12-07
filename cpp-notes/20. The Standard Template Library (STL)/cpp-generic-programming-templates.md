@@ -20,7 +20,7 @@
 6. [Non-Type Template Parameters (`std::array` Motivation)](#6-non-type-template-parameters-stdarray-motivation)
     - [The Motivation: Fixed-Size Stack Arrays](#the-motivation-fixed-size-stack-arrays)
     - [Real-World Application: `std::array<T, N>`](#real-world-application-stdarrayt-n)
-7. [Summary & Key Takeaways](#7-summary--key-takeaways)
+7. [Summary](#7-summary)
 
 ---
 
