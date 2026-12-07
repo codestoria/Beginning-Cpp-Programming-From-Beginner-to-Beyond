@@ -141,9 +141,9 @@ When you push to either end and the edge chunk is full, `std::deque` simply allo
 
 #### Performance Profile & Key Operations
 
-- **Both Ends ($O(1)$ amortized):** Supports `push_back()`, `pop_back()`, `emplace_back()` and `push_front()`, `pop_front()`, `emplace_front()` (occasional pointer-table growth involves copying pointers).
-- **Random Access ($O(1)$):** Supports `[]` and `.at()`, though slightly slower than `std::vector` due to two-step pointer indirection (map lookup + chunk offset).
-- **Middle Insert & Erase ($O(n)$):** Still requires shifting elements within chunks, and invalidates existing iterators.
+- **Both Ends (O(1) amortized):** Supports `push_back()`, `pop_back()`, `emplace_back()` and `push_front()`, `pop_front()`, `emplace_front()` (occasional pointer-table growth involves copying pointers).
+- **Random Access (O(1)):** Supports `[]` and `.at()`, though slightly slower than `std::vector` due to two-step pointer indirection (map lookup + chunk offset).
+- **Middle Insert & Erase (O(n)):** Still requires shifting elements within chunks, and invalidates existing iterators.
 
 ```cpp
 #include <deque>
