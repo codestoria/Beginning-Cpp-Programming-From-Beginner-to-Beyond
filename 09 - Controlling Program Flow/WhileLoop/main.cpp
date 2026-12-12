@@ -2,6 +2,7 @@
 // While Loop
 
 #include <iostream>
+#include <limits>
 
 using namespace std;
 
@@ -15,7 +16,7 @@ int main() {
         cout << countdown_num << endl;
         --countdown_num;
     }
-    cout << "Blastoff!" << endl;
+    cout << "Blast off!" << endl;
 
     // 2. Count up
     int count_up_num{};
@@ -30,12 +31,18 @@ int main() {
 
     // 3. Validate integer less than 100
     int limit_number{};
-    cout << "Enter an integer less than 100: ";
-    cin >> limit_number;
-
-    while (limit_number >= 100) {
+    while (true) {
         cout << "Enter an integer less than 100: ";
-        cin >> limit_number;
+        if (!(cin >> limit_number)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input, try again" << endl;
+            continue;
+        }
+        if (limit_number < 100) {
+            break;
+        }
+        cout << "Out of range, try again" << endl;
     }
 
     cout << "Thanks" << endl;
@@ -46,7 +53,12 @@ int main() {
 
     while (!done) {
         cout << "Enter an integer between 1 and 5: ";
-        cin >> menu_number;
+        if (!(cin >> menu_number)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input, try again" << endl;
+            continue;
+        }
 
         if (menu_number < 1 || menu_number > 5) {
             cout << "Out of range, try again" << endl;
