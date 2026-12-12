@@ -84,8 +84,8 @@ This becomes unmanageable quickly. If you then need 10,000 scores, the approach 
 An array lets you tell the compiler: *“Give me a collection of as many elements as I want, and give the entire collection a single name.”* You no longer have to name each individual element — you access them by position.
 
 ```cpp
-int test_scores[100];        // 100 integers, one name
-int many_scores[10000];      // 10,000 integers, still one name
+int test_scores[100];    // 100 integers, one name
+int many_scores[10000];  // 10,000 integers, still one name
 ```
 
 Because the elements are numbered, you can use a loop to process all of them with a single block of code. This is the real power of arrays: they make it possible to write code that works on an entire collection without repeating yourself.
@@ -129,12 +129,12 @@ The size must be known at **compile time** — the moment the compiler translate
 Examples:
 
 ```cpp
-int test_scores[5];              // 5 integers
-int high_scores_per_level[10];   // 10 integers
-double high_temperatures[365];   // 365 doubles
+int test_scores[5];             // 5 integers
+int high_scores_per_level[10];  // 10 integers
+double high_temperatures[365];  // 365 doubles
 
 const int DAYS = 365;
-double temperatures[DAYS];       // size determined by a constant
+double temperatures[DAYS];  // size determined by a constant
 ```
 
 > **Best practice:** Always initialize your arrays when you declare them. An uninitialized **local automatic** array contains unknown (“garbage”) values left over from previous memory use. (Global and static arrays are zero-initialized, but relying on that is still poor style.)
@@ -208,8 +208,8 @@ int test_scores[5]{100, 95, 99, 97, 88};
 You can read from and write to elements using the same syntax:
 
 ```cpp
-std::cout << test_scores[0];   // read element 0 → prints 100
-test_scores[0] = 90;           // write 90 into element 0
+std::cout << test_scores[0];  // read element 0 → prints 100
+test_scores[0] = 90;          // write 90 into element 0
 ```
 
 Reading values from the console into an array:
@@ -459,7 +459,7 @@ The `at()` method returns the element at a given index:
 std::cout << test_scores.at(0);  // 100
 std::cout << test_scores.at(4);  // 88
 
-test_scores.at(0) = 90;          // modify element 0
+test_scores.at(0) = 90;  // modify element 0
 ```
 
 The name `at` makes the intent clear and readable. More importantly, **`at()` performs bounds checking**. If the index is out of range, it throws an exception (see [Section 3.6](#36-bounds-checking-and-exceptions)).
