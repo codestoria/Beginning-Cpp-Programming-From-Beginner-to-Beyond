@@ -2,8 +2,7 @@
 
 #include <iostream>
 
-int main()
-{
+int main() {
     int favorite_number {0};
 
     std::cout << "Enter your favorite number between 1 and 100: ";

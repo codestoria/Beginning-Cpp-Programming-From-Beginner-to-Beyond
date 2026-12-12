@@ -3,8 +3,7 @@
 
 #include <iostream>
 
-int main()
-{
+int main() {
     // cout example
     std::cout << "Hello world!" << std::endl;
     std::cout << "Hello ";
