@@ -7,11 +7,11 @@
     Ask the user for package dimensions in inches:
     length, width, height - these should be integers.
 
-    All dimensions must be 10 inches or less, or we cannot ship it.
+    All dimensions must be positive and 10 inches or less, or we cannot ship it.
 
     Base cost: $2.50
-    If package volume is greater than 100 cubic inches, there is a 10% surcharge.
-    If package volume is greater than 500 cubic inches, there is a 25% surcharge.
+    For volume above 100 and up to 500 cubic inches, there is a 10% surcharge.
+    For volume above 500 cubic inches, there is a 25% surcharge instead.
 */
 
 #include <iostream>

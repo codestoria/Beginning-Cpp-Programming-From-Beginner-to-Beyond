@@ -2,7 +2,7 @@
 // The sizeof operator
 
 #include <iostream>
-#include <climits>  // make sure you include climits for integer types
+#include <climits>  // integer type limits such as INT_MIN and INT_MAX
                     // Similar information for floating point numbers
                     // is contained in <cfloat>
 

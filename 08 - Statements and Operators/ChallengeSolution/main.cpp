@@ -52,7 +52,7 @@ int main() {
     cout << "Enter an amount in cents: ";
     cin >> change_amount;
     if (change_amount < 0) {
-        change_amount = 0;  // clamp negative input to zero per problem assumption
+        change_amount = 0;  // clamp negative input to zero outside the assumed input range
     }
 
     int balance{}, dollars{}, quarters{}, dimes{}, nickels{}, pennies{};

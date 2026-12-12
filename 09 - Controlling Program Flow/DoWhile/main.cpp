@@ -16,7 +16,9 @@ int main() {
         cout << "3. Do something else" << endl;
         cout << "Q. Quit" << endl;
         cout << "\nEnter your selection: ";
-        cin >> selection;
+        if (!(cin >> selection)) {
+            return 1;
+        }
 
         if (selection == '1') {
             cout << "You chose 1 - doing this" << endl;

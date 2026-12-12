@@ -10,7 +10,8 @@
     Postfix  num++
 
     Don't overuse this operator!
-    ALERT!!! Never use it twice for the same variable in the same statement!!
+    Avoid multiple changes to the same variable in a single expression;
+    unsequenced modifications can cause undefined behavior.
 */
 
 #include <iostream>

@@ -4,7 +4,7 @@
     This challenge is about using a collection (list) of integers and allowing the user
     to select options from a menu to perform operations on the list.
 
-    Your program should display a menu options to the user as follows:
+    Your program should display menu options to the user as follows:
 
     P - Print numbers
     A - Add a number
@@ -22,7 +22,7 @@ displayed again.
 
 If the user enters 'P' or 'p', you should display all of the elements (ints) in the list.
 If the list is empty you should display "[] - the list is empty"
-If the list is not empty then all the list element should be displayed inside square brackets separated by a space.
+If the list is not empty then all the list elements should be displayed inside square brackets separated by a space.
 For example, [ 1 2 3 4 5 ]
 
 If the user enters 'A' or 'a' then you should prompt the user for an integer to add to the list
@@ -79,7 +79,9 @@ int main() {
         cout << "L - Display the largest number" << endl;
         cout << "Q - Quit" << endl;
         cout << "\nEnter your choice: ";
-        cin >> selection;
+        if (!(cin >> selection)) {
+            return 1;
+        }
 
         if (selection == 'P' || selection == 'p') {
             if (numbers.empty()) {
@@ -94,14 +96,16 @@ int main() {
         } else if (selection == 'A' || selection == 'a') {
             int num_to_add{};
             cout << "Enter an integer to add to the list: ";
-            cin >> num_to_add;
+            if (!(cin >> num_to_add)) {
+                return 1;
+            }
             numbers.push_back(num_to_add);
             cout << num_to_add << " added" << endl;
         } else if (selection == 'M' || selection == 'm') {
             if (numbers.empty()) {
                 cout << "Unable to calculate the mean - no data" << endl;
             } else {
-                int total{};
+                double total{};
                 for (auto num : numbers) {
                     total += num;
                 }

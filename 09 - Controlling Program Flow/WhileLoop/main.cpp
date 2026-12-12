@@ -10,7 +10,9 @@ int main() {
     // 1. Countdown
     int countdown_num{};
     cout << "Enter a positive integer - start the countdown: ";
-    cin >> countdown_num;
+    if (!(cin >> countdown_num)) {
+        return 1;
+    }
 
     while (countdown_num > 0) {
         cout << countdown_num << endl;
@@ -21,7 +23,9 @@ int main() {
     // 2. Count up
     int count_up_num{};
     cout << "Enter a positive integer to count up to: ";
-    cin >> count_up_num;
+    if (!(cin >> count_up_num)) {
+        return 1;
+    }
 
     int i{1};
     while (i <= count_up_num) {
@@ -34,6 +38,9 @@ int main() {
     while (true) {
         cout << "Enter an integer less than 100: ";
         if (!(cin >> limit_number)) {
+            if (cin.eof()) {
+                return 1;
+            }
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Invalid input, try again" << endl;
@@ -54,6 +61,9 @@ int main() {
     while (!done) {
         cout << "Enter an integer between 1 and 5: ";
         if (!(cin >> menu_number)) {
+            if (cin.eof()) {
+                return 1;
+            }
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Invalid input, try again" << endl;
