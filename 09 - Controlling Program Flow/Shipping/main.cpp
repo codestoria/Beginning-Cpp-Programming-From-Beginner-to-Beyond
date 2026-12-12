@@ -16,6 +16,7 @@
 
 #include <iostream>
 #include <iomanip>
+#include <limits>
 
 using namespace std;
 
@@ -34,14 +35,18 @@ int main() {
     cout << "Welcome to the package cost calculator" << endl;
     cout << "Enter length, width, and height of the package separated by spaces: ";
     if (!(cin >> length >> width >> height)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Invalid input - please enter integers only" << endl;
         return 1;
     }
 
-    if (length > max_dimension_length ||
-        width > max_dimension_length ||
-        height > max_dimension_length) {
-        cout << "Sorry, package rejected - dimensions exceeded the limit" << endl;
+    if (length <= 0 || width <= 0 || height <= 0) {
+        cout << "Sorry, package rejected - dimensions must be positive" << endl;
+    } else if (length > max_dimension_length ||
+               width > max_dimension_length ||
+               height > max_dimension_length) {
+        cout << "Sorry, package rejected - dimensions exceed the limit" << endl;
     } else {
         double package_cost{};
         package_volume = length * width * height;
