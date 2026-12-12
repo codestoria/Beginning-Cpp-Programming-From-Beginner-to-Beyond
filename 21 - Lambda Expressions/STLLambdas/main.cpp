@@ -77,11 +77,8 @@ void test3() {
 // remove_if - Modifying sequence operation
 // This example is what's known as an erase-remove idiom and is one of
 // the most common uses of lambdas with the standard template library.
-// The remove_if function removes all elements for which the predicate
-// lambda returns true. The way in which it does this is by replacing
-// each element for which the predicate returns true with the next element
-// for which the predicate returns false. The function then returns an
-// iterator to the new end of the sequence.
+// remove_if moves retained elements to the front and returns an iterator
+// to the logical end. It does not erase elements from the container.
 // The container size and end iterator do not change; remove_if returns
 // the logical end of the retained elements.
 // Used in conjunction with the vector member function "erase", the

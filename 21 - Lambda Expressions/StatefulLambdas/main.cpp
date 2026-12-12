@@ -21,9 +21,7 @@ void test1() {
 }
 
 // Capture by value - mutable
-// The captured variable x can only be modified within the lambda by
-// using the mutable keyword. Note that this modifiability only pertains to
-// the captured variable within the lambda body and not the actual variable.
+// mutable allows the lambda to modify its own copy of x, not the original.
 void test2() {
     std::cout << "\n---Test2 --------------------------" << std::endl;
 
@@ -200,29 +198,27 @@ std::ostream &operator<<(std::ostream &os, const Person &rhs) {
     return os;
 }
 
-// Default capture by reference of the current object using [this]
-// [=], [&], and [this] are equivalent when capturing an object's member variables - all are captured by reference
-// Notre that capturing this with [=] has been deprecated in C++20
-// Also, C++20 allows [*this], which captures by value!
+// These lambdas capture the this pointer and access members of the original object.
+// Implicitly capturing this with [=] is deprecated since C++20.
+// [*this] captures a copy of the object and has been available since C++17.
+// The original object must outlive lambdas that capture its this pointer.
 void test8() {
     std::cout << "\n---Test8 --------------------------" << std::endl;
 
     Person person("Larry", 18);
     std::cout << person << std::endl;
 
-    // Default capture [this]
-    // This is the preferred way
+    // Explicitly capture the this pointer.
     auto change_person1 = person.change_person1();
     change_person1("Moe", 30);
     std::cout << person << std::endl;
 
-    // Default capture [=]
-    // This has been deprecated in C++20
+    // [=] implicitly captures this; this form is deprecated since C++20.
     auto change_person2 = person.change_person2();
     change_person2("Curly", 25);
     std::cout << person << std::endl;
 
-    // Default capture [&]
+    // [&] implicitly captures this.
     auto change_person3 = person.change_person3();
     change_person3("Frank", 34);
     std::cout << person << std::endl;
@@ -267,7 +263,7 @@ public:
     // This method returns a vector of Person objects in
     // people whose age > max_age AND it limits the number of
     // persons returned to be <= the member variable max_people.
-    // Note that the lambda in this example captures this, by reference, and by value
+    // The lambda captures this as a pointer, count by reference, and max_age by value.
     std::vector<Person> get_people(int max_age) {
         std::vector<Person> result;
         int count{0};

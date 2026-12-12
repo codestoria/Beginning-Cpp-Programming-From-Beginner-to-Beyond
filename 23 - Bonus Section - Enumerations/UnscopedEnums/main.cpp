@@ -5,7 +5,8 @@
 #include <string>
 
 // Used for test1
-enum Direction { North = 1, South = 10, East, West };
+// A fixed underlying type permits unnamed values representable by int.
+enum Direction : int { North = 1, South = 10, East, West };
 
 // enum Street {Main, North, Elm};   // Error, can't use North again
 
@@ -47,8 +48,7 @@ void test1() {
 
     // direction = 5;  // Compiler Error
 
-    // These casts are undefined: 100 is outside the range of Direction.
-    // They are kept here only to illustrate a common mistake.
+    // 100 is representable by the fixed underlying type but names no enumerator.
     direction = Direction(100);
     std::cout << "\nDirection " << direction << std::endl;  // Displays 100!
     std::cout << direction_to_string(direction) << std::endl;
@@ -60,7 +60,7 @@ void test1() {
 
 // Used for test2
 // Unscoped enumeration representing items for a grocery shopping list
-enum Grocery_Item { Milk, Bread, Apple, Orange };
+enum Grocery_Item : int { Milk, Bread, Apple, Orange };
 
 // Overloading the stream insertion operator to insert
 // the string representation of the provided Grocery_Item
@@ -141,7 +141,7 @@ void test2() {
 
     // Grocery_Item item = 100;                         // Compiler error
 
-    // Casting 1000 to this enum is undefined because it is outside its range.
+    // 1000 is representable by int but names no grocery item.
     int Helicopter{1000};
 
     shopping_list.push_back(Grocery_Item(Helicopter));  // Invalid item
@@ -165,7 +165,8 @@ enum Sequence { Abort, Hold, Launch };
 std::istream &operator>>(std::istream &is, State &state) {
     // int user_input;   // Will also work
     std::underlying_type_t<State> user_input;
-    is >> user_input;
+    if (!(is >> user_input))
+        return is;
 
     switch (user_input) {
     case Engine_Failure:
@@ -217,7 +218,10 @@ void test3() {
 
     State state;
     std::cout << "Launch state: ";
-    std::cin >> state;  // uses the overloaded operator>>
+    if (!(std::cin >> state)) {  // uses the overloaded operator>>
+        std::cerr << "Invalid launch state input" << std::endl;
+        return;
+    }
 
     switch (state) {
     case Engine_Failure:  // Abort if Engine Failure
