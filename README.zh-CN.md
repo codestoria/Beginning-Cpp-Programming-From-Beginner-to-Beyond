@@ -1,49 +1,43 @@
 <p align="center">
-  <img src="assets/images/cover.jpg" alt="Beginning C++ Programming - From Beginner to Beyond" width="100%" />
+  <img src="assets/images/cover.jpg" alt="C++ 编程课程封面" width="560" />
 </p>
 
-<h1 align="center">C++ 编程入门：从零基础到进阶</h1>
-
-<p align="center">
-  Udemy 课程 <strong>Beginning C++ Programming - From Beginner to Beyond</strong> 的学习笔记、动手实践代码与结构化整理。
-</p>
+<h1 align="center">C++ 编程入门</h1>
+<p align="center"><strong>从第一个程序，到面向对象编程与 STL。</strong></p>
+<p align="center">按主题整理的课程示例、练习与学习笔记，方便逐步学习和回顾 C++。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Language-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Course-Udemy-A435F0?style=flat-square" alt="Udemy" />
-  <img src="https://img.shields.io/badge/Status-In%20Progress-2ea44f?style=flat-square" alt="In Progress" />
+  <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17" />
+  <img src="https://img.shields.io/badge/Focus-Learn%20by%20doing-2d6a73?style=flat-square" alt="动手学习" />
+  <img src="https://img.shields.io/badge/Notes-Topic%20by%20topic-b7793f?style=flat-square" alt="主题笔记" />
 </p>
 
-<p align="center">
-  <a href="./README.md">English</a> | <strong>简体中文</strong>
-</p>
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>
+<p align="center"><a href="#从这里开始">从这里开始</a> &nbsp;·&nbsp; <a href="#课程地图">课程地图</a> &nbsp;·&nbsp; <a href="#编译与运行">编译与运行</a> &nbsp;·&nbsp; <a href="#课程资源">课程资源</a></p>
 
 ---
 
-## 📖 关于本仓库
+## 从这里开始
 
-本仓库整理自 Udemy 课程 *Beginning C++ Programming - From Beginner to Beyond* 的学习代码与笔记，涵盖 C++ 基础语法、流程控制、函数、数组与 `vector`、指针与引用、面向对象编程、继承与多态、STL、模板、异常处理、文件 I/O 以及现代 C++ 特性。
+本仓库整理了 Udemy 课程 *Beginning C++ Programming - From Beginner to Beyond* 的学习内容。可以先在 [`cpp-notes/`](./cpp-notes) 阅读一个主题，再进入对应编号的章节，动手运行示例和练习题。
 
-仓库按章节组织概念笔记和代码示例，其中部分示例刻意演示错误和未定义行为。
+| 学习阶段 | 主要内容 | 从这里开始 |
+| --- | --- | --- |
+| **01 · 语言基础** | 程序结构、变量、数组、流程控制和函数 | [数组与向量](./07%20-%20Arrays%20and%20Vectors) |
+| **02 · 对象与所有权** | 指针、引用、类、继承和多态 | [类与对象](./13%20-%20OOP%20-%20Classes%20and%20Objects) |
+| **03 · 现代 C++ 工具** | 智能指针、异常、流、STL 和 Lambda | [STL 算法](./20%20-%20The%20Standard%20Template%20Library%20%28STL%29/Algorithms) |
 
----
+每个示例目录都是独立程序。笔记使用英文，章节编号沿用现有课程资料。
 
-## 🎬 课程视频
+## 课程地图
 
-你也可以在 Bilibili 免费观看课程视频：
+选择章节查看对应的笔记和示例；“—”表示仓库中没有对应笔记。
 
-* **Part 1：** [https://www.bilibili.com/video/BV1E4W36oEJv/](https://www.bilibili.com/video/BV1E4W36oEJv/)
-* **Part 2：** [https://www.bilibili.com/video/BV16KWZ6oEYE/](https://www.bilibili.com/video/BV16KWZ6oEYE/)
-
----
-
-## 🗂️ 课程大纲与资源
-
-| 章节 | 主题 | 笔记 | 代码 |
-| :---: | :--- | :---: | :---: |
-| **01** | Introduction（课程简介） | 笔记 | 代码 |
-| **02** | Installation and Setup（环境安装与配置） | 笔记 | 代码 |
-| **04** | Getting Started（快速上手） | 笔记 | [代码](./04%20-%20Getting%20Started) |
+| 章节 | 主题 | 笔记 | 示例 / 资源 |
+| :---: | --- | :---: | :---: |
+| **01** | Introduction（课程简介） | — | [资源](./01%20-%20Introduction) |
+| **02** | Installation and Setup（环境安装与配置） | — | [资源](./02%20-%20Installation%20and%20Setup) |
+| **04** | Getting Started（快速上手） | — | [代码](./04%20-%20Getting%20Started) |
 | **05** | Structure of a C++ Program（C++ 程序结构） | [笔记](./cpp-notes/05.%20Structure%20of%20a%20C%2B%2B%20Program) | [代码](./05%20-%20Structure%20of%20a%20C%2B%2B%20Program) |
 | **06** | Variables and Constants（变量与常量） | [笔记](./cpp-notes/06.%20Variables%20and%20Constants) | [代码](./06%20-%20Variables%20and%20Constants) |
 | **07** | Arrays and Vectors（数组与 `vector`） | [笔记](./cpp-notes/07.%20Arrays%20and%20Vectors) | [代码](./07%20-%20Arrays%20and%20Vectors) |
@@ -63,21 +57,26 @@
 | **21** | Lambda Expressions（Lambda 表达式） | [笔记](./cpp-notes/21.%20Lambda%20Expressions) | [代码](./21%20-%20Lambda%20Expressions) |
 | **23** | Enumerations（枚举） | [笔记](./cpp-notes/23.%20Enumerations) | [代码](./23%20-%20Enumerations) |
 
----
+## 编译与运行
 
-## 🛠️ 编译与运行
-
-每个示例目录是一个独立程序。进入示例目录后，使用 C++17 编译器编译目录中的所有 `.cpp` 文件：
+使用支持 C++17 的编译器。例如，从仓库根目录运行：
 
 ```bash
+cd "20 - The Standard Template Library (STL)/Algorithms"
 g++ -std=c++17 -Wall -Wextra *.cpp -o main
 ./main
 ```
 
-部分示例需要标准输入或当前目录中的数据文件。`CompilerErrors` 和 `LinkerError` 刻意展示构建错误；`ShallowCopy` 刻意演示未定义行为，可能崩溃。
+请进入**具体示例目录**后编译：部分程序包含多个 `.cpp` 文件，文件 I/O 示例还需要从当前目录读取数据文件。交互式示例会提示输入。
+
+> **教学示例：** `CompilerErrors` 和 `LinkerError` 刻意展示构建错误；`ShallowCopy` 刻意演示未定义行为，可能崩溃。运行不熟悉的示例前，请先阅读代码注释。
+
+## 课程资源
+
+- **课程：** Udemy 上的 *Beginning C++ Programming - From Beginner to Beyond*。
+- **视频链接：** [Part 1](https://www.bilibili.com/video/BV1E4W36oEJv/) · [Part 2](https://www.bilibili.com/video/BV16KWZ6oEYE/)
+- **环境配置：** [CodeLite 与 MinGW 资料](./02%20-%20Installation%20and%20Setup)
 
 ---
 
-## 📌 免责声明
-
-本仓库仅用于个人学习、笔记记录与代码整理，内容基于 *Beginning C++ Programming - From Beginner to Beyond* 课程资料；所有原始课程材料与题目归原作者所有。
+<sub>本仓库为基于课程的个人学习代码与笔记整理；课程材料和原始题目归其各自创作者所有。</sub>

@@ -1,49 +1,43 @@
 <p align="center">
-  <img src="assets/images/cover.jpg" alt="Beginning C++ Programming - From Beginner to Beyond" width="100%" />
+  <img src="assets/images/cover.jpg" alt="C++ programming course cover" width="560" />
 </p>
 
-<h1 align="center">Beginning C++ Programming — From Beginner to Beyond</h1>
-
-<p align="center">
-  Coursework, hands-on code examples, and structured study notes for the Udemy course <strong>Beginning C++ Programming - From Beginner to Beyond</strong>.
-</p>
+<h1 align="center">Beginning C++ Programming</h1>
+<p align="center"><strong>From first program to object-oriented C++ and the STL.</strong></p>
+<p align="center">Course examples, exercises, and study notes, organized for learning and revisiting C++ one topic at a time.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Language-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Course-Udemy-A435F0?style=flat-square" alt="Udemy" />
-  <img src="https://img.shields.io/badge/Status-In%20Progress-2ea44f?style=flat-square" alt="In Progress" />
+  <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17" />
+  <img src="https://img.shields.io/badge/Focus-Learn%20by%20doing-2d6a73?style=flat-square" alt="Learn by doing" />
+  <img src="https://img.shields.io/badge/Notes-Topic%20by%20topic-b7793f?style=flat-square" alt="Topic-by-topic notes" />
 </p>
 
-<p align="center">
-  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
-</p>
+<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center"><a href="#start-here">Start here</a> &nbsp;·&nbsp; <a href="#course-map">Course map</a> &nbsp;·&nbsp; <a href="#build-and-run">Build &amp; run</a> &nbsp;·&nbsp; <a href="#course-resources">Resources</a></p>
 
 ---
 
-## 📖 About This Repository
+## Start here
 
-My coursework and notes from the Udemy course *Beginning C++ Programming - From Beginner to Beyond* — covering C++ fundamentals, control flow, functions, arrays and vectors, pointers and references, object-oriented programming, inheritance and polymorphism, STL, templates, exception handling, file I/O, and modern C++ features.
+This repository collects coursework from *Beginning C++ Programming - From Beginner to Beyond*. Read a topic in [`cpp-notes/`](./cpp-notes), then open the matching numbered section to explore small programs and challenge solutions.
 
-The repository pairs conceptual notes with code examples, including exercises that intentionally demonstrate errors and undefined behavior.
+| Path | Topics | A place to begin |
+| --- | --- | --- |
+| **01 · Foundations** | Program structure, variables, arrays, control flow and functions | [Arrays and vectors](./07%20-%20Arrays%20and%20Vectors) |
+| **02 · Objects & ownership** | Pointers, references, classes, inheritance and polymorphism | [Classes and objects](./13%20-%20OOP%20-%20Classes%20and%20Objects) |
+| **03 · Modern C++ tools** | Smart pointers, exceptions, streams, STL and lambdas | [STL algorithms](./20%20-%20The%20Standard%20Template%20Library%20%28STL%29/Algorithms) |
 
----
+Each example directory is a separate program. The notes are in English and follow the course topics; section numbers reflect the available course materials.
 
-## 🎬 Course Videos
+## Course map
 
-You can watch the course lectures on Bilibili for free:
+Choose a section to browse its notes and examples. A dash means no corresponding notes are included here.
 
-* **Part 1:** [https://www.bilibili.com/video/BV1E4W36oEJv/](https://www.bilibili.com/video/BV1E4W36oEJv/)
-* **Part 2:** [https://www.bilibili.com/video/BV16KWZ6oEYE/](https://www.bilibili.com/video/BV16KWZ6oEYE/)
-
----
-
-## 🗂️ Course Syllabus & Resources
-
-| Section | Topic | Notes | Code |
-| :---: | :--- | :---: | :---: |
-| **01** | Introduction | Note | Code |
-| **02** | Installation and Setup | Note | Code |
-| **04** | Getting Started | Note | [Code](./04%20-%20Getting%20Started) |
+| Section | Topic | Notes | Examples / resources |
+| :---: | --- | :---: | :---: |
+| **01** | Introduction | — | [Resources](./01%20-%20Introduction) |
+| **02** | Installation and Setup | — | [Resources](./02%20-%20Installation%20and%20Setup) |
+| **04** | Getting Started | — | [Code](./04%20-%20Getting%20Started) |
 | **05** | Structure of a C++ Program | [Note](./cpp-notes/05.%20Structure%20of%20a%20C%2B%2B%20Program) | [Code](./05%20-%20Structure%20of%20a%20C%2B%2B%20Program) |
 | **06** | Variables and Constants | [Note](./cpp-notes/06.%20Variables%20and%20Constants) | [Code](./06%20-%20Variables%20and%20Constants) |
 | **07** | Arrays and Vectors | [Note](./cpp-notes/07.%20Arrays%20and%20Vectors) | [Code](./07%20-%20Arrays%20and%20Vectors) |
@@ -63,21 +57,26 @@ You can watch the course lectures on Bilibili for free:
 | **21** | Lambda Expressions | [Note](./cpp-notes/21.%20Lambda%20Expressions) | [Code](./21%20-%20Lambda%20Expressions) |
 | **23** | Enumerations | [Note](./cpp-notes/23.%20Enumerations) | [Code](./23%20-%20Enumerations) |
 
----
+## Build and run
 
-## 🛠️ Build & Run
-
-Each example directory is a separate program. From the example directory, compile all of its `.cpp` files with a C++17 compiler:
+Use a compiler with C++17 support. For example, from the repository root:
 
 ```bash
+cd "20 - The Standard Template Library (STL)/Algorithms"
 g++ -std=c++17 -Wall -Wextra *.cpp -o main
 ./main
 ```
 
-Some examples read from standard input or files in their own directory. `CompilerErrors` and `LinkerError` intentionally fail to build; `ShallowCopy` intentionally demonstrates undefined behavior and may crash.
+Compile from the **individual example directory**: some programs have multiple `.cpp` files, and file I/O examples expect their data files in the current directory. Interactive examples prompt for input.
+
+> **Learning examples:** `CompilerErrors` and `LinkerError` intentionally fail to build. `ShallowCopy` intentionally demonstrates undefined behavior and may crash. Read the comments before running an unfamiliar example.
+
+## Course resources
+
+- **Course:** *Beginning C++ Programming - From Beginner to Beyond* on Udemy.
+- **Video links:** [Part 1](https://www.bilibili.com/video/BV1E4W36oEJv/) · [Part 2](https://www.bilibili.com/video/BV16KWZ6oEYE/)
+- **Setup materials:** [CodeLite and MinGW resources](./02%20-%20Installation%20and%20Setup)
 
 ---
 
-## 📌 Disclaimer
-
-This repository is for personal learning, note-taking, and code organization based on coursework from *Beginning C++ Programming - From Beginner to Beyond*. All course materials and original problem prompts belong to their respective creators.
+<sub>Personal coursework and study notes based on the course. Course materials and original problem prompts belong to their respective creators.</sub>
