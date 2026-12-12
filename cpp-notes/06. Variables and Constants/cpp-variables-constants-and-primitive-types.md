@@ -145,9 +145,9 @@ The good news: most compilers will warn you. A message such as *"warning: 'age' 
 C++ provides three common syntactic forms for giving a variable its initial value. All three are valid; they reflect the language's evolution over time.
 
 ```cpp
-int age = 21;      // 1. copy initialization
-int age(21);       // 2. direct initialization
-int age{21};       // 3. list initialization (C++11 and later) — RECOMMENDED
+int age = 21;    // 1. copy initialization
+int age(21);     // 2. direct initialization
+int age{21};     // 3. list initialization (C++11 and later) — RECOMMENDED
 ```
 
 **1. Copy initialization** uses `=`. Despite the `=`, this is *initialization*, not assignment: the variable is being created here, and `21` is copied into it.
@@ -208,11 +208,11 @@ C++ variable names are simple but strict:
 Invalid examples and why:
 
 ```cpp
-int int;      // ❌ 'int' is a reserved keyword
-int 2fast;    // ❌ begins with a digit
-int my var;   // ❌ contains a space
-int a+b;      // ❌ special characters
-int $price;   // ❌ special characters
+int int;     // ❌ 'int' is a reserved keyword
+int 2fast;   // ❌ begins with a digit
+int my var;  // ❌ contains a space
+int a+b;     // ❌ special characters
+int $price;  // ❌ special characters
 ```
 
 ### 4.2 A subtle trap: `cout` and the standard library
@@ -225,11 +225,11 @@ The two snippets below are **independent examples**; each should be read on its 
 // Example A: without `using namespace std;`
 #include <iostream>
 
-int cout;                    // legal: this is a global int, unrelated to std::cout
+int cout;  // legal: this is a global int, unrelated to std::cout
 
 void greet() {
-    cout << "hi";            // ❌ error: 'cout' is an int here,
-                             //    and there is no operator<< for int and const char*
+    cout << "hi";  // ❌ error: 'cout' is an int here,
+                   //    and there is no operator<< for int and const char*
 }
 ```
 
@@ -238,11 +238,11 @@ void greet() {
 #include <iostream>
 using namespace std;
 
-int cout;                    // still legal: std::cout lives in namespace std
+int cout;  // still legal: std::cout lives in namespace std
 
 void greet() {
-    cout << "hi";            // ❌ error: reference to 'cout' is ambiguous
-    std::cout << "hi";       // ✔ qualified name still works
+    cout << "hi";       // ❌ error: reference to 'cout' is ambiguous
+    std::cout << "hi";  // ✔ qualified name still works
 }
 ```
 
@@ -269,8 +269,8 @@ Either is fine. **Consistency is what matters.** (The course this guide accompan
 Avoid obscure abbreviations. Compare:
 
 ```cpp
-double moe;             // ❌ what is "moe"?
-double mass_of_earth;   // ✔ clear
+double moe;            // ❌ what is "moe"?
+double mass_of_earth;  // ✔ clear
 ```
 
 `mass_of_earth` requires slightly more typing, but it makes the program dramatically more readable and maintainable.
@@ -287,8 +287,8 @@ In all the examples so far, variables were declared inside the curly braces of `
 
 ```cpp
 int main() {
-    int age{18};        // local to main
-    std::cout << age;   // uses this age
+    int age{18};       // local to main
+    std::cout << age;  // uses this age
     return 0;
 }
 ```
@@ -365,7 +365,7 @@ The more bits, the more values — and the more memory required. Choosing a type
 The `char` type represents a single character, such as `'A'` or `'x'`. It is **always 1 byte** in C++ (`sizeof(char) == 1`). On modern systems a byte is usually 8 bits, giving 256 distinct values — enough for the Latin alphabet. The number of bits per byte is implementation-defined and available as `CHAR_BIT` (from `<climits>`), but is 8 on virtually all platforms you will use.
 
 ```cpp
-char middle_initial{'J'};    // single quotes for a single character
+char middle_initial{'J'};  // single quotes for a single character
 std::cout << "My middle initial is " << middle_initial;
 ```
 
@@ -391,9 +391,9 @@ Key rules:
 - **`signed` is optional; `unsigned` is required** for unsigned types.
 
 ```cpp
-int           exam_score{55};    // signed by default
-unsigned int  count{10};         // explicitly unsigned
-unsigned short rooms{5};         // 'short' implies 'short int'
+int           exam_score{55};  // signed by default
+unsigned int  count{10};       // explicitly unsigned
+unsigned short rooms{5};       // 'short' implies 'short int'
 long long     population{7600000000LL};
 ```
 
@@ -416,10 +416,10 @@ But always keep the **limits** in mind, especially when doing arithmetic. A resu
 ```cpp
 short value1{30000};
 short value2{1000};
-short product  = value1 * value2;   // compiles (possibly with a warning): the int result
-                                    // is converted back to short; out-of-range conversion
-                                    // is implementation-defined (commonly truncated)
-short product2{value1 * value2};    // ❌ compile error: narrowing conversion
+short product  = value1 * value2;  // compiles (possibly with a warning): the int result
+                                   // is converted back to short; out-of-range conversion
+                                   // is implementation-defined (commonly truncated)
+short product2{value1 * value2};   // ❌ compile error: narrowing conversion
 ```
 
 The multiplication itself is fine: `short` operands are **promoted to `int`**, and `30'000 × 1'000 = 30'000'000` fits comfortably in a 32-bit `int`. The problem is the **conversion back to `short`**: `30'000'000` does not fit in 16 bits, so the result is implementation-defined (in practice it is commonly truncated to a negative number). List initialization catches this at compile time.
@@ -445,8 +445,8 @@ Contrast list initialization with copy initialization:
 
 ```cpp
 // Again, on a platform where long is 32 bits:
-long people_on_earth = 7'600'000'000;    // compiles; out-of-range conversion is
-                                         // implementation-defined (commonly truncated)
+long people_on_earth = 7'600'000'000;  // compiles; out-of-range conversion is
+                                       // implementation-defined (commonly truncated)
 ```
 
 Here the compiler **allows** the conversion. Converting a value that cannot be represented to a signed type is *implementation-defined*; in practice you often get a truncated, usually negative, number such as `-989934592`.
@@ -484,9 +484,9 @@ The Boolean type represents **true** and **false**:
 
 ```cpp
 bool game_over{false};
-std::cout << game_over;                        // prints 0
-std::cout << std::boolalpha << game_over;      // prints false
-std::cout << std::noboolalpha << game_over;    // back to 0
+std::cout << game_over;                      // prints 0
+std::cout << std::boolalpha << game_over;    // prints false
+std::cout << std::noboolalpha << game_over;  // back to 0
 ```
 
 Key facts:
@@ -506,9 +506,9 @@ Booleans are the natural type for anything with two states: *game over*, *key pr
 C++ provides the `sizeof` operator to find **how many bytes** a type or variable occupies on your specific machine:
 
 ```cpp
-sizeof(int);       // size of the int type
-sizeof(double);    // size of the double type
-sizeof age;        // size of the variable 'age' (parentheses optional)
+sizeof(int);     // size of the int type
+sizeof(double);  // size of the double type
+sizeof age;      // size of the variable 'age' (parentheses optional)
 ```
 
 `sizeof` returns a value of type `std::size_t` (declared in `<cstddef>`, though you do not normally need to include it just to use `sizeof`).
@@ -652,10 +652,10 @@ const int months_in_year{12};  // cannot be changed, even by mistake
 A **literal** is a value written directly in the source code:
 
 ```cpp
-12         // integer literal
-1.56       // floating-point literal
-'J'        // character literal
-"Frank"    // string literal
+12       // integer literal
+1.56     // floating-point literal
+'J'      // character literal
+"Frank"  // string literal
 ```
 
 Literals are the most obvious kind of constant. They have types, determined by the literal's **form and any suffix** (e.g., `42`, `42u`, `42L`, `3.14f`).
@@ -873,9 +873,9 @@ Everything else updates automatically. And because `price_per_room` is `const`, 
 The refactored code is much better, but not perfect. Look at the calculation:
 
 ```cpp
-price_per_room * number_of_rooms                // cost
-price_per_room * number_of_rooms * sales_tax    // tax
-price_per_room * number_of_rooms + ...          // total
+price_per_room * number_of_rooms              // cost
+price_per_room * number_of_rooms * sales_tax  // tax
+price_per_room * number_of_rooms + ...        // total
 ```
 
 The expression `price_per_room * number_of_rooms` appears **four times**. That is four places where the same bug could be introduced, and four places to fix if the formula ever changes.
