@@ -582,5 +582,6 @@ int main() {
 
     return 0;
 }
+```
 
 With these fundamentals in place, you are ready to move on to variables, data types, and more sophisticated input handling — and you will encounter each of these concepts repeatedly as the course progresses.
