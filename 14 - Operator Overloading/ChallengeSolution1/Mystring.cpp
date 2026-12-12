@@ -23,13 +23,13 @@ Mystring::Mystring(const char *s) : str{nullptr} {
 Mystring::Mystring(const Mystring &source) : str{nullptr} {
     str = new char[strlen(source.str) + 1];
     strcpy(str, source.str);
-    //       std::cout << "Copy constructor used" << std::endl;
+    // std::cout << "Copy constructor used" << std::endl;
 }
 
 // Move constructor
 Mystring::Mystring(Mystring &&source) : str(source.str) {
     source.str = nullptr;
-    //        std::cout << "Move constructor used" << std::endl;
+    // std::cout << "Move constructor used" << std::endl;
 }
 
 // Destructor
@@ -39,7 +39,7 @@ Mystring::~Mystring() {
 
 // Copy assignment
 Mystring &Mystring::operator=(const Mystring &rhs) {
-    //    std::cout << "Using copy assignment" << std::endl;
+    // std::cout << "Using copy assignment" << std::endl;
 
     if (this == &rhs)
         return *this;
@@ -51,7 +51,7 @@ Mystring &Mystring::operator=(const Mystring &rhs) {
 
 // Move assignment
 Mystring &Mystring::operator=(Mystring &&rhs) {
-    //   std::cout << "Using move assignment" << std::endl;
+    // std::cout << "Using move assignment" << std::endl;
     if (this == &rhs)
         return *this;
     delete[] str;
@@ -170,5 +170,5 @@ Mystring &Mystring::operator++() {  // pre-increment
 Mystring Mystring::operator++(int) {  // post-increment
     Mystring temp(*this);  // make a copy
     operator++();  // call pre-increment - make sure you call preincrement!
-    return temp;  // return the old value
+    return temp;   // return the old value
 }
