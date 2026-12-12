@@ -5,7 +5,7 @@
     -   subtraction
     *   multiplication
     /   division
-    %   remainder (truncates toward zero in C++; integer types only)
+    %   remainder (integer types only)
 
     +, -, * and /  work with multiple numeric types such as int, double, etc.
     %  works only with integer types (not floating-point types like double)
