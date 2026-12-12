@@ -61,7 +61,7 @@ int main() {
     cout << "vector2 contains " << vector2.size() << " elements" << endl;
 
     // Declare an empty 2D vector called vector_2d
-    // Remember, that a 2D vector is a vector of vector<int>
+    // Remember that a 2D vector is a vector of vector<int>
     vector<vector<int>> vector_2d;
 
     // Add vector1 to vector_2d dynamically using push_back
