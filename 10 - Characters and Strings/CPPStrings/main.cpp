@@ -34,7 +34,7 @@ int main() {
     cout << s1 << " != " << s2 << ": " << (s1 != s2) << endl;              // True  Apple != Banana
     cout << s1 << " < "  << s2 << ": " << (s1 < s2)  << endl;              // True  Apple < Banana
     cout << s2 << " > "  << s1 << ": " << (s2 > s1)  << endl;              // True  Banana > Apple
-    cout << s4 << " < "  << s5 << ": " << (s4 < s5)  << endl;              // False apple > Apple
+    cout << s4 << " < "  << s5 << ": " << (s4 < s5)  << endl;              // False on systems using ASCII-compatible character ordering
     cout << s1 << " == " << "Apple" << ": " << (s1 == "Apple") << endl;    // True
 
     // Assignment

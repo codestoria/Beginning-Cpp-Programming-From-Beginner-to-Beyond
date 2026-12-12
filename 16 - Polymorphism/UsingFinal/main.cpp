@@ -7,6 +7,7 @@ using namespace std;
 class Base {
 public:
     virtual void say_hello() const { std::cout << "Hello - I'm a Base class object" << std::endl; }
+    virtual ~Base() = default;
 };
 
 class Derived : public Base {
@@ -16,12 +17,10 @@ public:
     }
 };
 
-class Another : public Derived {
-public:
-    virtual void say_hello() const override {  // Error cannot override final method
-        std::cout << "Hello - I'm a Another class object" << std::endl;
-    }
-};
+// A further override would be ill-formed because Derived::say_hello is final.
+// class Another : public Derived {
+//     void say_hello() const override {}  // Error: cannot override a final function.
+// };
 
 void greetings(const Base &obj) {
     std::cout << "Greetings: ";
@@ -43,7 +42,7 @@ int main() {
     Derived *p2 = new Derived();  // Derived::say_hello()
     p2->say_hello();
 
-    Base *p3 = new Derived();  //  Base::say_hello()   ?????   IMPORTANT !!!
+    Base *p3 = new Derived();  // Calls Derived::say_hello() via dynamic dispatch.
     p3->say_hello();
 
     std::cout << "\n========================" << std::endl;
@@ -52,5 +51,8 @@ int main() {
     greetings(*p1);
     greetings(*p2);
     greetings(*p3);
+    delete p1;
+    delete p2;
+    delete p3;
     return 0;
 }

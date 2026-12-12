@@ -1,5 +1,5 @@
 // Section 14
-// Overloading operators as non-member (global) methods
+// Overloading operators as non-member functions
 #include <iostream>
 #include <vector>
 #include "Mystring.h"

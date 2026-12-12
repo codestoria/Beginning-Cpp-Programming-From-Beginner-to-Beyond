@@ -5,6 +5,7 @@
 
 class Base {
 public:
+    virtual ~Base() = default;
     void say_hello() const { std::cout << "Hello - I'm a Base class object" << std::endl; }
 };
 

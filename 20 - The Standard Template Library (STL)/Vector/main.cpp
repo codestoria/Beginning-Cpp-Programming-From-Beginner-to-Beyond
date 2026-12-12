@@ -82,7 +82,7 @@ void test2() {
     std::cout << "vec max size: " << vec.max_size() << std::endl;
     std::cout << "vec capacity: " << vec.capacity() << std::endl;
 
-    vec.shrink_to_fit();  // C++11: reduce capacity to match current size
+    vec.shrink_to_fit();  // C++11: request that capacity be reduced to match the current size
     display(vec);
     std::cout << "\nvec size: " << vec.size() << std::endl;
     std::cout << "vec max size: " << vec.max_size() << std::endl;

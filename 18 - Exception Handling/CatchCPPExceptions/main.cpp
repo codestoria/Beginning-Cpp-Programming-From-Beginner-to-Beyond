@@ -2,13 +2,13 @@
 // Catch standard exceptions.
 
 #include <iostream>
-#include <string>
+#include <new>
 #include <vector>
 
 int main() {
     try {
-        for (int i = 0; i < 100; i++)
-            std::string *s = new std::string[9999999];
+        // Simulate allocation failure without exhausting system memory.
+        throw std::bad_alloc{};
     } catch (const std::bad_alloc &ex) {
         std::cerr << ex.what() << std::endl;
     }

@@ -21,7 +21,7 @@ int main() {
     // stooge is an l-value
 
     empty = "Funny";  // move assignment operator
-    // "Funny" is an r-value
+    // The string literal converts to a temporary Mystring, which is an rvalue.
 
     empty.display();
     larry.display();

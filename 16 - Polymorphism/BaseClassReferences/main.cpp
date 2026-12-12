@@ -3,8 +3,7 @@
 
 #include <iostream>
 
-// This class uses dynamic polymorphism for the withdraw method
-// We'll learn about virtual functions in the next video
+// The virtual withdraw function dispatches to the object's dynamic type.
 class Account {
 public:
     virtual void withdraw(double amount) { std::cout << "In Account::withdraw" << std::endl; }
@@ -34,7 +33,6 @@ void do_withdraw(Account &account, double amount) {
 }
 
 int main() {
-
     Account a;
     Account &ref = a;
     ref.withdraw(1000);  // In Account::withdraw

@@ -6,6 +6,7 @@
 // This class uses dynamic polymorphism for the withdraw method
 class Account {
 public:
+    virtual ~Account() = default;
     virtual void withdraw(double amount) { std::cout << "In Account::withdraw" << std::endl; }
 };
 

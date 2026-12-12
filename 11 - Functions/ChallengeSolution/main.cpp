@@ -34,7 +34,7 @@
     This challenge is about using a collection (list) of integers and allowing the user
     to select options from a menu to perform operations on the list.
 
-    Your program should display a menu options to the user as follows:
+    Your program should display menu options to the user as follows:
 
     P - Print numbers
     A - Add a number
@@ -128,6 +128,8 @@ int main() {
     do {
         display_menu();
         selection = get_selection();
+        if (!cin)
+            return 1;
         switch (selection) {
             case 'P':
                 handle_display(numbers);
@@ -156,6 +158,8 @@ int main() {
             default:
                 handle_unknown();
         }
+        if (!cin)
+            return 1;
     } while (selection != 'Q');
 
     cout << endl;
@@ -210,7 +214,8 @@ it will be changing the list of numbers.
 void handle_add(vector<int> &v) {
     int num_to_add{};
     cout << "Enter an integer to add to the list: ";
-    cin >> num_to_add;
+    if (!(cin >> num_to_add))
+        return;
     v.push_back(num_to_add);
     cout << num_to_add << " added" << endl;
 }
@@ -263,7 +268,8 @@ This function should NOT modify the list of numbers.
 void handle_find(const vector<int> &v) {
     int target{};
     cout << "Enter the number to find: ";
-    cin >> target;
+    if (!(cin >> target))
+        return;
 
     int count = count_occurrences(v, target);
     if (count > 0)
@@ -322,7 +328,7 @@ This function should NOT modify the list of numbers.
 Note: the list must not be empty.
 ***************************************************************/
 double calculate_mean(const vector<int> &v) {
-    int total{};
+    double total{};
     for (auto num : v)
         total += num;
     return static_cast<double>(total) / v.size();

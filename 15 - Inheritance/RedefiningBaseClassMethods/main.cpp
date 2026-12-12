@@ -21,16 +21,16 @@ int main() {
 
     cout << "\n===== Savings Account class ===========" << endl;
     Savings_Account s1{1000, 5.0};
-    cout << s1 << endl;  // Savings Account balance: 1000, Interest rate: 5
+    cout << s1 << endl;  // Savings account balance: 1000 Interest rate: 5
 
     s1.deposit(1000);
-    cout << s1 << endl;  // Savings Account balance: 2050, Interest rate: 5
+    cout << s1 << endl;  // Savings account balance: 2050 Interest rate: 5
 
     s1.withdraw(2000);
-    cout << s1 << endl;  // Savings Account balance: 50, Interest rate: 5
+    cout << s1 << endl;  // Savings account balance: 50 Interest rate: 5
 
     s1.withdraw(1000);  // Insufficient funds
-    cout << s1 << endl;  // Savings Account balance: 50, Interest rate: 5
+    cout << s1 << endl;  // Savings account balance: 50 Interest rate: 5
 
     return 0;
 }

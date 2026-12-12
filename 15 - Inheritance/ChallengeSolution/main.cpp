@@ -60,7 +60,7 @@ int main() {
     withdraw(trust_accounts, 3000);
 
     // Withdraw 5 times from each trust account
-    // All withdrawals should fail if there are too many withdrawals or if the withdrawl is > 20% of the balance
+    // All withdrawals should fail if there are too many withdrawals or if the withdrawal is > 20% of the balance
     for (int i = 1; i <= 5; i++)
         withdraw(trust_accounts, 1000);
 

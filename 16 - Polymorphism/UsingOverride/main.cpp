@@ -10,7 +10,7 @@ public:
 
 class Derived : public Base {
 public:
-    virtual void say_hello() const override {  // Notice I forgot the const
+    virtual void say_hello() const override {  // const matches the base function.
         std::cout << "Hello - I'm a Derived class object" << std::endl;
     }
     virtual ~Derived() {}
@@ -24,8 +24,11 @@ int main() {
     Derived *p2 = new Derived();  // Derived::say_hello()
     p2->say_hello();
 
-    Base *p3 = new Derived();  //  Base::say_hello()   ?????   I wanted Derived::say_hello()
+    Base *p3 = new Derived();  // Calls Derived::say_hello() via dynamic dispatch.
     p3->say_hello();
 
+    delete p1;
+    delete p2;
+    delete p3;
     return 0;
 }

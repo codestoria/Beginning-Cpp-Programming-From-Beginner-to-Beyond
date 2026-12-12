@@ -15,7 +15,7 @@ class Array {
     int size{N};
 
     // N is a compile-time constant, allowing a fixed-size member array of length N.
-    T values[N];
+    T values[N]{};  // Value-initialize elements before they can be read.
 
     friend std::ostream &operator<<(std::ostream &os, const Array<T, N> &arr) {
         os << "[ ";
