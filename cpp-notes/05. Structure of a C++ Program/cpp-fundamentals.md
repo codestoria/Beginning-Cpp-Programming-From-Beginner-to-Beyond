@@ -184,7 +184,7 @@ C++ supports two comment styles.
 Everything after the `//` until the end of the line is ignored by the compiler:
 
 ```cpp
-int favorite_number;   // This is where my favorite number is stored
+int favorite_number;  // This is where my favorite number is stored
 ```
 
 **Multi-line comments** begin with `/*` and end with `*/`. Everything between these markers is ignored, and the comment can span multiple lines:
