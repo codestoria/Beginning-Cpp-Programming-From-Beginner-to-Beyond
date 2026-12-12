@@ -1,4 +1,4 @@
-// Work-in-progress demo: reads input without using favorite_number and omits the second line
+// Work-in-progress demo: reads into favorite_number but never uses its value.
 
 #include <iostream>
 
