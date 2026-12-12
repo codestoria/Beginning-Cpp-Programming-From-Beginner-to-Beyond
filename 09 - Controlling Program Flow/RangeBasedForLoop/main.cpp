@@ -1,5 +1,5 @@
 // Section 9
-// Range-based For Loop
+// Range-based for loop
 
 #include <iostream>
 #include <vector>
