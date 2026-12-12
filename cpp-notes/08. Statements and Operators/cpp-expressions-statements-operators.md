@@ -46,12 +46,12 @@ The C++ standard defines an expression as:
 In simpler terms, an expression is anything that produces a **value**. That value might be a number, a character, a boolean, or something more complex. Here are some examples:
 
 ```cpp
-34              // a literal: evaluates to 34
-favorite_number // a variable: evaluates to its current value
-1.5 + 2.8       // evaluates to 4.3
-2 * 5           // evaluates to 10
-a > b           // evaluates to true or false
-a = b           // assignment: evaluates to the value assigned
+34               // a literal: evaluates to 34
+favorite_number  // a variable: evaluates to its current value
+1.5 + 2.8        // evaluates to 4.3
+2 * 5            // evaluates to 10
+a > b            // evaluates to true or false
+a = b            // assignment: evaluates to the value assigned
 ```
 
 Notice the last example. Assignment is itself an expression because it produces a value — the value that was just assigned. This fact becomes important later when we discuss chained assignments.
@@ -67,12 +67,12 @@ A statement usually *contains* one or more expressions, but it does more than ju
 Here are some examples of statements:
 
 ```cpp
-int x;                              // declaration statement
-favorite_number = 12;               // assignment statement
-2 + 3;                              // expression statement (computes 5, then discards it)
-x = 2 * 5;                          // assignment statement
-if (a > b) cout << "a is bigger";   // if statement (contains expressions)
-;                                   // null statement (does nothing)
+int x;                             // declaration statement
+favorite_number = 12;              // assignment statement
+2 + 3;                             // expression statement (computes 5, then discards it)
+x = 2 * 5;                         // assignment statement
+if (a > b) cout << "a is bigger";  // if statement (contains expressions)
+;                                  // null statement (does nothing)
 ```
 
 The third example is worth noting. `2 + 3;` is a legal statement — it is an expression followed by a semicolon. But it is also useless, because the computed result is thrown away. The compiler will not complain, but nothing observable happens.
@@ -151,7 +151,7 @@ When you write `num1 = 100`, you are saying: "take the rvalue `100`, and store i
 This is why you cannot write:
 
 ```cpp
-100 = num1;   // ERROR
+100 = num1;  // ERROR
 ```
 
 A literal like `100` has no location in memory. It is not an lvalue, so it cannot be assigned to. The compiler will report an error such as "lvalue required as left operand of assignment."
@@ -160,7 +160,7 @@ Similarly, you cannot assign to a constant:
 
 ```cpp
 const int num1 = 10;
-num1 = 100;   // ERROR: assignment of read-only variable
+num1 = 100;  // ERROR: assignment of read-only variable
 ```
 
 ### Initialization vs. Assignment
@@ -168,8 +168,8 @@ num1 = 100;   // ERROR: assignment of read-only variable
 These two concepts look similar but are fundamentally different:
 
 ```cpp
-int num1 = 10;   // initialization: the variable is created and given its first value
-num1 = 100;      // assignment: an existing variable is given a new value
+int num1 = 10;  // initialization: the variable is created and given its first value
+num1 = 100;     // assignment: an existing variable is given a new value
 ```
 
 **Initialization** happens when a variable is declared — it receives its very first value. **Assignment** changes a value that already exists. In the example above, `num1` is initialized to `10` and later assigned `100`.
@@ -187,7 +187,7 @@ Assignment associates **right to left**. The compiler first evaluates `num2 = 10
 This is a convenient way to set several variables to the same value. However, it is considered poor practice to chain assignments containing complicated expressions. Use it only when assigning the *same simple value* to multiple variables:
 
 ```cpp
-num1 = num2 = num3 = 0;   // fine: all set to zero
+num1 = num2 = num3 = 0;  // fine: all set to zero
 ```
 
 ### Type Checking
@@ -195,7 +195,7 @@ num1 = num2 = num3 = 0;   // fine: all set to zero
 C++ is **statically typed**. The compiler checks whether it makes sense to store the right-hand side into the left-hand side. If you try to assign a string to an integer:
 
 ```cpp
-num1 = "Frank";   // ERROR: invalid conversion
+num1 = "Frank";  // ERROR: invalid conversion
 ```
 
 the compiler will reject it. This is a feature, not a bug: many errors are caught at compile time rather than at runtime. Languages like Python and Ruby defer this checking until runtime; C++ does it before the program ever runs.
@@ -224,14 +224,14 @@ When both operands of `/` are integers, C++ performs **integer division**: the f
 
 ```cpp
 int numerator = 100, denominator = 200;
-cout << numerator / denominator;   // prints 0, not 0.5
+cout << numerator / denominator;  // prints 0, not 0.5
 ```
 
 Since `100 / 200` is `0.5`, but both operands are integers, the result is truncated to `0`. This is a very common source of bugs. If you need a fractional result, at least one operand must be a floating-point type:
 
 ```cpp
-cout << 5.0 / 10.0;   // prints 0.5
-cout << 5 / 10;       // prints 0
+cout << 5.0 / 10.0;  // prints 0.5
+cout << 5 / 10;      // prints 0
 ```
 
 ### Modulo
@@ -254,8 +254,8 @@ Arithmetic follows the same precedence rules you learned in school: multiplicati
 ```cpp
 int num1 = 200, num2 = 100;
 
-cout << num1 + num2 * 10;       // 200 + 1000 = 1200
-cout << (num1 + num2) * 10;     // 300 * 10 = 3000
+cout << num1 + num2 * 10;    // 200 + 1000 = 1200
+cout << (num1 + num2) * 10;  // 300 * 10 = 3000
 ```
 
 ### Worked Example: Currency Converter
@@ -299,8 +299,8 @@ When used alone on a line, the two forms behave identically:
 
 ```cpp
 counter = counter + 1;
-counter++;      // same effect
-++counter;      // same effect
+counter++;  // same effect
+++counter;  // same effect
 ```
 
 The difference appears when the operator is used **inside a larger expression**.
@@ -336,7 +336,7 @@ Increment and decrement are powerful and commonly used — especially in loops, 
 
 ```cpp
 int i = 0;
-cout << i++ + ++i;   // UNDEFINED BEHAVIOR — do not write this
+cout << i++ + ++i;  // UNDEFINED BEHAVIOR — do not write this
 ```
 
 The rule is about *unsequenced modification*, not about literally counting `++`/`--` tokens. For example, `(i++, ++i)` uses the comma operator, which sequences the two modifications, so that form is well-defined.
@@ -359,7 +359,7 @@ C++ does not define a single “information content” ordering across all arith
   ```cpp
   int i = 2;
   double d = 5.2;
-  double result = i * d;   // i is converted to double, then multiplied
+  double result = i * d;  // i is converted to double, then multiplied
   ```
 - **Demotion / narrowing**: a conversion to a type that may not represent all values of the original type. It may lose information.
   ```cpp
@@ -386,13 +386,13 @@ Suppose you want the average of three integers. The natural approach:
 ```cpp
 int total = 50;
 int count = 3;
-double average = total / count;   // BUG: integer division gives 16, not 16.667
+double average = total / count;  // BUG: integer division gives 16, not 16.667
 ```
 
 Because both `total` and `count` are integers, `total / count` performs integer division and truncates. The fix is to cast one operand to `double`:
 
 ```cpp
-double average = static_cast<double>(total) / count;   // 16.6667
+double average = static_cast<double>(total) / count;  // 16.6667
 ```
 
 Now the compiler sees a `double` divided by an `int`. It promotes the `int` to `double` automatically and performs floating-point division.
@@ -428,8 +428,8 @@ bool not_equal = (num1 != num2);  // true if num1 and num2 differ
 By default, C++ prints booleans as `1` and `0`. To print the words `true` and `false`, use the `boolalpha` stream manipulator:
 
 ```cpp
-cout << boolalpha << (10 == 10);   // prints "true"
-cout << noboolalpha << (10 == 10); // prints "1" again
+cout << boolalpha << (10 == 10);    // prints "true"
+cout << noboolalpha << (10 == 10);  // prints "1" again
 ```
 
 ### A Caution About Floating-Point Equality
@@ -468,11 +468,11 @@ Relational operators compare two values and produce a boolean:
 These are intuitive and work exactly as you would expect:
 
 ```cpp
-10 > 20    // false
-10 >= 20   // false
-10 < 20    // true
-10 <= 20   // true
-20 >= 20   // true
+10 > 20   // false
+10 >= 20  // false
+10 < 20   // true
+10 <= 20  // true
+20 >= 20  // true
 ```
 
 > **C++20 note:** C++20 introduces a three-way comparison operator `<=>`. It returns a comparison category object (such as `std::strong_ordering`) that can be compared with `0` to determine whether the left operand is less than, equal to, or greater than the right operand. You will not need it as a beginner, but it is worth knowing it exists.
@@ -558,13 +558,13 @@ Here, `ptr->value` is only accessed if `ptr` is non-null. Without short-circuiti
 
 ```cpp
 int num = 15;
-bool within = (num >= 10 && num <= 20);   // true
+bool within = (num >= 10 && num <= 20);  // true
 ```
 
 **Outside a range:**
 
 ```cpp
-bool outside = (num < 10 || num > 20);    // false for num = 15
+bool outside = (num < 10 || num > 20);  // false for num = 15
 ```
 
 Using `&&` here would be a bug: no number can be both less than 10 *and* greater than 20 simultaneously.
@@ -572,7 +572,7 @@ Using `&&` here would be a bug: no number can be both less than 10 *and* greater
 **On the boundary:**
 
 ```cpp
-bool on_bound = (num == 10 || num == 20); // true only at the endpoints
+bool on_bound = (num == 10 || num == 20);  // true only at the endpoints
 ```
 
 **Combining temperature and wind:**
@@ -617,7 +617,7 @@ a *= b + c;  // a = a * (2 + 3)    → 2 * 5 = 10 (the whole RHS is evaluated fi
 The last example is important. The right-hand side is always evaluated **in full** before the operation is applied. Think of the right-hand side as if it were wrapped in parentheses:
 
 ```cpp
-a *= b + c;    // same as: a = a * (b + c)
+a *= b + c;  // same as: a = a * (b + c)
 ```
 
 Compound assignment is not just shorter — it also avoids repeating the left-hand side, which can matter when the left-hand side is a more complex expression. But its main benefit is readability.
@@ -656,7 +656,7 @@ When two adjacent operators have the **same** precedence, **associativity** deci
 For example, `+` and `-` have the same precedence and associate left to right:
 
 ```cpp
-a - b + c    // parsed as (a - b) + c
+a - b + c  // parsed as (a - b) + c
 ```
 
 Assignment associates right to left, which is why `num1 = num2 = 1000` works: it is parsed as `num1 = (num2 = 1000)`.
@@ -690,7 +690,7 @@ Multiplication has higher precedence than addition, which has higher precedence 
 With parentheses:
 
 ```cpp
-result = a + (b * c);   // same thing, but clearer
+result = a + (b * c);  // same thing, but clearer
 ```
 
 Now consider:
