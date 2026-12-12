@@ -146,7 +146,7 @@ You can initialize an array at the point of declaration using an **initializer l
 #### Full initialization
 
 ```cpp
-int test_scores[5] {100, 95, 99, 97, 88};
+int test_scores[5]{100, 95, 99, 97, 88};
 ```
 
 Element `0` becomes `100`, element `1` becomes `95`, and so on. This is the safest and most predictable form.
@@ -154,7 +154,7 @@ Element `0` becomes `100`, element `1` becomes `95`, and so on. This is the safe
 #### Partial initialization
 
 ```cpp
-int high_scores_per_level[10] {3, 5};
+int high_scores_per_level[10]{3, 5};
 ```
 
 The first two elements become `3` and `5`. **The remaining eight elements are automatically initialized to `0`.** This is a useful and reliable behavior: as soon as you provide at least one initializer, the compiler guarantees that every element gets a defined value.
@@ -162,7 +162,7 @@ The first two elements become `3` and `5`. **The remaining eight elements are au
 #### Zero initialization
 
 ```cpp
-double high_temperatures[365] {0};   // all 365 elements set to 0.0
+double high_temperatures[365]{0};  // all 365 elements set to 0.0
 ```
 
 Providing a single `0` (or an empty `{}`) initializes **all** elements to zero. This is extremely common and highly recommended whenever you do not have specific starting values.
@@ -170,7 +170,7 @@ Providing a single `0` (or an empty `{}`) initializes **all** elements to zero. 
 #### Compiler-determined size
 
 ```cpp
-int another_array[] {1, 2, 3, 4, 5};   // compiler infers size = 5
+int another_array[]{1, 2, 3, 4, 5};  // compiler infers size = 5
 ```
 
 If you omit the size, the compiler counts the initializers and sizes the array accordingly. This is useful when the number of elements is obvious from the data, and it avoids the risk of an accidental mismatch between the declared size and the number of values.
@@ -178,7 +178,7 @@ If you omit the size, the compiler counts the initializers and sizes the array a
 #### A common beginner pitfall
 
 ```cpp
-int scores[5] {100};   // NOT all 100s!
+int scores[5]{100};  // NOT all 100s!
 ```
 
 This sets `scores[0]` to `100` and the remaining four elements to `0`. To set every element to `100`, you must either list all five values or use a loop (covered later).
@@ -196,7 +196,7 @@ array_name[index]
 Given:
 
 ```cpp
-int test_scores[5] {100, 95, 99, 97, 88};
+int test_scores[5]{100, 95, 99, 97, 88};
 ```
 
 | Expression | Value |
@@ -295,7 +295,7 @@ std::cout << movie_ratings[1][2];  // prints 5
 Use nested initializer lists, one set of braces per row:
 
 ```cpp
-int movie_ratings[3][4] {
+int movie_ratings[3][4]{
     {1, 2, 3, 4},
     {2, 3, 4, 5},
     {3, 4, 5, 6}
@@ -404,8 +404,8 @@ The first argument is the size; the second is the value to fill every element wi
 **Vector with an initializer list:**
 
 ```cpp
-vector<char> vowels {'a', 'e', 'i', 'o', 'u'};
-vector<int> test_scores {100, 98, 89, 85, 93};
+vector<char> vowels{'a', 'e', 'i', 'o', 'u'};
+vector<int> test_scores{100, 98, 89, 85, 93};
 ```
 
 > **Note:** Character literals use **single quotes** (`'a'`), not double quotes (`"a"`). Double quotes create string literals, which are a different type.
@@ -423,7 +423,7 @@ vector<int> copy_of_scores(test_scores);  // copy of another vector
 | Empty | `vector<int> v;` | Size 0, no elements |
 | Size only | `vector<int> v(10);` | 10 elements, all `0` |
 | Size + value | `vector<double> v(365, 80.0);` | 365 elements, all `80.0` |
-| Initializer list | `vector<int> v {1, 2, 3};` | 3 elements: `1, 2, 3` |
+| Initializer list | `vector<int> v{1, 2, 3};` | 3 elements: `1, 2, 3` |
 | Copy | `vector<int> v2(v1);` | Copy of `v1` |
 
 ### 3.4 Accessing Vector Elements
@@ -433,12 +433,12 @@ There are two primary ways to access vector elements.
 #### Method 1: Array-style subscripting
 
 ```cpp
-vector<int> test_scores {100, 95, 99, 87, 88};
+vector<int> test_scores{100, 95, 99, 87, 88};
 
 std::cout << test_scores[0];  // 100
 std::cout << test_scores[4];  // 88
 
-test_scores[0] = 90;          // modify element 0
+test_scores[0] = 90;  // modify element 0
 ```
 
 The syntax is identical to arrays. Indexing starts at `0`.
@@ -478,7 +478,7 @@ The name `at` makes the intent clear and readable. More importantly, **`at()` pe
 Example using `size()`:
 
 ```cpp
-vector<int> test_scores {100, 98, 89};
+vector<int> test_scores{100, 98, 89};
 std::cout << "There are " << test_scores.size() << " scores.";  // prints 3
 ```
 
@@ -491,7 +491,7 @@ Because vectors can grow and shrink, asking a vector for its current size is a c
 The `push_back()` method adds a new element to the **end** of the vector. The element you add must be of the same type as the vector’s elements.
 
 ```cpp
-vector<int> test_scores {100, 95, 99};   // size 3
+vector<int> test_scores{100, 95, 99};  // size 3
 
 test_scores.push_back(80);  // now: 100, 95, 99, 80     (size 4)
 test_scores.push_back(90);  // now: 100, 95, 99, 80, 90 (size 5)
@@ -503,7 +503,7 @@ A typical pattern for reading an unknown number of values:
 
 ```cpp
 vector<int> scores;
-int score_to_add {0};
+int score_to_add{0};
 
 // Read values until the user signals end of input (Ctrl+Z / Ctrl+D)
 while (std::cin >> score_to_add) {
@@ -525,7 +525,7 @@ If you use `at()` with an invalid index, C++ **throws an exception** — an indi
 Example:
 
 ```cpp
-vector<int> test_scores {100, 95, 99, 80, 90};  // size 5
+vector<int> test_scores{100, 95, 99, 80, 90};  // size 5
 
 std::cout << test_scores.at(10);  // index 10 is out of range → exception
 ```
@@ -553,7 +553,7 @@ Different compilers may format the message differently, but the information is t
 Just as you can have multi-dimensional arrays, you can have multi-dimensional vectors. A two-dimensional vector is simply a **vector of vectors**:
 
 ```cpp
-vector<vector<int>> movie_ratings {
+vector<vector<int>> movie_ratings{
     {1, 2, 3, 4},
     {2, 3, 4, 5},
     {3, 4, 5, 6}
@@ -656,7 +656,7 @@ In this tutorial, you learned:
 |---|---|---|
 | Declare (empty) | — | `vector<int> v;` |
 | Declare (fixed size) | `int a[5];` | `vector<int> v(5);` |
-| Declare + initialize | `int a[3] {1, 2, 3};` | `vector<int> v {1, 2, 3};` |
+| Declare + initialize | `int a[3]{1, 2, 3};` | `vector<int> v{1, 2, 3};` |
 | Access element | `a[i]` | `v[i]` or `v.at(i)` |
 | Get size | `sizeof(a) / sizeof(a[0])` (only for a true array in the same scope, not a pointer) | `v.size()` (simple) |
 | Add element | Not possible | `v.push_back(x);` |
