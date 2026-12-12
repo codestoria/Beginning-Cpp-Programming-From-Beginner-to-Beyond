@@ -44,7 +44,7 @@ int main() {
             else if (confirm == 'n' || confirm == 'N')
                 cout << "Good - go study!" << endl;
             else
-                cout << "Illegal choice" << endl;
+                cout << "Invalid choice" << endl;
             break;
         }
         default:
