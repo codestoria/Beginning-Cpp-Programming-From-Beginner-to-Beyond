@@ -33,7 +33,7 @@ int main() {
     /***********************************************
      *  Floating point types
      **********************************************/
-    float car_payment{401.23};
+    float car_payment{401.23f};
     cout << "My car payment is " << car_payment << endl;
 
     double pi{3.14159};
