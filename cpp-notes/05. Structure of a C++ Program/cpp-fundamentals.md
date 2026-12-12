@@ -147,7 +147,7 @@ This means that the file you include may itself include other files, and so on. 
 
 **Why this matters.** This is why you must write `#include <iostream>` before using `cin` or `cout`: the declarations for those objects live in the `iostream` header, and the preprocessor is what brings them into your file.
 
-### 3.3 Conditional Compilation (Brief Mention)
+### 3.3 Conditional Compilation
 
 Preprocessor directives are also commonly used to **compile code conditionally**.
 For example, you might want to compile a certain portion of your source code only when building on Windows:
