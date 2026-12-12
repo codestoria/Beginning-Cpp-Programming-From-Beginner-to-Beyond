@@ -29,7 +29,7 @@ int main() {
 
     Displayer<int> d1;
     Displayer<std::string> d2;
-    d1(100);  // displays 100
+    d1(100);      // displays 100
     d2("Frank");  // displays Frank
 
     std::cout << "\nTest2 =================" << std::endl;

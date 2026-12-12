@@ -7,22 +7,22 @@
 using namespace std;
 
 int main() {
-    Mystring a{"Hello"};  // overloaded constructor
-    Mystring b;  // no-args constructor
-    b = a;  // copy assignment: b.operator=(a)
+    Mystring a{"Hello"};   // overloaded constructor
+    Mystring b;            // no-args constructor
+    b = a;                 // copy assignment: b.operator=(a)
     b = "This is a test";  // b.operator=("This is a test");
 
-    Mystring empty;  // no-args constructor
+    Mystring empty;           // no-args constructor
     Mystring larry("Larry");  // overloaded constructor
-    Mystring stooge{larry};  // copy constructor
-    Mystring stooges;  // no-args constructor
+    Mystring stooge{larry};   // copy constructor
+    Mystring stooges;         // no-args constructor
 
     empty = stooge;  // copy assignment operator
 
-    empty.display();  // Larry : 5
-    larry.display();  // Larry : 5
+    empty.display();   // Larry : 5
+    larry.display();   // Larry : 5
     stooge.display();  // Larry : 5
-    empty.display();  // Larry : 5
+    empty.display();   // Larry : 5
 
     stooges = "Larry, Moe, and Curly";
     stooges.display();  // Larry, Moe, and Curly : 21
