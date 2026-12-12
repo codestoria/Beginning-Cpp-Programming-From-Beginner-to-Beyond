@@ -20,7 +20,7 @@
 
 ## 1. Introduction: Why Study Program Structure?
 
-Before you can write meaningful C++ programs, you need a mental model of what a C++ program actually *is*. A C++ source file is not a random collection of instructions — it is assembled from a small set of well-defined components that the compiler understands. If these components are unfamiliar, compiler error messages will look like noise, and subtle bugs (such as an unexpected value read from the keyboard) will be difficult to diagnose.
+Before you can write meaningful C++ programs, you need a mental model of what a C++ program actually *is*. A C++ source file is not a random collection of instructions—it is assembled from a small set of well-defined components that the compiler understands. If these components are unfamiliar, compiler error messages will look like noise, and subtle bugs (such as an unexpected value read from the keyboard) will be difficult to diagnose.
 
 This document covers the essential structural elements of a C++ program:
 
@@ -224,7 +224,7 @@ This code is already clear. Adding `// return zero` next to `return 0;`, or `// 
 **Don't use comments as version control.** A common anti-pattern:
 
 ```cpp
-// 11/11/2017 - Frank fixed bug in ... 
+// 11/11/2017 - Frank fixed bug in ...
 // 11/13/2017 - Joe added function to do ...
 ```
 
@@ -564,5 +564,21 @@ In real-world programs, input is often read into **strings** first and then conv
 **Namespaces** prevent naming conflicts by grouping names into containers. The scope resolution operator `::` selects a name from a specific namespace. You can fully qualify names (`std::cout`), bring in an entire namespace (`using namespace std;`), or bring in specific names (`using std::cout;`). The last option is safest for large programs.
 
 **Streams** (`cin`, `cout`, `cerr`, `clog`) provide a uniform abstraction for I/O. The insertion operator `<<` writes to output streams; the extraction operator `>>` reads from input streams. `endl` inserts a newline and flushes; `\n` inserts a newline without flushing. Input is buffered: characters are processed when Enter is pressed, whitespace terminates extraction, and type mismatches can cause surprising results or a fail state.
+
+Here is a small complete example that brings together a preprocessor directive, comments, `main`, a namespace qualifier, and basic input/output:
+
+```cpp
+#include <iostream>
+
+// Entry point of a hosted C++ program
+int main() {
+    int favorite_number;  // Variable identifier (not a C++ keyword)
+
+    std::cout << "Enter your favorite number: ";
+    std::cin >> favorite_number;
+    std::cout << "Your favorite number is " << favorite_number << std::endl;
+
+    return 0;
+}
 
 With these fundamentals in place, you are ready to move on to variables, data types, and more sophisticated input handling — and you will encounter each of these concepts repeatedly as the course progresses.
