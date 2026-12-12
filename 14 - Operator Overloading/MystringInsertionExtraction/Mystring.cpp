@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include <cstring>
 #include "Mystring.h"
 
@@ -81,9 +82,8 @@ std::ostream &operator<<(std::ostream &os, const Mystring &rhs) {
 
 // overloaded extraction operator
 std::istream &operator>>(std::istream &in, Mystring &rhs) {
-    char *buff = new char[1000];
-    in >> buff;
-    rhs = Mystring{buff};
-    delete[] buff;
+    std::string buff;
+    if (in >> buff)
+        rhs = Mystring{buff.c_str()};
     return in;
 }

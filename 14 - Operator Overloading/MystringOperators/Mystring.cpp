@@ -71,13 +71,13 @@ Mystring Mystring::operator-() const {
     char *buff = new char[std::strlen(str) + 1];
     std::strcpy(buff, str);
     for (size_t i = 0; i < std::strlen(buff); i++)
-        buff[i] = std::tolower(buff[i]);
+        buff[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(buff[i])));
     Mystring temp{buff};
     delete[] buff;
     return temp;
 }
 
-// Concatentate
+// Concatenate
 Mystring Mystring::operator+(const Mystring &rhs) const {
     char *buff = new char[std::strlen(str) + std::strlen(rhs.str) + 1];
     std::strcpy(buff, str);

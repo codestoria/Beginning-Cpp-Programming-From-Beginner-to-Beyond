@@ -1,6 +1,8 @@
 #ifndef _MYSTRING_H_
 #define _MYSTRING_H_
 
+#include <iosfwd>
+
 class Mystring {
     friend Mystring operator-(const Mystring &obj);  // make lowercase
     friend Mystring operator+(const Mystring &lhs, const Mystring &rhs);  // concatenate

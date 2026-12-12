@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include <cstring>
 #include "Mystring.h"
 
@@ -81,10 +82,9 @@ std::ostream &operator<<(std::ostream &os, const Mystring &rhs) {
 
 // overloaded extraction operator
 std::istream &operator>>(std::istream &in, Mystring &rhs) {
-    char *buff = new char[1000];
-    in >> buff;
-    rhs = Mystring{buff};
-    delete[] buff;
+    std::string buff;
+    if (in >> buff)
+        rhs = Mystring{buff.c_str()};
     return in;
 }
 
@@ -113,13 +113,13 @@ Mystring Mystring::operator-() const {
     char *buff = new char[std::strlen(str) + 1];
     std::strcpy(buff, str);
     for (size_t i = 0; i < std::strlen(buff); i++)
-        buff[i] = std::tolower(buff[i]);
+        buff[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(buff[i])));
     Mystring temp{buff};
     delete[] buff;
     return temp;
 }
 
-// Concatentate
+// Concatenate
 Mystring Mystring::operator+(const Mystring &rhs) const {
     char *buff = new char[std::strlen(str) + std::strlen(rhs.str) + 1];
     std::strcpy(buff, str);
@@ -162,7 +162,7 @@ Mystring &Mystring::operator*=(int n) {
 // Pre-increment - make the string upper-case
 Mystring &Mystring::operator++() {  // pre-increment
     for (size_t i = 0; i < std::strlen(str); i++)
-        str[i] = std::toupper(str[i]);
+        str[i] = static_cast<char>(std::toupper(static_cast<unsigned char>(str[i])));
     return *this;
 }
 

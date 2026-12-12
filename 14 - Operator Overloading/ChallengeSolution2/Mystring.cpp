@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include <cstring>
 #include "Mystring.h"
 
@@ -81,10 +82,9 @@ std::ostream &operator<<(std::ostream &os, const Mystring &rhs) {
 
 // overloaded extraction operator
 std::istream &operator>>(std::istream &in, Mystring &rhs) {
-    char *buff = new char[1000];
-    in >> buff;
-    rhs = Mystring{buff};
-    delete[] buff;
+    std::string buff;
+    if (in >> buff)
+        rhs = Mystring{buff.c_str()};
     return in;
 }
 
@@ -113,7 +113,7 @@ Mystring operator-(const Mystring &obj) {
     char *buff = new char[std::strlen(obj.str) + 1];
     std::strcpy(buff, obj.str);
     for (size_t i = 0; i < std::strlen(buff); i++)
-        buff[i] = std::tolower(buff[i]);
+        buff[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(buff[i])));
     Mystring temp{buff};
     delete[] buff;
     return temp;
@@ -152,7 +152,7 @@ Mystring &operator*=(Mystring &lhs, int n) {
 // Make uppercase - pre increment
 Mystring &operator++(Mystring &obj) {
     for (size_t i = 0; i < std::strlen(obj.str); i++)
-        obj.str[i] = std::toupper(obj.str[i]);
+        obj.str[i] = static_cast<char>(std::toupper(static_cast<unsigned char>(obj.str[i])));
     return obj;
 }
 

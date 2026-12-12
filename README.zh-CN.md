@@ -24,7 +24,7 @@
 
 本仓库整理自 Udemy 课程 *Beginning C++ Programming - From Beginner to Beyond* 的学习代码与笔记，涵盖 C++ 基础语法、流程控制、函数、数组与 `vector`、指针与引用、面向对象编程、继承与多态、STL、模板、异常处理、文件 I/O 以及现代 C++ 特性。
 
-仓库内各章节将**概念笔记**与**可运行代码**配对组织，方便后续回顾核心机制、语言细节边界与练习题。
+仓库按章节组织概念笔记和代码示例，其中部分示例刻意演示错误和未定义行为。
 
 ---
 
@@ -53,26 +53,28 @@
 | **11** | Functions（函数） | [笔记](./cpp-notes/11.%20Functions) | [代码](./11%20-%20Functions) |
 | **12** | Pointers and References（指针与引用） | [笔记](./cpp-notes/12.%20Pointers%20and%20References) | [代码](./12%20-%20Pointers%20and%20References) |
 | **13** | OOP — Classes and Objects（面向对象：类与对象） | [笔记](./cpp-notes/13.%20OOP%20-%20Classes%20and%20Objects) | [代码](./13%20-%20OOP%20-%20Classes%20and%20Objects/) |
-| **14** | Operator Overloading（运算符重载） | [笔记](./cpp-notes/14.%20Operator%20Overloading) | 代码 |
-| **15** | Inheritance（继承） | [笔记](./cpp-notes/15.%20Inheritance) | 代码 |
-| **16** | Polymorphism（多态） | [笔记](./cpp-notes/16.%20Polymorphism) | 代码 |
+| **14** | Operator Overloading（运算符重载） | [笔记](./cpp-notes/14.%20Operator%20Overloading) | [代码](./14%20-%20Operator%20Overloading) |
+| **15** | Inheritance（继承） | [笔记](./cpp-notes/15.%20Inheritance) | [代码](./15%20-%20Inheritance) |
+| **16** | Polymorphism（多态） | [笔记](./cpp-notes/16.%20Polymorphism) | [代码](./16%20-%20Polymorphism) |
 | **17** | Smart Pointers（智能指针） | [笔记](./cpp-notes/17.%20Smart%20Pointers) | [代码](./17%20-%20Smart%20Pointers) |
 | **18** | Exception Handling（异常处理） | [笔记](./cpp-notes/18.%20Exception%20Handling) | [代码](./18%20-%20Exception%20Handling) |
 | **19** | I/O and Streams（I/O 与流） | [笔记](./cpp-notes/19.%20IO%20and%20Streams) | [代码](./19%20-%20IO%20and%20Streams) |
 | **20** | The Standard Template Library (STL)（标准模板库 STL） | [笔记](./cpp-notes/20.%20The%20Standard%20Template%20Library%20%28STL%29) | [代码](./20%20-%20The%20Standard%20Template%20Library%20%28STL%29/) |
-| **21** | Lambda Expressions（Lambda 表达式） | [笔记](./cpp-notes/21.%20Lambda%20Expressions) | 代码 |
-| **23** | Enumerations（枚举） | [笔记](./cpp-notes/23.%20Bonus%20Section%20-%20Enumerations) | 代码 |
+| **21** | Lambda Expressions（Lambda 表达式） | [笔记](./cpp-notes/21.%20Lambda%20Expressions) | [代码](./21%20-%20Lambda%20Expressions) |
+| **23** | Enumerations（枚举） | [笔记](./cpp-notes/23.%20Bonus%20Section%20-%20Enumerations) | [代码](./23%20-%20Bonus%20Section%20-%20Enumerations) |
 
 ---
 
 ## 🛠️ 编译与运行
 
-使用现代 C++ 编译器（例如 `g++` 或 `clang++`）编译任意 `.cpp` 文件：
+每个示例目录是一个独立程序。进入示例目录后，使用 C++17 编译器编译目录中的所有 `.cpp` 文件：
 
 ```bash
-g++ -std=c++17 -Wall -Wextra main.cpp -o main
+g++ -std=c++17 -Wall -Wextra *.cpp -o main
 ./main
 ```
+
+部分示例需要标准输入或当前目录中的数据文件。`CompilerErrors` 和 `LinkerError` 刻意展示构建错误；`ShallowCopy` 刻意演示未定义行为，可能崩溃。
 
 ---
 

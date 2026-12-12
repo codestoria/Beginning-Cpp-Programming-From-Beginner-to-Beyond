@@ -24,7 +24,7 @@
 
 My coursework and notes from the Udemy course *Beginning C++ Programming - From Beginner to Beyond* — covering C++ fundamentals, control flow, functions, arrays and vectors, pointers and references, object-oriented programming, inheritance and polymorphism, STL, templates, exception handling, file I/O, and modern C++ features.
 
-Each section in this repository is organized to pair **conceptual notes** with **runnable code**, making it easy to review core mechanics, language edge cases, and practical exercises later.
+The repository pairs conceptual notes with code examples, including exercises that intentionally demonstrate errors and undefined behavior.
 
 ---
 
@@ -53,26 +53,28 @@ You can watch the course lectures on Bilibili for free:
 | **11** | Functions | [Note](./cpp-notes/11.%20Functions) | [Code](./11%20-%20Functions) |
 | **12** | Pointers and References | [Note](./cpp-notes/12.%20Pointers%20and%20References) | [Code](./12%20-%20Pointers%20and%20References) |
 | **13** | OOP — Classes and Objects | [Note](./cpp-notes/13.%20OOP%20-%20Classes%20and%20Objects) | [Code](./13%20-%20OOP%20-%20Classes%20and%20Objects/) |
-| **14** | Operator Overloading | [Note](./cpp-notes/14.%20Operator%20Overloading) | Code |
-| **15** | Inheritance | [Note](./cpp-notes/15.%20Inheritance) | Code |
-| **16** | Polymorphism | [Note](./cpp-notes/16.%20Polymorphism) | Code |
+| **14** | Operator Overloading | [Note](./cpp-notes/14.%20Operator%20Overloading) | [Code](./14%20-%20Operator%20Overloading) |
+| **15** | Inheritance | [Note](./cpp-notes/15.%20Inheritance) | [Code](./15%20-%20Inheritance) |
+| **16** | Polymorphism | [Note](./cpp-notes/16.%20Polymorphism) | [Code](./16%20-%20Polymorphism) |
 | **17** | Smart Pointers | [Note](./cpp-notes/17.%20Smart%20Pointers) | [Code](./17%20-%20Smart%20Pointers) |
 | **18** | Exception Handling | [Note](./cpp-notes/18.%20Exception%20Handling) | [Code](./18%20-%20Exception%20Handling) |
 | **19** | I/O and Streams | [Note](./cpp-notes/19.%20IO%20and%20Streams) | [Code](./19%20-%20IO%20and%20Streams) |
 | **20** | The Standard Template Library (STL) | [Note](./cpp-notes/20.%20The%20Standard%20Template%20Library%20%28STL%29) | [Code](./20%20-%20The%20Standard%20Template%20Library%20%28STL%29/) |
-| **21** | Lambda Expressions | [Note](./cpp-notes/21.%20Lambda%20Expressions) | Code |
-| **23** | Enumerations | [Note](./cpp-notes/23.%20Bonus%20Section%20-%20Enumerations) | Code |
+| **21** | Lambda Expressions | [Note](./cpp-notes/21.%20Lambda%20Expressions) | [Code](./21%20-%20Lambda%20Expressions) |
+| **23** | Enumerations | [Note](./cpp-notes/23.%20Bonus%20Section%20-%20Enumerations) | [Code](./23%20-%20Bonus%20Section%20-%20Enumerations) |
 
 ---
 
 ## 🛠️ Build & Run
 
-Compile any `.cpp` file with a modern C++ compiler (e.g., `g++` or `clang++`):
+Each example directory is a separate program. From the example directory, compile all of its `.cpp` files with a C++17 compiler:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra main.cpp -o main
+g++ -std=c++17 -Wall -Wextra *.cpp -o main
 ./main
 ```
+
+Some examples read from standard input or files in their own directory. `CompilerErrors` and `LinkerError` intentionally fail to build; `ShallowCopy` intentionally demonstrates undefined behavior and may crash.
 
 ---
 

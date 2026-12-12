@@ -39,11 +39,13 @@ int main() {
     cout << s3 << endl;  // abcdefabcdefabcdefabcdefabcdef
 
     Mystring repeat_string;
-    int repeat_times;
+    int repeat_times{};
     cout << "Enter a string to repeat: " << endl;
-    cin >> repeat_string;
+    if (!(cin >> repeat_string))
+        return 1;
     cout << "How many times would you like it repeated? " << endl;
-    cin >> repeat_times;
+    if (!(cin >> repeat_times))
+        return 1;
     repeat_string *= repeat_times;
     cout << "The resulting string is: " << repeat_string << endl;
 
