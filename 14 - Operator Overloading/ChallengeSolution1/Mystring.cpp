@@ -2,78 +2,76 @@
 #include <cstring>
 #include "Mystring.h"
 
- // No-args constructor
-Mystring::Mystring() 
-    : str{nullptr} {
+// No-args constructor
+Mystring::Mystring() : str{nullptr} {
     str = new char[1];
     *str = '\0';
 }
 
 // Overloaded constructor
-Mystring::Mystring(const char *s) 
-    : str {nullptr} {
-        if (s==nullptr) {
-            str = new char[1];
-            *str = '\0';
-        } else {
-            str = new char[strlen(s)+1];
-            strcpy(str, s);
-        }
+Mystring::Mystring(const char *s) : str{nullptr} {
+    if (s == nullptr) {
+        str = new char[1];
+        *str = '\0';
+    } else {
+        str = new char[strlen(s) + 1];
+        strcpy(str, s);
+    }
 }
 
 // Copy constructor
-Mystring::Mystring(const Mystring &source) 
-    : str{nullptr} {
-        str = new char[strlen(source.str)+ 1];
-        strcpy(str, source.str);
- //       std::cout << "Copy constructor used" << std::endl;
-
+Mystring::Mystring(const Mystring &source) : str{nullptr} {
+    str = new char[strlen(source.str) + 1];
+    strcpy(str, source.str);
+    //       std::cout << "Copy constructor used" << std::endl;
 }
 
 // Move constructor
-Mystring::Mystring( Mystring &&source) 
-    :str(source.str) {
-        source.str = nullptr;
-//        std::cout << "Move constructor used" << std::endl;
+Mystring::Mystring(Mystring &&source) : str(source.str) {
+    source.str = nullptr;
+    //        std::cout << "Move constructor used" << std::endl;
 }
 
- // Destructor
+// Destructor
 Mystring::~Mystring() {
-    delete [] str;
+    delete[] str;
 }
 
- // Copy assignment
+// Copy assignment
 Mystring &Mystring::operator=(const Mystring &rhs) {
-//    std::cout << "Using copy assignment" << std::endl;
+    //    std::cout << "Using copy assignment" << std::endl;
 
-    if (this == &rhs) 
+    if (this == &rhs)
         return *this;
-    delete [] str;
+    delete[] str;
     str = new char[strlen(rhs.str) + 1];
     strcpy(str, rhs.str);
     return *this;
 }
 
 // Move assignment
-Mystring &Mystring::operator=( Mystring &&rhs) {
- //   std::cout << "Using move assignment" << std::endl;
-    if (this == &rhs) 
+Mystring &Mystring::operator=(Mystring &&rhs) {
+    //   std::cout << "Using move assignment" << std::endl;
+    if (this == &rhs)
         return *this;
-    delete [] str;
+    delete[] str;
     str = rhs.str;
     rhs.str = nullptr;
     return *this;
 }
-
 
 // Display method
 void Mystring::display() const {
     std::cout << str << " : " << get_length() << std::endl;
 }
 
- // getters
- int Mystring::get_length() const { return strlen(str); }
- const char *Mystring::get_str() const { return str; }
+// getters
+int Mystring::get_length() const {
+    return strlen(str);
+}
+const char *Mystring::get_str() const {
+    return str;
+}
 
 // overloaded insertion operator
 std::ostream &operator<<(std::ostream &os, const Mystring &rhs) {
@@ -86,10 +84,9 @@ std::istream &operator>>(std::istream &in, Mystring &rhs) {
     char *buff = new char[1000];
     in >> buff;
     rhs = Mystring{buff};
-    delete [] buff;
+    delete[] buff;
     return in;
 }
-
 
 // Equality
 bool Mystring::operator==(const Mystring &rhs) const {
@@ -113,12 +110,12 @@ bool Mystring::operator>(const Mystring &rhs) const {
 
 // Make lowercase
 Mystring Mystring::operator-() const {
-    char *buff= new char[std::strlen(str) + 1];
+    char *buff = new char[std::strlen(str) + 1];
     std::strcpy(buff, str);
-    for (size_t i=0; i<std::strlen(buff); i++)
+    for (size_t i = 0; i < std::strlen(buff); i++)
         buff[i] = std::tolower(buff[i]);
-    Mystring temp {buff};
-    delete [] buff;
+    Mystring temp{buff};
+    delete[] buff;
     return temp;
 }
 
@@ -127,13 +124,13 @@ Mystring Mystring::operator+(const Mystring &rhs) const {
     char *buff = new char[std::strlen(str) + std::strlen(rhs.str) + 1];
     std::strcpy(buff, str);
     std::strcat(buff, rhs.str);
-    Mystring temp {buff};
-    delete [] buff;
+    Mystring temp{buff};
+    delete[] buff;
     return temp;
 }
 
 // Concat and assign
-Mystring &Mystring::operator+=(const Mystring &rhs)  {
+Mystring &Mystring::operator+=(const Mystring &rhs) {
     *this = *this + rhs;
     return *this;
 }
@@ -141,7 +138,7 @@ Mystring &Mystring::operator+=(const Mystring &rhs)  {
 // repeat
 Mystring Mystring::operator*(int n) const {
     Mystring temp;
-    for (int i=1; i<= n; i++)
+    for (int i = 1; i <= n; i++)
         temp = temp + *this;
     return temp;
     /*
@@ -160,18 +157,18 @@ Mystring Mystring::operator*(int n) const {
 Mystring &Mystring::operator*=(int n) {
     *this = *this * n;
     return *this;
-}                             
+}
 
 // Pre-increment - make the string upper-case
-Mystring &Mystring::operator++()   {  // pre-increment
-    for (size_t i=0; i<std::strlen(str); i++)
-        str[i] = std::toupper(str[i]);   
-   return *this;
+Mystring &Mystring::operator++() {  // pre-increment
+    for (size_t i = 0; i < std::strlen(str); i++)
+        str[i] = std::toupper(str[i]);
+    return *this;
 }
 
 //Post-increment - make the string upper-case
-Mystring Mystring::operator++(int) { // post-increment
-   Mystring temp (*this);       // make a copy
-   operator++();                    // call pre-increment - make sure you call preincrement!
-   return temp;                     // return the old value
+Mystring Mystring::operator++(int) {  // post-increment
+    Mystring temp(*this);  // make a copy
+    operator++();  // call pre-increment - make sure you call preincrement!
+    return temp;  // return the old value
 }
