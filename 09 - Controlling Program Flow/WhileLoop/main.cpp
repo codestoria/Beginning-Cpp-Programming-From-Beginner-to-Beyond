@@ -5,10 +5,9 @@
 
 using namespace std;
 
-int main()
-{
+int main() {
     // 1. Countdown
-    int countdown_num {};
+    int countdown_num{};
     cout << "Enter a positive integer - start the countdown: ";
     cin >> countdown_num;
 
@@ -19,18 +18,18 @@ int main()
     cout << "Blastoff!" << endl;
 
     // 2. Count up
-    int count_up_num {};
+    int count_up_num{};
     cout << "Enter a positive integer to count up to: ";
     cin >> count_up_num;
 
-    int i {1};
+    int i{1};
     while (i <= count_up_num) {
         cout << i << endl;
         ++i;
     }
 
     // 3. Validate integer less than 100
-    int limit_number {};
+    int limit_number{};
     cout << "Enter an integer less than 100: ";
     cin >> limit_number;
 
@@ -42,8 +41,8 @@ int main()
     cout << "Thanks" << endl;
 
     // 4. Validate integer between 1 and 5
-    bool done {false};
-    int menu_number {0};
+    bool done{false};
+    int menu_number{0};
 
     while (!done) {
         cout << "Enter an integer between 1 and 5: ";

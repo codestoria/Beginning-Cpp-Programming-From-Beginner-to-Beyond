@@ -8,8 +8,7 @@
 
 using namespace std;
 
-int main()
-{
+int main() {
     cout << "sizeof information" << endl;
     cout << "========================" << endl;
 
@@ -49,12 +48,12 @@ int main()
     cout << "========================" << endl;
 
     cout << "sizeof using variable names" << endl;
-    int age {21};
+    int age{21};
     cout << "age is " << sizeof(age) << " bytes." << endl;
     // or
     cout << "age is " << sizeof age << " bytes." << endl;
 
-    double wage {22.24};
+    double wage{22.24};
     cout << "wage is " << sizeof(wage) << " bytes." << endl;
     // or
     cout << "wage is " << sizeof wage << " bytes." << endl;

@@ -10,9 +10,8 @@
 
 using namespace std;
 
-int main()
-{
-    char letter_grade {};
+int main() {
+    char letter_grade{};
 
     cout << "Enter the letter grade you expect on the exam: ";
     cin >> letter_grade;
@@ -37,7 +36,7 @@ int main()
         case 'f':
         case 'F':
         {
-            char confirm {};
+            char confirm{};
             cout << "Are you sure (Y/N)? ";
             cin >> confirm;
             if (confirm == 'y' || confirm == 'Y')

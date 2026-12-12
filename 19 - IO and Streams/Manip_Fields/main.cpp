@@ -10,9 +10,9 @@ void ruler() {
 }
 
 int main() {
-    int num1 {1234};
-    double num2 {1234.5678};
-    std::string hello {"Hello"};
+    int num1{1234};
+    double num2{1234.5678};
+    std::string hello{"Hello"};
 
     // Default formatting
     std::cout << "\n--Defaults -------------------------------------------------------------------" << std::endl;

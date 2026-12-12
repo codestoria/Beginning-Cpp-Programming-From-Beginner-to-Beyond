@@ -34,17 +34,16 @@ Pseudocode:
 
 using namespace std;
 
-int main()
-{
+int main() {
     cout << "Hello, welcome to Frank's Carpet Cleaning Service" << endl;
     cout << "\nHow many rooms would you like cleaned? ";
 
-    int number_of_rooms {0};
+    int number_of_rooms{0};
     cin >> number_of_rooms;
 
-    const double price_per_room {30.0};
-    const double sales_tax {0.06};
-    const int estimate_expiry {30};  // days
+    const double price_per_room{30.0};
+    const double sales_tax{0.06};
+    const int estimate_expiry{30};  // days
 
     cout << "\nEstimate for carpet cleaning service" << endl;
     cout << "Number of rooms: " << number_of_rooms << endl;

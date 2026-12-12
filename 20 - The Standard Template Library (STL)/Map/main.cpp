@@ -30,7 +30,7 @@ void test1() {
     // Demonstrate basic map operations
     std::cout << "\nTest1 =========================" << std::endl;
 
-    std::map<std::string, int> m {
+    std::map<std::string, int> m{
         {"Larry", 3},
         {"Moe", 1},
         {"Curly", 2}
@@ -66,7 +66,7 @@ void test1() {
 void test2() {
     std::cout << "\nTest2 =========================" << std::endl;
 
-    std::map<std::string, std::set<int>> grades {
+    std::map<std::string, std::set<int>> grades{
         {"Larry", {100, 90}},
         {"Moe",  {94}},
         {"Curly", {80, 90, 100}}

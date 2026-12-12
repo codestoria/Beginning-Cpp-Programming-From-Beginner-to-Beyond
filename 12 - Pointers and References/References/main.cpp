@@ -9,8 +9,8 @@
 using namespace std;
 
 int main() {
-    int num {100};
-    int &ref {num};
+    int num{100};
+    int &ref{num};
 
     cout << num << endl;
     cout << ref << endl;
@@ -27,7 +27,7 @@ int main() {
 
     cout << "\n---------------------------------" << endl;
 
-    vector<string> stooges {"Larry", "Moe", "Curly"};
+    vector<string> stooges{"Larry", "Moe", "Curly"};
 
     for (auto str : stooges)
         str = "Funny";               // str is a COPY of each vector element

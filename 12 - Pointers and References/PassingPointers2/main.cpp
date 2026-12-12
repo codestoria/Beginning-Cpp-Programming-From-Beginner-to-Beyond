@@ -12,7 +12,7 @@ void swap_values(int *a, int *b) {
 }
 
 int main() {
-    int x {100}, y {200};
+    int x{100}, y{200};
     cout << "\nx: " << x << endl;
     cout << "y: " << y << endl;
 

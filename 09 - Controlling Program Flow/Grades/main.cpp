@@ -10,13 +10,12 @@
 
 using namespace std;
 
-int main()
-{
-    int score {};
+int main() {
+    int score{};
     cout << "Enter your score on the exam (0-100): ";
     cin >> score;
 
-    char letter_grade {};
+    char letter_grade{};
 
     if (score >= 0 && score <= 100) {
         if (score >= 90) {

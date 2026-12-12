@@ -6,9 +6,8 @@
 
 using namespace std;
 
-int main()
-{
-    char selection {};
+int main() {
+    char selection{};
 
     do {
         cout << "\n---------------------" << endl;

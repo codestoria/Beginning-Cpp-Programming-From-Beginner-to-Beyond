@@ -19,7 +19,7 @@ void display(const std::deque<T> &d) {
 void test1() {
     std::cout << "\nTest1 =========================" << std::endl;
 
-    std::deque<int> d {1, 2, 3, 4, 5};
+    std::deque<int> d{1, 2, 3, 4, 5};
     display(d);
 
     d = {2, 4, 5, 6};
@@ -37,7 +37,7 @@ void test2() {
     // Demonstrate push and pop operations
     std::cout << "\nTest2 =========================" << std::endl;
 
-    std::deque<int> d {0, 0, 0};
+    std::deque<int> d{0, 0, 0};
     display(d);
 
     d.push_back(10);
@@ -61,7 +61,7 @@ void test3() {
     // Insert even numbers to the back, odd numbers to the front
     std::cout << "\nTest3 =========================" << std::endl;
 
-    std::vector<int> vec {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::vector<int> vec{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     std::deque<int> d;
 
     for (const auto &elem : vec) {
@@ -77,7 +77,7 @@ void test4() {
     // Compare ordering from push_front and push_back
     std::cout << "\nTest4 =========================" << std::endl;
 
-    std::vector<int> vec {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::vector<int> vec{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     std::deque<int> d;
 
     for (const auto &elem : vec) {
@@ -97,7 +97,7 @@ void test5() {
     // Replicate test4 behavior using std::copy and inserter iterators
     std::cout << "\nTest5 =========================" << std::endl;
 
-    std::vector<int> vec {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::vector<int> vec{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     std::deque<int> d;
 
     std::copy(vec.begin(), vec.end(), std::front_inserter(d));

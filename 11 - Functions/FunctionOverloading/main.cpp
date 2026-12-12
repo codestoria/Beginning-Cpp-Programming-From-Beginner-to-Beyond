@@ -47,12 +47,12 @@ int main() {
 
     print("C-style string");  // C-style string is converted to a C++ string
 
-    string s {"C++ string"};
+    string s{"C++ string"};
     print(s);  // C++ string
 
     print("C-style string", s);  // First argument is converted to a C++ string
 
-    vector<string> three_stooges {"Larry", "Moe", "Curly"};
+    vector<string> three_stooges{"Larry", "Moe", "Curly"};
     print(three_stooges);
 
     cout << endl;

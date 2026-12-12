@@ -123,7 +123,7 @@ int count_occurrences(const vector<int> &v, int target);
 
 int main() {
     vector<int> numbers;  // our list of numbers
-    char selection {};
+    char selection{};
 
     do {
         display_menu();
@@ -182,7 +182,7 @@ This function simply reads a character selection from
 stdin and returns it as upper case.
 ***************************************************************/
 char get_selection() {
-    char selection {};
+    char selection{};
     cin >> selection;
     return static_cast<char>(toupper(static_cast<unsigned char>(selection)));
 }
@@ -208,7 +208,7 @@ Note that the vector parameter must NOT be const since
 it will be changing the list of numbers.
 ***************************************************************/
 void handle_add(vector<int> &v) {
-    int num_to_add {};
+    int num_to_add{};
     cout << "Enter an integer to add to the list: ";
     cin >> num_to_add;
     v.push_back(num_to_add);
@@ -261,7 +261,7 @@ Note that the parameter is a const reference parameter.
 This function should NOT modify the list of numbers.
 ***************************************************************/
 void handle_find(const vector<int> &v) {
-    int target {};
+    int target{};
     cout << "Enter the number to find: ";
     cin >> target;
 
@@ -322,7 +322,7 @@ This function should NOT modify the list of numbers.
 Note: the list must not be empty.
 ***************************************************************/
 double calculate_mean(const vector<int> &v) {
-    int total {};
+    int total{};
     for (auto num : v)
         total += num;
     return static_cast<double>(total) / v.size();
@@ -367,7 +367,7 @@ Note that the parameter is a const reference parameter.
 This function should NOT modify the list of numbers.
 ***************************************************************/
 int count_occurrences(const vector<int> &v, int target) {
-    int count {};
+    int count{};
     for (auto num : v)
         if (num == target)
             ++count;

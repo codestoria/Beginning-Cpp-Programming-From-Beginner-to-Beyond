@@ -6,7 +6,7 @@
 #include <iomanip>
 
 int main() {
-    int num {255};
+    int num{255};
 
     // Display values using different numeric bases
     std::cout << "\n------------------------------------------------------------" << std::endl;

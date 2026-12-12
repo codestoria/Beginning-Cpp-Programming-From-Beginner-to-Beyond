@@ -62,11 +62,11 @@ int main() {
         }
     };
 
-    const int total_width  {70};
-    const int field1_width {20};  // Country name
-    const int field2_width {20};  // City name
-    const int field3_width {15};  // Population
-    const int field4_width {15};  // Cost
+    const int total_width{70};
+    const int field1_width{20};  // Country name
+    const int field2_width{20};  // City name
+    const int field3_width{15};  // Population
+    const int field4_width{15};  // Cost
 
     // Center the report title within the total report width
     ruler();

@@ -3,15 +3,14 @@
 
 using namespace std;
 
-int main()
-{
+int main() {
     string s0;
-    string s1 {"Apple"};
-    string s2 {"Banana"};
-    string s3 {"Kiwi"};
-    string s4 {"apple"};
-    string s5 {s1};         // Apple
-    string s6 {s1, 0, 3};   // App
+    string s1{"Apple"};
+    string s2{"Banana"};
+    string s3{"Kiwi"};
+    string s4{"apple"};
+    string s5{s1};         // Apple
+    string s6{s1, 0, 3};   // App
     string s7 (10, 'X');    // XXXXXXXXXX
 
     cout << s0 << endl;              // No garbage
@@ -67,7 +66,7 @@ int main()
     cout << "\nLooping" << "\n------------------------------------------" << endl;
 
     s1 = "Apple";
-    for (size_t i {0}; i < s1.length(); ++i)
+    for (size_t i{0}; i < s1.length(); ++i)
         cout << s1.at(i);  // or s1[i]  -> Apple
     cout << endl;
 
@@ -94,7 +93,7 @@ int main()
     // getline
     cout << "\ngetline" << "\n------------------------------------------" << endl;
 
-    string full_name {};
+    string full_name{};
 
     cout << "Enter your full name: ";
     getline(cin, full_name);
@@ -105,7 +104,7 @@ int main()
     cout << "\nfind" << "\n------------------------------------------" << endl;
 
     s1 = "The secret word is Boo";
-    string word {};
+    string word{};
 
     cout << "Enter the word to find: ";
     cin >> word;

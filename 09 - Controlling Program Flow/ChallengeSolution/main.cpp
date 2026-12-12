@@ -67,10 +67,9 @@ Good luck!
 
 using namespace std;
 
-int main()
-{
-    vector<int> numbers {};
-    char selection {};
+int main() {
+    vector<int> numbers{};
+    char selection{};
 
     do {
         cout << "\nP - Print numbers" << endl;
@@ -93,7 +92,7 @@ int main()
                 cout << "]" << endl;
             }
         } else if (selection == 'A' || selection == 'a') {
-            int num_to_add {};
+            int num_to_add{};
             cout << "Enter an integer to add to the list: ";
             cin >> num_to_add;
             numbers.push_back(num_to_add);
@@ -102,7 +101,7 @@ int main()
             if (numbers.empty()) {
                 cout << "Unable to calculate the mean - no data" << endl;
             } else {
-                int total {};
+                int total{};
                 for (auto num : numbers) {
                     total += num;
                 }

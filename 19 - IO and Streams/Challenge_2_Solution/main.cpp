@@ -35,7 +35,7 @@ void print_student(const std::string &student, int score) {
 
 // Return the count of correct answers
 int process_response(const std::string &response, const std::string &answer_key) {
-    int score {0};
+    int score{0};
     const size_t limit = std::min(response.size(), answer_key.size());
     for (size_t i = 0; i < limit; ++i) {
         if (response.at(i) == answer_key.at(i)) {
@@ -47,12 +47,12 @@ int process_response(const std::string &response, const std::string &answer_key)
 
 int main() {
     std::ifstream in_file;
-    std::string answer_key {};
-    std::string name {};
-    std::string response {};
-    int running_sum {0};
-    int total_students {0};
-    double average_score {0.0};
+    std::string answer_key{};
+    std::string name{};
+    std::string response{};
+    int running_sum{0};
+    int total_students{0};
+    double average_score{0.0};
 
     in_file.open("responses.txt");
     if (!in_file) {

@@ -5,11 +5,10 @@
 
 using namespace std;
 
-int main()
-{
-    int num {};
-    const int lower {10};
-    const int upper {20};
+int main() {
+    int num{};
+    const int lower{10};
+    const int upper{20};
 
     cout << boolalpha;
 
@@ -19,7 +18,7 @@ int main()
     cout << "Enter an integer - the bounds are " << lower << " and " << upper << ": ";
     cin >> num;
 
-    bool within_bounds {false};
+    bool within_bounds{false};
     within_bounds = (num >= lower && num <= upper);
     cout << num << " is between " << lower << " and " << upper << ": " << within_bounds << endl;
 
@@ -28,7 +27,7 @@ int main()
     cout << "\nEnter an integer - the bounds are " << lower << " and " << upper << ": ";
     cin >> num;
 
-    bool outside_bounds {false};
+    bool outside_bounds{false};
     outside_bounds = (num < lower || num > upper);
     cout << num << " is outside the bounds " << lower << " and " << upper << ": " << outside_bounds << endl;
 
@@ -37,18 +36,18 @@ int main()
     cout << "\nEnter an integer - the bounds are " << lower << " and " << upper << ": ";
     cin >> num;
 
-    bool on_bounds {false};
+    bool on_bounds{false};
     on_bounds = (num == lower || num == upper);
     cout << num << " is on one of the bounds which are " << lower << " and " << upper << ": " << on_bounds << endl;
 
 
     // Determine if you need to wear a coat based on temperature and wind speed
-    bool wear_coat {false};
-    double temperature {};
-    int wind_speed {};
+    bool wear_coat{false};
+    double temperature{};
+    int wind_speed{};
 
-    const int wind_speed_for_coat {25};        // wind over this value requires a coat
-    const double temperature_for_coat {45.0};  // temperature below this value requires a coat
+    const int wind_speed_for_coat{25};        // wind over this value requires a coat
+    const double temperature_for_coat{45.0};  // temperature below this value requires a coat
 
 
     // Require a coat if either wind is too high OR temperature is too low

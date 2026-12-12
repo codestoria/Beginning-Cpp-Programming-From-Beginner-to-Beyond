@@ -12,13 +12,13 @@ void my_swap(int *a, int *b) {
 }
 
 int main() {
-    int i {5};
+    int i{5};
     while (i > 0) {
         cout << i << endl;
         i--;
     }
 
-    int x {100}, y {200};
+    int x{100}, y{200};
     cout << "\nx: " << x << endl;
     cout << "y: " << y << endl;
 

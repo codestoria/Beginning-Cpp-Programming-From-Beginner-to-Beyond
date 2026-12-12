@@ -5,13 +5,12 @@
 
 using namespace std;
 
-int main()
-{
+int main() {
     enum class Direction {
         left, right, up, down
     };
 
-    Direction heading {Direction::left};
+    Direction heading{Direction::left};
 
     switch (heading) {
         case Direction::left:

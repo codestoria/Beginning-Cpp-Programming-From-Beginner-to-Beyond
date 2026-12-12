@@ -8,8 +8,8 @@
 using namespace std;
 
 int main() {
-    int score {100};
-    int *score_ptr {&score};
+    int score{100};
+    int *score_ptr{&score};
 
     cout << *score_ptr << endl;  // 100
 
@@ -20,9 +20,9 @@ int main() {
 
     cout << "\n------------------------------" << endl;
 
-    double high_temp {100.7};
-    double low_temp {37.4};
-    double *temp_ptr {&high_temp};
+    double high_temp{100.7};
+    double low_temp{37.4};
+    double *temp_ptr{&high_temp};
 
     cout << *temp_ptr << endl;  // 100.7
     temp_ptr = &low_temp;
@@ -30,8 +30,8 @@ int main() {
 
     cout << "\n------------------------------" << endl;
 
-    string name {"Frank"};
-    string *string_ptr {&name};
+    string name{"Frank"};
+    string *string_ptr{&name};
 
     cout << *string_ptr << endl;  // Frank
     name = "James";
@@ -39,8 +39,8 @@ int main() {
 
     cout << "\n------------------------------" << endl;
 
-    vector<string> stooges {"Larry", "Moe", "Curly"};
-    vector<string> *vector_ptr {nullptr};
+    vector<string> stooges{"Larry", "Moe", "Curly"};
+    vector<string> *vector_ptr{nullptr};
 
     vector_ptr = &stooges;
 

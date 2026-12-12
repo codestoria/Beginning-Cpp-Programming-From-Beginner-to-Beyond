@@ -47,7 +47,7 @@ void display(const std::list<T> &l) {
 void test1() {
     std::cout << "\nTest1 =========================" << std::endl;
 
-    std::list<int> l1 {1, 2, 3, 4, 5};
+    std::list<int> l1{1, 2, 3, 4, 5};
     display(l1);
 
     std::list<std::string> l2;
@@ -66,7 +66,7 @@ void test1() {
 void test2() {
     std::cout << "\nTest2 =========================" << std::endl;
 
-    std::list<int> l {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::list<int> l{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     display(l);
     std::cout << "Size  : " << l.size() << std::endl;
     std::cout << "Front : " << l.front() << std::endl;
@@ -80,7 +80,7 @@ void test2() {
 void test3() {
     std::cout << "\nTest3 =========================" << std::endl;
 
-    std::list<int> l {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::list<int> l{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     display(l);
 
     l.resize(5);
@@ -97,7 +97,7 @@ void test3() {
 void test4() {
     std::cout << "\nTest4 =========================" << std::endl;
 
-    std::list<int> l {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::list<int> l{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     display(l);
 
     auto it = std::find(l.begin(), l.end(), 5);
@@ -106,7 +106,7 @@ void test4() {
     }
     display(l);
 
-    std::list<int> l2 {1000, 2000, 3000};
+    std::list<int> l2{1000, 2000, 3000};
     l.insert(it, l2.begin(), l2.end());
     display(l);
 
@@ -120,7 +120,7 @@ void test4() {
 void test5() {
     std::cout << "\nTest5 =========================" << std::endl;
 
-    std::list<Person> stooges {
+    std::list<Person> stooges{
         {"Larry", 18},
         {"Moe", 25},
         {"Curly", 17}
@@ -149,7 +149,7 @@ void test5() {
 void test6() {
     std::cout << "\nTest6 =========================" << std::endl;
 
-    std::list<Person> stooges {
+    std::list<Person> stooges{
         {"Larry", 18},
         {"Moe", 25},
         {"Curly", 17}

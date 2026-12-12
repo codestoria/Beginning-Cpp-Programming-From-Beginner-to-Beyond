@@ -5,9 +5,8 @@
 
 using namespace std;
 
-int main()
-{
-    int num1 {}, num2 {};
+int main() {
+    int num1{}, num2{};
 
     cout << "Enter two integers separated by a space: ";
     cin >> num1 >> num2;

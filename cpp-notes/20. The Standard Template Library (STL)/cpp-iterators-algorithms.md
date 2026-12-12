@@ -71,7 +71,7 @@ Mathematically, `[begin, end)` includes `begin` and stops *immediately before* `
 #include <vector>
 
 int main() {
-    std::vector<int> nums {10, 20, 30, 40};
+    std::vector<int> nums{10, 20, 30, 40};
 
     // 1. Mutable iterator: allows reading and modifying elements
     for (auto it = nums.begin(); it != nums.end(); ++it) {
@@ -154,7 +154,7 @@ Many algorithms allow you to supply custom rules — such as counting numbers th
 #include <vector>
 
 int main() {
-    std::vector<int> scores {55, 72, 88, 94, 61};
+    std::vector<int> scores{55, 72, 88, 94, 61};
     int passing_grade = 70;
 
     // Capture 'passing_grade' by value to check if each score passes
@@ -179,7 +179,7 @@ int main() {
 #include <vector>
 
 int main() {
-    std::vector<int> data {1, 2, 3, 4, 5, 6, 3};
+    std::vector<int> data{1, 2, 3, 4, 5, 6, 3};
 
     // 1. std::find: Returns an iterator to the first match, or data.end() if absent
     auto it = std::find(data.begin(), data.end(), 4);
@@ -210,7 +210,7 @@ These algorithms short-circuit as soon as the final answer is determined:
 #include <vector>
 
 int main() {
-    std::vector<int> scores {85, 92, 78, 95};
+    std::vector<int> scores{85, 92, 78, 95};
 
     bool all_passed = std::all_of(scores.begin(), scores.end(), [](int s) {
         return s >= 60;
@@ -242,14 +242,14 @@ int main() {
 
 int main() {
     // Example A: Transform a string to uppercase in-place
-    std::string text {"modern c++ stl"};
+    std::string text{"modern c++ stl"};
     std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) {
         return static_cast<char>(std::toupper(c));
     });
     std::cout << text << "\n";  // Output: MODERN C++ STL
 
     // Example B: Filter elements > 10 into an initially empty vector
-    std::vector<int> src {5, 12, 8, 25, 3, 19};
+    std::vector<int> src{5, 12, 8, 25, 3, 19};
     std::vector<int> dst; // Empty!
 
     std::copy_if(src.begin(), src.end(), std::back_inserter(dst), [](int x) {
@@ -274,7 +274,7 @@ int main() {
 #include <vector>
 
 int main() {
-    std::vector<double> prices {10.5, 20.25, 5.25};
+    std::vector<double> prices{10.5, 20.25, 5.25};
 
     // CRITICAL: std::accumulate deduces its internal accumulator type AND return
     // type from the 3rd argument! Passing 0 (int) instead of 0.0 (double) would
@@ -324,7 +324,7 @@ public:
 int main() {
     // 1. std::set automatically keeps Students ordered by id via operator<
     // (and deduplicates by equivalence, not operator==)
-    std::set<Student> roster { {"Alice", 102}, {"Bob", 101} };
+    std::set<Student> roster{ {"Alice", 102}, {"Bob", 101} };
 
     // 2. For std::set, prefer member .find() (O(log n), uses equivalence via operator<)
     // over generic std::find (O(n) linear scan, uses operator==)
@@ -336,7 +336,7 @@ int main() {
 
     // 3. Need a DIFFERENT sort order (e.g., alphabetical by name) without changing
     // operator<? Pass a custom comparator lambda as the 3rd argument to std::sort!
-    std::vector<Student> vec { {"Charlie", 103}, {"Alice", 102}, {"Bob", 101} };
+    std::vector<Student> vec{ {"Charlie", 103}, {"Alice", 102}, {"Bob", 101} };
     std::sort(vec.begin(), vec.end(), [](const Student& a, const Student& b) {
         return a.name < b.name;
     });

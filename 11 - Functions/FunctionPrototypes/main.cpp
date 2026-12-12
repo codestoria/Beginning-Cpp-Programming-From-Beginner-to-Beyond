@@ -12,7 +12,7 @@ double calc_area_circle(double radius);
 void area_circle();
 void volume_cylinder();
 
-const double pi {3.14159};
+const double pi{3.14159};
 
 int main() {
     area_circle();
@@ -30,7 +30,7 @@ double calc_area_circle(double radius) {
 }
 
 void area_circle() {
-    double radius {};
+    double radius{};
     cout << "\nEnter the radius of the circle: ";
     cin >> radius;
     cout << "The area of a circle with radius " << radius
@@ -38,8 +38,8 @@ void area_circle() {
 }
 
 void volume_cylinder() {
-    double radius {};
-    double height {};
+    double radius{};
+    double height{};
 
     cout << "\nEnter the radius of the cylinder: ";
     cin >> radius;

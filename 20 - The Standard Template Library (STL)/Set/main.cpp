@@ -45,7 +45,7 @@ void test1() {
     // Demonstrate basic set operations
     std::cout << "\nTest1 =========================" << std::endl;
 
-    std::set<int> s1 {1, 4, 3, 5, 2};
+    std::set<int> s1{1, 4, 3, 5, 2};
     display(s1);
 
     s1 = {1, 2, 3, 1, 1, 2, 2, 3, 3, 4, 5};
@@ -71,7 +71,7 @@ void test1() {
 void test2() {
     std::cout << "\nTest2 =========================" << std::endl;
 
-    std::set<Person> stooges {
+    std::set<Person> stooges{
         {"Larry", 1},
         {"Moe", 2},
         {"Curly", 3}
@@ -98,7 +98,7 @@ void test2() {
 void test3() {
     std::cout << "\nTest3 =========================" << std::endl;
 
-    std::set<std::string> s {"A", "B", "C"};
+    std::set<std::string> s{"A", "B", "C"};
     display(s);
 
     auto result = s.insert("D");

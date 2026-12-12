@@ -6,12 +6,11 @@
 
 using namespace std;
 
-int main()
-{
-    char first_name[20] {};
-    char last_name[20]  {};
-    char full_name[50]  {};
-    char temp[50]       {};
+int main() {
+    char first_name[20]{};
+    char last_name[20]{};
+    char full_name[50]{};
+    char temp[50]{};
 
     cout << first_name << endl;
 
@@ -54,7 +53,7 @@ int main()
     cout << "-------------------------------" << endl;
 
     size_t len = strlen(full_name);
-    for (size_t i {0}; i < len; ++i) {
+    for (size_t i{0}; i < len; ++i) {
         if (isalpha(static_cast<unsigned char>(full_name[i])))
             full_name[i] = static_cast<char>(
                 toupper(static_cast<unsigned char>(full_name[i]))

@@ -21,7 +21,7 @@ void display(const std::vector<int> &vec) {
 
 void test1() {
     std::cout << "\n=============================" << std::endl;
-    std::vector<int> nums1 {1, 2, 3, 4, 5};
+    std::vector<int> nums1{1, 2, 3, 4, 5};
 
     auto it = nums1.begin();          // Points to element 1
     std::cout << *it << std::endl;
@@ -43,7 +43,7 @@ void test2() {
     std::cout << "\n=============================" << std::endl;
 
     // Print all vector elements using a random-access iterator
-    std::vector<int> nums1 {1, 2, 3, 4, 5};
+    std::vector<int> nums1{1, 2, 3, 4, 5};
 
     std::vector<int>::iterator it = nums1.begin();
     while (it != nums1.end()) {
@@ -65,7 +65,7 @@ void test3() {
     std::cout << "\n=============================" << std::endl;
 
     // Use a const_iterator; the referenced elements cannot be modified
-    std::vector<int> nums1 {1, 2, 3, 4, 5};
+    std::vector<int> nums1{1, 2, 3, 4, 5};
 
     std::vector<int>::const_iterator it1 = nums1.begin();
     // auto it1 = nums1.cbegin();
@@ -86,7 +86,7 @@ void test4() {
     std::cout << "\n=============================" << std::endl;
 
     // Reverse iterator: traverses the vector from last element toward first
-    std::vector<int> vec {1, 2, 3, 4};
+    std::vector<int> vec{1, 2, 3, 4};
 
     auto it1 = vec.rbegin();  // Reverse iterator starting at element 4
     while (it1 != vec.rend()) {
@@ -95,7 +95,7 @@ void test4() {
     }
 
     // Constant reverse iterator over a list of strings
-    std::list<std::string> names {"Larry", "Moe", "Curly"};
+    std::list<std::string> names{"Larry", "Moe", "Curly"};
 
     auto it2 = names.crbegin();  // Const reverse iterator pointing to "Curly"
     std::cout << *it2 << std::endl;
@@ -104,7 +104,7 @@ void test4() {
     std::cout << *it2 << std::endl;
 
     // Iterator over a map, visiting key-value pairs
-    std::map<std::string, std::string> favorites {
+    std::map<std::string, std::string> favorites{
         {"Frank", "C++"},
         {"Bill", "Java"},
         {"James", "Haskell"}
@@ -121,7 +121,7 @@ void test5() {
     std::cout << "\n=============================" << std::endl;
 
     // Iterate over a contiguous subrange of vector elements
-    std::vector<int> vec {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::vector<int> vec{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
     auto start = vec.begin() + 2;
     auto finish = vec.end() - 3;

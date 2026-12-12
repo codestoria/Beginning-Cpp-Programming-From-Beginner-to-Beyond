@@ -34,8 +34,7 @@
 
 using namespace std;
 
-int main()
-{
+int main() {
     // Declare 2 empty vectors of integers named
     // vector1 and vector2, respectively.
     vector<int> vector1;

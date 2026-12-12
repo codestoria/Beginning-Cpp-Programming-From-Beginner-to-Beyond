@@ -37,15 +37,14 @@
 
 using namespace std;
 
-int main()
-{
+int main() {
     // define conversion values in cents
-    const int dollar_value {100};
-    const int quarter_value {25};
-    const int dime_value {10};
-    const int nickel_value {5};
+    const int dollar_value{100};
+    const int quarter_value{25};
+    const int dime_value{10};
+    const int nickel_value{5};
 
-    int change_amount {};
+    int change_amount{};
 
 
     // Solution 1 - not using the modulo operator
@@ -56,7 +55,7 @@ int main()
         change_amount = 0;  // clamp negative input to zero per problem assumption
     }
 
-    int balance {}, dollars {}, quarters {}, dimes {}, nickels {}, pennies {};
+    int balance{}, dollars{}, quarters{}, dimes{}, nickels{}, pennies{};
 
     dollars = change_amount / dollar_value;
     balance = change_amount - (dollars * dollar_value);

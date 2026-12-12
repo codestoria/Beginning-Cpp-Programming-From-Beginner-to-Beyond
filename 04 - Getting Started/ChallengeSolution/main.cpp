@@ -6,7 +6,7 @@
 #include <iostream>
 
 int main() {
-    int favorite_number {};  // Value-initialize to avoid uninitialized variable warnings
+    int favorite_number{};  // Value-initialize to avoid uninitialized variable warnings
 
     // Prompt user and read the favorite number from standard input
     std::cout << "Enter your favorite number between 1 and 100: ";

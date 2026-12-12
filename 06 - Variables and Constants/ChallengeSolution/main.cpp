@@ -28,23 +28,22 @@ This estimate is valid for 30 days
 
 using namespace std;
 
-int main()
-{
+int main() {
     cout << "Hello, welcome to Frank's Carpet Cleaning Service" << endl;
 
-    int small_rooms {0};
+    int small_rooms{0};
     cout << "\nHow many small rooms would you like cleaned? ";
     cin >> small_rooms;
 
-    int large_rooms {0};
+    int large_rooms{0};
     cout << "How many large rooms would you like cleaned? ";
     cin >> large_rooms;
 
-    const double price_per_small_room {25.0};
-    const double price_per_large_room {35.0};
+    const double price_per_small_room{25.0};
+    const double price_per_large_room{35.0};
 
-    const double sales_tax {0.06};
-    const int estimate_expiry {30};  // days
+    const double sales_tax{0.06};
+    const int estimate_expiry{30};  // days
 
     cout << "\nEstimate for carpet cleaning service" << endl;
     cout << "Number of small rooms: " << small_rooms << endl;
@@ -53,10 +52,10 @@ int main()
     cout << "Price per small room: $" << price_per_small_room << endl;
     cout << "Price per large room: $" << price_per_large_room << endl;
 
-    const double cost {(price_per_small_room * small_rooms) +
+    const double cost{(price_per_small_room * small_rooms) +
                        (price_per_large_room * large_rooms)};
-    const double tax {cost * sales_tax};
-    const double total_estimate {cost + tax};
+    const double tax{cost * sales_tax};
+    const double total_estimate{cost + tax};
 
     cout << "Cost: $" << cost << endl;
     cout << "Tax: $" << tax << endl;

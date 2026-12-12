@@ -18,7 +18,7 @@
  */
 
 int main() {
-    int favorite_number {0};  // Stores the user's favorite number
+    int favorite_number{0};  // Stores the user's favorite number
 
     std::cout << "Enter your favorite number between 1 and 100: ";
     std::cin >> favorite_number;

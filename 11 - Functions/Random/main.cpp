@@ -8,10 +8,10 @@
 using namespace std;
 
 int main() {
-    int random_number {0};
-    size_t count {10};  // number of random numbers to generate
-    int min {1};        // lower bound (inclusive)
-    int max {6};        // upper bound (inclusive)
+    int random_number{0};
+    size_t count{10};  // number of random numbers to generate
+    int min{1};        // lower bound (inclusive)
+    int max{6};        // upper bound (inclusive)
 
     // Seed the random number generator.
     // If you don't seed the generator, you will get the same

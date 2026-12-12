@@ -111,7 +111,7 @@ Because geometric growth ensures expensive reallocations happen exponentially le
 #include <vector>
 
 int main() {
-    std::vector<int> vec {10, 20, 30};
+    std::vector<int> vec{10, 20, 30};
     vec.reserve(10);       // Pre-allocates capacity for 10 ints (size remains 3)
     vec.push_back(40);     // Fast O(1) append without reallocation
     vec.emplace_back(50);  // Constructs 50 directly in-place
@@ -150,7 +150,7 @@ When you push to either end and the edge chunk is full, `std::deque` simply allo
 #include <iostream>
 
 int main() {
-    std::deque<int> dq {20, 30};
+    std::deque<int> dq{20, 30};
     dq.push_front(10);  // amortized O(1) front insertion -> {10, 20, 30}
     dq.push_back(40);   // amortized O(1) back insertion  -> {10, 20, 30, 40}
 
@@ -213,7 +213,7 @@ A `std::set` stores a collection of **unique, sorted keys** (the element itself 
 #include <set>
 
 int main() {
-    std::set<int> ids {30, 10, 20, 10};  // Duplicate 10 is ignored; stored as {10, 20, 30}
+    std::set<int> ids{30, 10, 20, 10};  // Duplicate 10 is ignored; stored as {10, 20, 30}
 
     auto [it, inserted] = ids.insert(25);  // C++17 structured binding
     if (inserted) {
@@ -241,7 +241,7 @@ A `std::map` implements a sorted associative dictionary storing **key-value pair
 #include <string>
 
 int main() {
-    std::map<std::string, int> grades { {"Alice", 92}, {"Bob", 85} };
+    std::map<std::string, int> grades{ {"Alice", 92}, {"Bob", 85} };
 
     // Insert a new pair or overwrite an existing value using []
     grades["Charlie"] = 88;

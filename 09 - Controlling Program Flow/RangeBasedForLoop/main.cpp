@@ -8,17 +8,16 @@
 
 using namespace std;
 
-int main()
-{
-    int scores[] {10, 20, 30};
+int main() {
+    int scores[]{10, 20, 30};
 
     for (auto score : scores) {
         cout << score << endl;
     }
 
-    vector<double> temperatures {87.9, 77.9, 80.0, 72.5};
-    double average_temp {};
-    double total {};
+    vector<double> temperatures{87.9, 77.9, 80.0, 72.5};
+    double average_temp{};
+    double total{};
 
     for (const auto &temp : temperatures) {
         total += temp;
@@ -35,7 +34,7 @@ int main()
         cout << val << endl;
     }
 
-    string test_text {"This is a test"};
+    string test_text{"This is a test"};
 
     for (auto c : test_text) {
         if (c != ' ') {

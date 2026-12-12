@@ -19,18 +19,17 @@
 
 using namespace std;
 
-int main()
-{
-    int length {}, width {}, height {};
-    double base_cost {2.50};
+int main() {
+    int length{}, width{}, height{};
+    double base_cost{2.50};
 
-    const int tier1_threshold {100};      // volume
-    const int tier2_threshold {500};      // volume
-    const int max_dimension_length {10};  // inches
+    const int tier1_threshold{100};      // volume
+    const int tier2_threshold{500};      // volume
+    const int max_dimension_length{10};  // inches
 
-    double tier1_surcharge {0.10};  // 10% extra
-    double tier2_surcharge {0.25};  // 25% extra
-    int package_volume {};
+    double tier1_surcharge{0.10};  // 10% extra
+    double tier2_surcharge{0.25};  // 25% extra
+    int package_volume{};
 
     cout << "Welcome to the package cost calculator" << endl;
     cout << "Enter length, width, and height of the package separated by spaces: ";
@@ -44,7 +43,7 @@ int main()
         height > max_dimension_length) {
         cout << "Sorry, package rejected - dimensions exceeded the limit" << endl;
     } else {
-        double package_cost {};
+        double package_cost{};
         package_volume = length * width * height;
         package_cost = base_cost;
 

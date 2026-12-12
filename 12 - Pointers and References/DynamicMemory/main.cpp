@@ -6,13 +6,13 @@
 using namespace std;
 
 int main() {
-    int *int_ptr {nullptr};
+    int *int_ptr{nullptr};
     int_ptr = new int;                       // allocate the int on the heap
     cout << "int_ptr: " << int_ptr << endl;  // print heap address
     delete int_ptr;                          // release it
 
-    long long input_size {0};
-    double *temp_ptr {nullptr};
+    long long input_size{0};
+    double *temp_ptr{nullptr};
 
     cout << "How many temps? ";
     if (!(cin >> input_size) || input_size < 0) {
