@@ -1,12 +1,12 @@
 // Section 14
 // Overloaded insertion and extraction operators
+
 #include <iostream>
 #include "Mystring.h"
 
 using namespace std;
 
 int main() {
-
     Mystring larry{"Larry"};
     Mystring moe{"Moe"};
     Mystring curly;
