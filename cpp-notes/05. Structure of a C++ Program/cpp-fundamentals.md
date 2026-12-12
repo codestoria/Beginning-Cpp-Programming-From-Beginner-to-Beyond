@@ -20,7 +20,9 @@
 
 ## 1. Introduction: Why Study Program Structure?
 
-Before you can write meaningful C++ programs, you need a mental model of what a C++ program actually *is*. A C++ source file is not a random collection of instructions—it is assembled from a small set of well-defined components that the compiler understands. If these components are unfamiliar, compiler error messages will look like noise, and subtle bugs (such as an unexpected value read from the keyboard) will be difficult to diagnose.
+Before you can write meaningful C++ programs, you need a mental model of what a C++ program actually *is*.
+A C++ source file is not a random collection of instructions — it is assembled from a small set of well-defined components that the compiler understands.
+If these components are unfamiliar, compiler error messages will look like noise, and subtle bugs (such as an unexpected value read from the keyboard) will be difficult to diagnose.
 
 This document covers the essential structural elements of a C++ program:
 
