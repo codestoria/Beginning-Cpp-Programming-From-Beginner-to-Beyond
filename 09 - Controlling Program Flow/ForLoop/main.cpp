@@ -23,11 +23,11 @@ int main() {
     for (int i{10}; i > 0; --i) {
         cout << i << endl;
     }
-    cout << "Blastoff!" << endl;
+    cout << "Blast off!" << endl;
     cout << "---------------------" << endl;
 
     // 4. Print numbers from 10 to 100 that are divisible by 15
-    for (int i{10}; i <= 100; i += 10) {
+    for (int i{10}; i <= 100; ++i) {
         if (i % 15 == 0) {
             cout << i << endl;
         }
