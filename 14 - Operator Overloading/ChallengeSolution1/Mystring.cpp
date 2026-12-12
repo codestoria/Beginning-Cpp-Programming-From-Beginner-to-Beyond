@@ -169,6 +169,6 @@ Mystring &Mystring::operator++() {  // pre-increment
 //Post-increment - make the string upper-case
 Mystring Mystring::operator++(int) {  // post-increment
     Mystring temp(*this);  // make a copy
-    operator++();          // call pre-increment - make sure you call preincrement!
-    return temp;           // return the old value
+    operator++();  // call pre-increment - make sure you call preincrement!
+    return temp;  // return the old value
 }

@@ -60,7 +60,7 @@ int main() {
     cout << s << endl;  // frank
     Mystring result;
     result = ++s;
-    cout << s << endl;       // FRANK
+    cout << s << endl;  // FRANK
     cout << result << endl;  // FRANK
 
     s = "Frank";
@@ -68,9 +68,9 @@ int main() {
     cout << s << endl;  // FRANK
 
     s = -s;
-    cout << s << endl;       // frank
+    cout << s << endl;  // frank
     result = s++;
-    cout << s << endl;       // FRANK
+    cout << s << endl;  // FRANK
     cout << result << endl;  // frank
     return 0;
 }
