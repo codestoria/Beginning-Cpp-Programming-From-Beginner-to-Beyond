@@ -43,7 +43,8 @@ int main() {
     cout << "Fourth score at index 3: " << test_scores[3] << endl;
     cout << "Fifth score at index 4: " << test_scores[4] << endl;
 
-    cout << "\nNotice what the value of the array name is: " << test_scores << endl;
+    cout << "\nNotice that the array name decays to the address of its first element: "
+         << test_scores << endl;
 
     cout << endl;
     return 0;
