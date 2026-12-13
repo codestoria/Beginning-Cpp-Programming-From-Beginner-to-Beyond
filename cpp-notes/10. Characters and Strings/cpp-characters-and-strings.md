@@ -42,8 +42,8 @@ At the language level, a **character** is a single symbol: a letter, digit, punc
 But here is the key insight: **a `char` does not store the symbol itself — it stores an integer that maps to the symbol** through a character set such as **ASCII**. For example:
 
 ```cpp
-char letter = 'A';   // stored as the integer 65
-char digit  = '7';   // stored as the integer 55
+char letter = 'A';  // stored as the integer 65
+char digit  = '7';  // stored as the integer 55
 ```
 
 This is why you can perform arithmetic on characters:
@@ -132,9 +132,9 @@ The `<cctype>` header provides tested, efficient functions for exactly this job.
 | `toupper(c)` | the uppercase equivalent of `c`, or `c` unchanged if no conversion exists |
 
 ```cpp
-char a = tolower('A');    // 'a'
-char b = toupper('b');    // 'B'
-char c = toupper('5');    // '5'  (unchanged — no uppercase form)
+char a = tolower('A');  // 'a'
+char b = toupper('b');  // 'B'
+char c = toupper('5');  // '5'  (unchanged — no uppercase form)
 ```
 
 ### 3.3 Example
