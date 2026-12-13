@@ -592,8 +592,8 @@ else
 
 ```cpp
 string s{"This is a test"};
-s.erase(0, 5);    // "is a test"
-s.clear();        // ""
+s.erase(0, 5);  // "is a test"
+s.clear();      // ""
 ```
 
 **`length()`** (or its synonym **`size()`**) — number of characters. This is fast: the length is stored inside the object, so it does not rescan.
