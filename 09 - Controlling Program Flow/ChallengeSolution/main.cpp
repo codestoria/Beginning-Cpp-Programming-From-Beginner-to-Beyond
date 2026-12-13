@@ -109,8 +109,7 @@ int main() {
                 for (auto num : numbers) {
                     total += num;
                 }
-                cout << "The mean is: "
-                     << static_cast<double>(total) / numbers.size() << endl;
+                cout << "The mean is: " << total / numbers.size() << endl;
             }
         } else if (selection == 'S' || selection == 's') {
             if (numbers.empty()) {
