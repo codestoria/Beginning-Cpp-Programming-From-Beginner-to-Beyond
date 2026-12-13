@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17" />
   <img src="https://img.shields.io/badge/Focus-Learn%20by%20doing-2d6a73?style=flat-square" alt="Learn by doing" />
   <img src="https://img.shields.io/badge/Notes-Topic%20by%20topic-b7793f?style=flat-square" alt="Topic-by-topic notes" />
-  <img src="https://img.shields.io/badge/Status-%E5%B7%B2%E5%AE%8C%E6%88%90-2ea44f?style=flat-square" alt="Status: In-progress" />
+  <img src="https://img.shields.io/badge/Status-In%20Progress-007acc?style=flat-square" alt="Status: In Progress" />
 </p>
 
 <p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
