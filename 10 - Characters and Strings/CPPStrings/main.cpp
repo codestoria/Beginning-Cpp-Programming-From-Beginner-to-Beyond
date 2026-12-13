@@ -11,10 +11,10 @@ int main() {
     string s4{"apple"};
     string s5{s1};         // Apple
     string s6{s1, 0, 3};   // App
-    string s7 (10, 'X');    // XXXXXXXXXX
+    string s7(10, 'X');    // XXXXXXXXXX
 
-    cout << s0 << endl;              // No garbage
-    cout << s0.length() << endl;     // empty string
+    cout << s0 << endl;           // No garbage
+    cout << s0.length() << endl;  // empty string
 
     // Initialization
     cout << "\nInitialization" << "\n------------------------------------------" << endl;
