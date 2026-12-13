@@ -21,12 +21,6 @@
 
 This repository collects coursework from *Beginning C++ Programming - From Beginner to Beyond*. Read a topic in [`cpp-notes/`](./cpp-notes), then open the matching numbered section to explore small programs and challenge solutions.
 
-| Path | Topics | A place to begin |
-| --- | --- | --- |
-| **01 · Foundations** | Program structure, variables, arrays, control flow and functions | [Arrays and vectors](./07%20-%20Arrays%20and%20Vectors) |
-| **02 · Objects & ownership** | Pointers, references, classes, inheritance and polymorphism | [Classes and objects](./13%20-%20OOP%20-%20Classes%20and%20Objects) |
-| **03 · Modern C++ tools** | Smart pointers, exceptions, streams, STL and lambdas | [STL algorithms](./20%20-%20The%20Standard%20Template%20Library%20%28STL%29/Algorithms) |
-
 Each example directory is a separate program. The notes are in English and follow the course topics; section numbers reflect the available course materials.
 
 ## Course map
