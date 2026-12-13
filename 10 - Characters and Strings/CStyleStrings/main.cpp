@@ -1,8 +1,8 @@
 #include <iostream>
-#include <iomanip>      // for setw
-#include <cstring>      // for c-style string functions
-#include <cctype>       // for character-based functions
-#include <limits>       // for numeric_limits
+#include <iomanip>    // for setw
+#include <cstring>    // for c-style string functions
+#include <cctype>     // for character-based functions
+#include <limits>     // for numeric_limits
 
 using namespace std;
 
@@ -26,9 +26,9 @@ int main() {
     cout << "and your last name, " << last_name << " has "
          << strlen(last_name) << " characters" << endl;
 
-    strcpy(full_name, first_name);          // copy first_name to full_name
-    strcat(full_name, " ");                 // concatenate a space
-    strcat(full_name, last_name);           // concatenate last_name
+    strcpy(full_name, first_name);    // copy first_name to full_name
+    strcat(full_name, " ");           // concatenate a space
+    strcat(full_name, last_name);     // concatenate last_name
     cout << "Your full name is " << full_name << endl;
 
     cout << "-------------------------------" << endl;
