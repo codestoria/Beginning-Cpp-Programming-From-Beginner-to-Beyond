@@ -79,9 +79,9 @@ int main() {
     cout << "\nSubstring" << "\n------------------------------------------" << endl;
     s1 = "This is a test";
 
-    cout << s1.substr(0, 4) << endl;    // This
-    cout << s1.substr(5, 2) << endl;    // is
-    cout << s1.substr(10, 4) << endl;   // test
+    cout << s1.substr(0, 4) << endl;   // This
+    cout << s1.substr(5, 2) << endl;   // is
+    cout << s1.substr(10, 4) << endl;  // test
 
     // Erase
     cout << "\nErase" << "\n------------------------------------------" << endl;
