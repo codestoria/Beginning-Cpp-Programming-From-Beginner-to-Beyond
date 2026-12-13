@@ -27,7 +27,7 @@ Each example directory is a separate program. The notes are in English and follo
 
 Choose a section to browse its notes and examples. A dash means no corresponding notes are included here.
 
-| Section | Topic | Notes | Examples / resources |
+| Section | Topic | Notes | Resources |
 | :---: | --- | :---: | :---: |
 | **01** | Introduction | — | [Resources](./01%20-%20Introduction) |
 | **02** | Installation and Setup | — | [Resources](./02%20-%20Installation%20and%20Setup) |
