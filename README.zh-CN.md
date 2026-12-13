@@ -21,12 +21,6 @@
 
 本仓库整理了 Udemy 课程 *Beginning C++ Programming - From Beginner to Beyond* 的学习内容。可以先在 [`cpp-notes/`](./cpp-notes) 阅读一个主题，再进入对应编号的章节，动手运行示例和练习题。
 
-| 学习阶段 | 主要内容 | 从这里开始 |
-| --- | --- | --- |
-| **01 · 语言基础** | 程序结构、变量、数组、流程控制和函数 | [数组与向量](./07%20-%20Arrays%20and%20Vectors) |
-| **02 · 对象与所有权** | 指针、引用、类、继承和多态 | [类与对象](./13%20-%20OOP%20-%20Classes%20and%20Objects) |
-| **03 · 现代 C++ 工具** | 智能指针、异常、流、STL 和 Lambda | [STL 算法](./20%20-%20The%20Standard%20Template%20Library%20%28STL%29/Algorithms) |
-
 每个示例目录都是独立程序。笔记使用英文，章节编号沿用现有课程资料。
 
 ## 课程地图
