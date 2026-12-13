@@ -38,9 +38,9 @@ void print(vector<string> v) {
 }
 
 int main() {
-    print(100);    // int
+    print(100);  // int
 
-    print('A');    // char is promoted to int; prints 65, the ASCII code for 'A'
+    print('A');  // char is promoted to int; prints 65, the ASCII code for 'A'
 
     print(123.5);   // double
     print(123.3F);  // float is promoted to double
