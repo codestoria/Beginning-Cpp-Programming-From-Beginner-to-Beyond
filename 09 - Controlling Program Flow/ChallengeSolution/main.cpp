@@ -141,7 +141,7 @@ int main() {
         } else {
             cout << "Unknown selection, please try again" << endl;
         }
-    } while (selection != 'q' && selection != 'Q');
+    } while (selection != 'Q' && selection != 'q');
 
     cout << endl;
     return 0;
