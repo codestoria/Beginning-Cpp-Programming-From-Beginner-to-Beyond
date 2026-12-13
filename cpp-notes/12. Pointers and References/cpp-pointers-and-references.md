@@ -865,10 +865,10 @@ L-values can appear on the left side of an assignment (hence the name).
 An **r-value** is any expression that is not an l-value — typically a temporary value or literal. With the built-in `&` operator, you cannot take its address, and with built-in assignment you cannot assign to it.
 
 ```cpp
-100;                    // numeric literal: an r-value (prvalue)
-x + 200;                // temporary result: an r-value (prvalue)
-std::string{"Frank"};   // temporary std::string: an r-value (prvalue)
-f();                    // call to a function returning by value: an r-value
+100;                   // numeric literal: an r-value (prvalue)
+x + 200;               // temporary result: an r-value (prvalue)
+std::string{"Frank"};  // temporary std::string: an r-value (prvalue)
+f();                   // call to a function returning by value: an r-value
 ```
 
 > Note: A string literal such as `"Frank"` is **not** an r-value — it is an l-value of type `const char[6]`. It is the temporary `std::string` constructed from it that is an r-value.
