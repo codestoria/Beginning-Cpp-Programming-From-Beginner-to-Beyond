@@ -414,6 +414,12 @@ is still alive (and still counted) until it is destroyed, so it is not subtracte
 
 ```cpp
 class Player {
+private:
+    inline static int num_players = 0;   // C++17 inline static member
+    std::string name;
+    int health;
+    int xp;
+
 public:
     Player() : Player{"None", 0, 0} {}                              // delegates
     Player(const Player& other)
@@ -422,7 +428,9 @@ public:
         : Player{std::move(other.name), other.health, other.xp} {}  // delegates
     Player(std::string n, int h, int x)                             // master ctor
         : name{std::move(n)}, health{h}, xp{x} { ++num_players; }
-    // ...
+    ~Player() { --num_players; }
+
+    static int get_num_players() { return num_players; }
 };
 ```
 
