@@ -53,11 +53,13 @@ private:
     int health;
     int xp;
 public:
-    Player() {          // <-- constructor
+    Player() {  // <-- constructor
         name   = "None";
         health = 0;
         xp     = 0;
     }
+
+    int getHealth() const { return health; }
 };
 ```
 
