@@ -153,8 +153,8 @@ public:
     int health {100};
     int xp {0};
 
-    void talk(const std::string& text);   // declaration only
-    bool isDead() const;                  // declaration only
+    void talk(const std::string& text);  // declaration only
+    bool isDead() const;                 // declaration only
 };
 ```
 
