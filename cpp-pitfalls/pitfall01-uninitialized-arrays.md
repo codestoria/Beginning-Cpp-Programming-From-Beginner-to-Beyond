@@ -12,7 +12,7 @@ It is tempting to create a local array and assume that its elements initially co
 int main() {
     int counts[5];  // Elements are not initialized.
 
-    ++counts[0];  // Error: reads an uninitialized value.
+    ++counts[0];  // UB: reads an uninitialized value.
     std::cout << counts[0] << '\n';
 }
 ```
