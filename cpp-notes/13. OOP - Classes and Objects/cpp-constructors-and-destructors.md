@@ -44,7 +44,8 @@ This is the fundamental motivation for constructors: **raw memory is not a valid
 
 ### 1.2 The Solution: A Constructor Establishes a Known State
 
-A **constructor** is a special member function whose job is to turn that raw memory into a valid, initialized object. It gives you a place to set every member to a known value:
+A **constructor** is a special member function whose job is to turn that raw memory into a valid, initialized object.
+It gives you a place to set every member to a known value:
 
 ```cpp
 class Player {
