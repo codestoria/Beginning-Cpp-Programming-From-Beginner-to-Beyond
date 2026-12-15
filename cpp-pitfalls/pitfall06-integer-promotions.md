@@ -176,7 +176,7 @@ By contrast, negating an `unsigned int` performs unsigned arithmetic directly. T
 
 ## Related traps
 
-- **Character classification:** A negative `char` promotes to a negative `int`. Passing it to a `<cctype>` function is undefined unless its value equals `EOF`. For byte-oriented text, use `std::isdigit(static_cast<unsigned char>(ch))`. See *Pitfall: `<cctype>` and Signed `char`* for details.
+- **Character classification:** A negative `char` promotes to a negative `int`. Passing it to a `<cctype>` function is undefined unless its value equals `EOF`. For byte-oriented text, use `std::isdigit(static_cast<unsigned char>(ch))`.
 - **Intermediate overflow:** Even unsigned narrow operands can produce signed overflow. With 16-bit `unsigned short` and 32-bit `int`, multiplying two values of `60000` overflows `int`. Assigning the result to a wider type does not prevent this; widen an operand before multiplication, for example `static_cast<unsigned long long>(a) * b`.
 - **Assignment does not control evaluation:** `unsigned char result = a - b;` does not make the subtraction an eight-bit unsigned operation. The subtraction happens first, followed by conversion to `unsigned char`.
 - **Platform assumptions:** On a platform with 16-bit `int` and 16-bit `unsigned short`, `unsigned short` promotes to `unsigned int` instead. Avoid assuming that the promotion behavior observed on one platform is universal.
