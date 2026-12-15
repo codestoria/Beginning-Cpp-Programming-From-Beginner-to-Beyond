@@ -171,12 +171,12 @@ The in-class initializers (`{"Player"}`, `{100}`, `{0}`) are covered more fully 
 Once the class is declared, you can create objects that are instances of that class:
 
 ```cpp
-Player frank;       // frank is a Player object
-Player hero;        // hero is a Player object
+Player frank;  // frank is a Player object
+Player hero;   // hero is a Player object
 
 Player *enemy = new Player();  // enemy is a pointer to a Player on the heap
 // ... use enemy ...
-delete enemy;       // free the heap storage when done
+delete enemy;  // free the heap storage when done
 ```
 
 The syntax should feel familiar — it's the same way you create primitive types.
