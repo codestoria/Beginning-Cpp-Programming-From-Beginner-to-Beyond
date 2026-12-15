@@ -377,7 +377,7 @@ C++11 introduced **rvalue references**, written with `&&`:
 
 ```cpp
 int&& rref = 200;  // rref is an rvalue reference bound to the temporary 200
-rref = 300;  // legal: modifies the temporary
+rref = 300;        // legal: modifies the temporary
 ```
 
 An rvalue reference can **bind to a temporary**, extending its lifetime, and — crucially — you are allowed to **modify** that temporary.
