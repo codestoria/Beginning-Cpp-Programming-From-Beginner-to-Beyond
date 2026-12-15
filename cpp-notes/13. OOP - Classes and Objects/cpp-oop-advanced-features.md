@@ -38,8 +38,8 @@ Inside the class body, use the `friend` keyword:
 
 ```cpp
 class Player {
-    friend void displayPlayer(const Player& p);   // friend function
-    friend class GameEngine;                      // friend class
+    friend void displayPlayer(const Player& p);  // friend function
+    friend class GameEngine;                     // friend class
 
 private:
     std::string name;
@@ -80,7 +80,7 @@ These four rules are worth memorizing — they explain most of the confusion beg
 Sometimes you don't want to grant friendship to an entire class — only to **one specific member function** of another class. You can do that too:
 
 ```cpp
-class Player;   // forward declaration: we need the name before we use it
+class Player;  // forward declaration: we need the name before we use it
 
 class GameEngine {
 public:
@@ -88,7 +88,7 @@ public:
 };
 
 class Player {
-    friend void GameEngine::displayPlayer(const Player& p);   // one specific function
+    friend void GameEngine::displayPlayer(const Player& p);  // one specific function
 private:
     std::string name;
     int health;
@@ -102,7 +102,8 @@ Now only `GameEngine::displayPlayer` — not other members of `GameEngine` — g
 
 ### 1.5 The Encapsulation Debate
 
-Friends are controversial. On one hand they seem to violate encapsulation; on the other hand they can *enhance* it. Two viewpoints:
+Friends are controversial.
+On one hand they seem to violate encapsulation; on the other hand they can *enhance* it. Two viewpoints:
 
 - **The enhancement view.** Friends let you grant *exactly* the access needed to *exactly* the right function — no more, no less. Without friends, the usual alternatives are "private (nobody gets access)" or "public getters/setters (anyone can read/write through the interface, and the accessor becomes part of your API forever)."
 - **The violation view.** Friends break the "one true owner" model of class data and create hidden coupling: looking only at a class's public interface no longer tells you who is touching its state.
@@ -115,7 +116,8 @@ Friends are controversial. On one hand they seem to violate encapsulation; on th
 
 ### 2.1 What Is `this`?
 
-Every **non-static** member function has access to a hidden parameter called `this`. It is a pointer to the **current object** — the object on which the member function was called.
+Every **non-static** member function has access to a hidden parameter called `this`.
+It is a pointer to the **current object** — the object on which the member function was called.
 
 ```cpp
 class Account {
@@ -157,7 +159,7 @@ You can compare `this` with another object's address to check whether two refere
 ```cpp
 bool compareBalance(const Account& other) const {
     if (this == &other) {
-        return true;   // same object: skip the comparison
+        return true;  // same object: skip the comparison
     }
     return balance == other.balance;
 }
@@ -174,10 +176,10 @@ Since `this` is a pointer, `*this` gives you the **current object itself**, by r
 
 ```cpp
 Account& operator=(const Account& other) {
-    if (this != &other) {          // self-assignment check via this
+    if (this != &other) {  // self-assignment check via this
         balance = other.balance;
     }
-    return *this;                  // return the current object by reference
+    return *this;  // return the current object by reference
 }
 ```
 
@@ -191,7 +193,7 @@ A `const` object cannot be modified *through that object* after construction —
 
 ```cpp
 const Player villain{"Villain", 100, 55};
-villain.setHealth(200);   // ERROR: cannot call a non-const mutator on a const object
+villain.setHealth(200);  // ERROR: cannot call a non-const mutator on a const object
 ```
 
 This is enforced by the compiler at compile time — a good thing. It prevents accidental modification, and it documents in the type system that this object must not change.
@@ -202,13 +204,13 @@ Calling a non-`const` member function on a `const` object is a compile error. As
 
 ```cpp
 const Player villain{"Villain", 100, 55};
-villain.setName("Super Villain");   // ERROR: setName might modify villain
+villain.setName("Super Villain");  // ERROR: setName might modify villain
 ```
 
 But what about a getter that clearly doesn't modify anything?
 
 ```cpp
-std::cout << villain.getName() << std::endl;   // ERROR too! getName is not declared const
+std::cout << villain.getName() << std::endl;  // ERROR too! getName is not declared const
 ```
 
 Why? Because the compiler **cannot know** that `getName` doesn't modify the object — the function's signature says nothing about it. From the compiler's perspective, a member function *might* change the object unless it is explicitly told otherwise.
@@ -220,7 +222,7 @@ The fix is to promise, in the signature, that a member function does not modify 
 ```cpp
 class Player {
 public:
-    std::string getName() const;   // const member function
+    std::string getName() const;  // const member function
 private:
     std::string name;
 };
@@ -240,7 +242,7 @@ With `getName` declared `const`, this now works:
 
 ```cpp
 const Player villain{"Villain", 100, 55};
-std::cout << villain.getName() << std::endl;   // OK
+std::cout << villain.getName() << std::endl;  // OK
 ```
 
 > **A useful mental model:** the trailing `const` modifies the hidden `this` pointer. Inside a `const` member function, `this` has type `const Player*` instead of `Player*` — so through `this` you can only read, not write.
@@ -259,15 +261,15 @@ Occasionally you need a member that **can be modified even inside a `const` meth
 ```cpp
 class DataProcessor {
 private:
-    mutable std::mutex mtx;             // can be locked in const methods
-    mutable std::optional<int> cache;   // memoized result, updated lazily
+    mutable std::mutex mtx;            // can be locked in const methods
+    mutable std::optional<int> cache;  // memoized result, updated lazily
 
-    int expensiveComputation() const;   // must itself be const (or static / a free function)
+    int expensiveComputation() const;  // must itself be const (or static / a free function)
 public:
     int process() const {
-        std::lock_guard<std::mutex> lock(mtx);   // OK: mtx is mutable
+        std::lock_guard<std::mutex> lock(mtx);  // OK: mtx is mutable
         if (!cache) {
-            cache = expensiveComputation();      // OK: cache is mutable; call is const-safe
+            cache = expensiveComputation();  // OK: cache is mutable; call is const-safe
         }
         return *cache;
     }
@@ -308,12 +310,12 @@ Declare a static data member by prefixing the declaration with `static`:
 // player.h
 class Player {
 private:
-    static int num_players;   // shared by ALL Player objects
+    static int num_players;  // shared by ALL Player objects
     std::string name;
     int health;
     int xp;
 public:
-    static int get_num_players();   // static member function
+    static int get_num_players();  // static member function
 };
 ```
 
@@ -325,7 +327,7 @@ A non-`const`, non-`inline` static data member that is odr-used must be **define
 
 ```cpp
 // player.cpp
-int Player::num_players = 0;   // definition + initialization
+int Player::num_players = 0;  // definition + initialization
 ```
 
 **Why outside the class?** Before C++17, a non-`const`, non-`inline` static data member simply
@@ -339,7 +341,7 @@ for the whole program.
 > **Historical note:** before C++17, this was the *only* way to initialize a non-`const` static data member. Since C++17, a non-`const` static data member can be initialized inline if it is declared `static inline`:
 >
 > ```cpp
-> static inline int num_players = 0;   // C++17 and later
+> static inline int num_players = 0;  // C++17 and later
 > ```
 >
 > `static constexpr` data members can be initialized in-class since C++11, but they are only
@@ -362,8 +364,8 @@ Because it has no `this`, a static member function **cannot directly access non-
 ```cpp
 // player.cpp
 int Player::get_num_players() {
-    return num_players;   // OK: static member
-    // return name;       // ERROR: no this pointer; name is per-object
+    return num_players;  // OK: static member
+    // return name;      // ERROR: no this pointer; name is per-object
 }
 ```
 
@@ -371,7 +373,7 @@ int Player::get_num_players() {
 >
 > ```cpp
 > static void print(const Player& p) {
->     std::cout << p.name;   // OK: p is an explicit parameter
+>     std::cout << p.name;  // OK: p is an explicit parameter
 > }
 > ```
 
@@ -383,11 +385,11 @@ The classic use of static members is **counting live objects of a class**. The c
 // player.cpp
 Player::Player(std::string name_val, int health_val, int xp_val)
     : name{name_val}, health{health_val}, xp{xp_val} {
-    ++num_players;   // count construction
+    ++num_players;  // count construction
 }
 
 Player::~Player() {
-    --num_players;   // count destruction
+    --num_players;  // count destruction
 }
 
 int Player::get_num_players() {
@@ -415,7 +417,7 @@ is still alive (and still counted) until it is destroyed, so it is not subtracte
 ```cpp
 class Player {
 private:
-    inline static int num_players = 0;   // C++17 inline static member
+    inline static int num_players = 0;  // C++17 inline static member
     std::string name;
     int health;
     int xp;
@@ -477,11 +479,11 @@ struct PersonStruct {
 
 int main() {
     PersonClass pc;
-    // pc.name = "Alice";   // ERROR: private
+    // pc.name = "Alice";  // ERROR: private
 
     PersonStruct ps;
-    ps.name = "Alice";      // OK: public
-    ps.getName();           // OK: public
+    ps.name = "Alice";  // OK: public
+    ps.getName();       // OK: public
 }
 ```
 
@@ -507,10 +509,10 @@ struct Color {
 ```cpp
 class BankAccount {
 private:
-    double balance;   // invariant: balance >= 0
+    double balance;  // invariant: balance >= 0
 public:
     void deposit(double amount);
-    void withdraw(double amount);   // enforces the invariant
+    void withdraw(double amount);  // enforces the invariant
     double getBalance() const;
 };
 ```
