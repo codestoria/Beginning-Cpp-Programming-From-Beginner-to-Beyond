@@ -125,7 +125,7 @@ private:
     double balance;
 public:
     void setBalance(double bal) {
-        this->balance = bal;   // this points to the current Account object
+        this->balance = bal;  // this points to the current Account object
     }
 };
 ```
