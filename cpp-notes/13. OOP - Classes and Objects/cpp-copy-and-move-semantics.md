@@ -134,14 +134,17 @@ A **shallow copy** copies the *pointer value*, not the data the pointer points t
 
 ```cpp
 class Shallow {
+    friend void displayShallow(Shallow);  // allows the example below to access data
+
 private:
     int* data;
+
 public:
-    Shallow(int d) : data{new int{d}} {}   // allocate
-    ~Shallow()     { delete data; }        // free
+    Shallow(int d) : data{new int{d}} {}  // allocate
+    ~Shallow()     { delete data; }       // free
 
     Shallow(const Shallow& source)
-        : data{source.data} {              // shallow: copies the pointer only
+        : data{source.data} {  // shallow: copies the pointer only
     }
 };
 ```
@@ -151,14 +154,14 @@ public:
 Consider passing such an object **by value**:
 
 ```cpp
-void displayShallow(Shallow s) {          // s is a copy of the caller's object
+void displayShallow(Shallow s) {  // s is a copy of the caller's object
     std::cout << *s.data << '\n';
-}                                         // s destroyed here — destructor runs
+}  // s destroyed here — destructor runs
 
 int main() {
     Shallow obj{100};
-    displayShallow(obj);                  // copy created
-    std::cout << *obj.data << '\n';       // undefined behavior!
+    displayShallow(obj);             // copy created
+    std::cout << *obj.data << '\n';  // undefined behavior!
 }
 ```
 
@@ -192,7 +195,7 @@ public:
     ~Deep()     { delete data; }
 
     Deep(const Deep& source)
-        : data{new int{*source.data}} {}   // new allocation + copied value
+        : data{new int{*source.data}} {}  // new allocation + copied value
 };
 ```
 
@@ -200,7 +203,7 @@ Or, using delegation:
 
 ```cpp
 Deep::Deep(const Deep& source)
-    : Deep{*source.data} {                  // reuse the int constructor
+    : Deep{*source.data} {  // reuse the int constructor
 }
 ```
 
@@ -237,7 +240,7 @@ Otherwise, you will hit the double-free and dangling-pointer problems above.
 The **copy assignment operator** is called when you assign to an **already-existing** object:
 
 ```cpp
-a = b;    // both a and b already exist
+a = b;  // both a and b already exist
 ```
 
 This is different from the copy constructor, which **creates a brand-new object**. The distinction matters because the destination object may already **own a resource** that must be released before the new resource is installed.
@@ -267,13 +270,13 @@ public:
     Deep(const Deep& source) : Deep{*source.data} {}
 
     Deep& operator=(const Deep& source) {
-        if (this == &source) {                  // 1. self-assignment check
+        if (this == &source) {  // 1. self-assignment check
             return *this;
         }
         int* new_data = new int{*source.data};  // 2. allocate & copy FIRST
-        delete data;                            // 3. THEN free old memory
-        data = new_data;                        // 4. install new pointer
-        return *this;                           // 5. support chaining
+        delete data;      // 3. THEN free old memory
+        data = new_data;  // 4. install new pointer
+        return *this;     // 5. support chaining
     }
 };
 ```
@@ -363,7 +366,7 @@ A deep copy is **expensive**: it allocates memory and duplicates data. But in ma
 
 ```cpp
 std::vector<Move> vec;
-vec.push_back(Move{10});     // a temporary Move is created
+vec.push_back(Move{10});  // a temporary Move is created
 ```
 
 Here, `Move{10}` is created and then destroyed. If the class has no move constructor **but has a usable copy constructor**, the temporary is **copied** into the vector — pure overhead, since its data could simply be **transferred**. With a move constructor available, the temporary is **moved** instead of copied, which is exactly the overhead move semantics eliminate.
@@ -373,8 +376,8 @@ Here, `Move{10}` is created and then destroyed. If the class has no move constru
 C++11 introduced **rvalue references**, written with `&&`:
 
 ```cpp
-int&& rref = 200;   // rref is an rvalue reference bound to the temporary 200
-rref = 300;         // legal: modifies the temporary
+int&& rref = 200;  // rref is an rvalue reference bound to the temporary 200
+rref = 300;  // legal: modifies the temporary
 ```
 
 An rvalue reference can **bind to a temporary**, extending its lifetime, and — crucially — you are allowed to **modify** that temporary.
@@ -383,7 +386,7 @@ You cannot bind an rvalue reference to an lvalue:
 
 ```cpp
 int x = 100;
-int&& rref = x;    // ERROR: x is an L-value
+int&& rref = x;  // ERROR: x is an L-value
 ```
 
 This asymmetry is what lets the compiler distinguish "this argument is a temporary I can steal from" from "this argument is a real object I must not modify".
@@ -395,7 +398,7 @@ The move constructor takes an **rvalue reference** and **steals** the source's r
 **Signature:**
 
 ```cpp
-ClassName(ClassName&& source);   // no const, && instead of &
+ClassName(ClassName&& source);  // no const, && instead of &
 ```
 
 The parameter is **not `const`** because the move constructor must be able to modify the source — specifically, to null out its pointer so that the source's destructor does nothing.
@@ -424,8 +427,8 @@ public:
 
     // Move constructor
     Move(Move&& source) noexcept
-        : data{source.data} {          // 1. steal the pointer
-        source.data = nullptr;         // 2. null out the source
+        : data{source.data} {   // 1. steal the pointer
+        source.data = nullptr;  // 2. null out the source
     }
 
     // ... copy assignment and move assignment omitted here
@@ -458,10 +461,10 @@ The rule is simple: **the compiler calls the move constructor when the argument 
 
 ```cpp
 Move a{10};
-Move b{a};               // lvalue     → copy constructor
-Move c = Move{20};       // prvalue    → C++17 guaranteed elision:
-                         //              Move(int) directly initializes c; no copy/move ctor
-Move d{std::move(a)};    // xvalue     → move constructor
+Move b{a};             // lvalue     → copy constructor
+Move c = Move{20};     // prvalue    → C++17 guaranteed elision:
+                       //              Move(int) directly initializes c; no copy/move ctor
+Move d{std::move(a)};  // xvalue     → move constructor
 ```
 
 ### 8.7 What `std::move` actually does
@@ -469,7 +472,7 @@ Move d{std::move(a)};    // xvalue     → move constructor
 `std::move(x)` **does not move anything**. It is nothing more than a **cast to an rvalue (specifically, an xvalue)**. It tells the compiler: *"Treat `x` as a temporary — I don't need its value anymore."*
 
 ```cpp
-Move d{std::move(a)};   // now a is in a moved-from state
+Move d{std::move(a)};  // now a is in a moved-from state
 ```
 
 > **Important.** `std::move(a)` itself does **not** change `a`. Only **after `a` has actually been moved from** — e.g. after `Move d{std::move(a)};` has executed — must you stop relying on `a`'s **value**. You may still **destroy** it or **assign to it**, but reading it may be meaningless (in our simplified `Move` example, `a.data` is now `nullptr`).
@@ -512,24 +515,24 @@ public:
 
     // Copy assignment
     Move& operator=(const Move& source) {
-        if (this == &source) {          // 1. self-assignment check
+        if (this == &source) {  // 1. self-assignment check
             return *this;
         }
         int* new_data = new int{*source.data};  // 2. allocate & copy first
-        delete data;                            // 3. then free old memory
-        data = new_data;                        // 4. install new pointer
-        return *this;                           // 5. support chaining
+        delete data;      // 3. then free old memory
+        data = new_data;  // 4. install new pointer
+        return *this;     // 5. support chaining
     }
 
     // Move assignment
     Move& operator=(Move&& source) noexcept {
-        if (this == &source) {          // 1. self-assignment check
+        if (this == &source) {  // 1. self-assignment check
             return *this;
         }
-        delete data;                    // 2. free the existing resource
-        data = source.data;             // 3. steal the source's pointer
-        source.data = nullptr;          // 4. leave the source empty
-        return *this;                   // 5. support chaining
+        delete data;            // 2. free the existing resource
+        data = source.data;     // 3. steal the source's pointer
+        source.data = nullptr;  // 4. leave the source empty
+        return *this;           // 5. support chaining
     }
 };
 ```
@@ -572,9 +575,9 @@ This is the **preferred modern style**:
 // Rule of Zero: no special members needed
 class Player {
 private:
-    std::string name;                 // manages its own memory
-    std::vector<int> inventory;       // manages its own memory
-    std::unique_ptr<Weapon> weapon;   // manages its own memory
+    std::string name;                // manages its own memory
+    std::vector<int> inventory;      // manages its own memory
+    std::unique_ptr<Weapon> weapon;  // manages its own memory
 public:
     Player(std::string n) : name{std::move(n)} {}
 };
@@ -597,12 +600,13 @@ You can ask the compiler to generate the **default implementation**:
 ```cpp
 class Player {
 public:
-    Player()                          = default;   // default constructor
-    Player(const Player&)             = default;   // copy constructor
-    Player& operator=(const Player&)  = default;   // copy assignment
-    Player(Player&&)                  = default;   // move constructor
-    Player& operator=(Player&&)       = default;   // move assignment
-    ~Player()                         = default;   // destructor
+    Player()                          = default;  // default constructor
+    Player(const Player&)             = default;  // copy constructor
+    Player& operator=(const Player&)  = default;  // copy assignment
+    Player(Player&&)                  = default;  // move constructor
+    Player& operator=(Player&&)       = default;  // move assignment
+    ~Player()                         = default;  // destructor
+
 private:
     std::string name;
     int health = 0;
@@ -652,10 +656,10 @@ The most common form is **Return Value Optimization (RVO)**:
 ```cpp
 Move createMove() {
     Move temp{100};
-    return temp;      // NRVO: the compiler may construct the result directly
+    return temp;  // NRVO: the compiler may construct the result directly
 }
 
-Move m = createMove();   // C++17: the returned prvalue initializes m directly
+Move m = createMove();  // C++17: the returned prvalue initializes m directly
 ```
 
 There are two related cases:
@@ -665,8 +669,8 @@ There are two related cases:
 A temporary prvalue **directly initializes** an object:
 
 ```cpp
-Move m1 = Move{100};       // guaranteed prvalue elision
-Move m2 = createMove();    // the returned prvalue initializes m2
+Move m1 = Move{100};     // guaranteed prvalue elision
+Move m2 = createMove();  // the returned prvalue initializes m2
 ```
 
 Since **C++17**, this form of elision is **guaranteed by the standard**. No **copy or move** constructor is called, even if it has side effects. (Other constructors, such as the one that builds the prvalue in the first place, still run.)
