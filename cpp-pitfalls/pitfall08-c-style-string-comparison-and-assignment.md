@@ -77,7 +77,8 @@ The return value indicates the ordering:
 | Zero | The strings have identical contents. |
 | Positive | The first string follows the second. |
 
-Test the sign of the result rather than assuming that `std::strcmp` returns exactly `-1`, `0`, or `1`. Characters are compared as `unsigned char` values; this is not locale-aware dictionary ordering.
+Test the sign of the result rather than assuming that `std::strcmp` returns `-1`, `0`, or `1`.
+Characters are compared as `unsigned char` values, which is not locale-aware dictionary ordering (and matches `std::string`'s default character comparison behavior).
 
 Both arguments must point to valid null-terminated strings. Passing a null pointer or a buffer without a reachable null terminator can result in undefined behavior.
 

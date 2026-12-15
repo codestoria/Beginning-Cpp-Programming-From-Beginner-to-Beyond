@@ -71,7 +71,8 @@ int main() {
 }
 ```
 
-The call to `ignore()` discards characters up to and including the next newline, or until end-of-file. Using `std::numeric_limits<std::streamsize>::max()` disables the character-count limit.
+The call to `ignore()` extracts and discards characters up to and including the next newline (`'\n'`), or stops early if end-of-file is reached.
+Using `std::numeric_limits<std::streamsize>::max()` removes the character-count cap rather than reading an unbounded amount of memory.
 
 A plain `std::cin.ignore()` discards at most one character. It works when exactly one newline remains, but fails to remove the entire line if the number is followed by spaces or other characters.
 

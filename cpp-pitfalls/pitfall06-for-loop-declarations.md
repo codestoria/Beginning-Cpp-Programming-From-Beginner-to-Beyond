@@ -72,4 +72,4 @@ The structured binding creates a hidden pair and binds `i` and `step` to its ele
 
 - If variables already exist, the comma operator can combine initialization expressions: `for (i = 0, step = 0.5; i < 10; ++i)`. It does not declare variables.
 - `i += 0.5` does not make an integer `i` advance by half: the result is converted back to `int`, discarding the fractional part. Starting at zero, this can leave `i` unchanged and cause an infinite loop.
-- If both values really should be floating-point, a shared declaration such as `auto value = 0.0, step = 0.5` is valid. Consider rounding error when using floating-point values as loop bounds.
+- If both values really should be floating-point, a shared declaration such as `auto value = 0.0, step = 0.5` is valid. Be cautious with floating-point loop bounds and increments because binary floating-point rounding can shift termination or accumulate error.

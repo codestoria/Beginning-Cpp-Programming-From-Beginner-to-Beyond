@@ -111,9 +111,8 @@ int main() {
 A successful full conversion requires both `ec == std::errc{}` and `ptr == last`.
 On invalid input or an out-of-range result, the destination value is left unchanged; check `ec` before `ptr != last`, because `ptr` still advances past the parsed digits on `result_out_of_range`.
 
-Unlike `std::stoi`, integer `std::from_chars` does not skip leading whitespace or accept a leading `+` sign.
-A leading `-` is accepted for signed integer types.
-It is locale-independent and does not allocate memory, making it useful for parsers and performance-sensitive code.
+Unlike `std::stoi`, integer `std::from_chars` does not skip leading whitespace or accept a leading `+` sign; only a leading `-` is accepted for signed integer types.
+It is locale-independent and does not allocate memory, making it well suited for parsers and performance-sensitive code.
 
 ## Related traps
 
