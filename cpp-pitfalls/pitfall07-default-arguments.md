@@ -55,7 +55,7 @@ double calc_cost(double base_cost, double tax_rate = 0.06) {
 ```
 
 Within the visible declarations in scope, a redeclaration cannot redefine a default argument that is already visible, even if the new default is identical to the original one.
-A later declaration in the same scope can supply a default argument for a parameter that does not yet have one—while keeping earlier defaults intact, provided any parameter with a default is not given `= ...` again — though keeping defaults in a single place (typically the header declaration) is much easier to maintain.
+A later declaration in the same scope can supply a default argument for a parameter that does not yet have one — while keeping earlier defaults intact, provided any parameter with a default is not given `= ...` again — though keeping defaults in a single place (typically the header declaration) is much easier to maintain.
 
 ## Keep defaults in the declaration
 
