@@ -575,6 +575,7 @@ This is the **preferred modern style**:
 - Your class then gets correct behavior **for free**.
 
 ```cpp
+// Requires: <memory>, <string>, <utility>, <vector>
 struct Weapon;  // forward declaration (or #include "weapon.h")
 
 // Rule of Zero: no special members needed

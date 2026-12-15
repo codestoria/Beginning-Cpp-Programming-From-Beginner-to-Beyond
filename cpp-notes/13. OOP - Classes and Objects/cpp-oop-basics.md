@@ -454,6 +454,8 @@ private:
     double balance {0.0};
 
 public:
+    void setName(const std::string& n);
+    std::string getName() const;
     void setBalance(double bal);
     double getBalance() const;
     bool deposit(double amount);
