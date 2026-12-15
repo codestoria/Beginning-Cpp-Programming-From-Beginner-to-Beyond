@@ -37,6 +37,8 @@ The "pure" alternative is to expose every private member through public getters 
 Inside the class body, use the `friend` keyword:
 
 ```cpp
+#include <string>
+
 class Player {
     friend void displayPlayer(const Player& p);  // friend function
     friend class GameEngine;                     // friend class
@@ -56,6 +58,7 @@ Because `displayPlayer` is a friend, it can now directly access `p.name`, `p.hea
 
 ```cpp
 #include <iostream>
+#include <string>
 
 void displayPlayer(const Player& p) {
     std::cout << p.name << " "
