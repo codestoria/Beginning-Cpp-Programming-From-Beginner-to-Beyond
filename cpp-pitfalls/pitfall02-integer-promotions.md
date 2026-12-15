@@ -138,7 +138,9 @@ auto valid = x << 30;  // Valid with 32-bit int.
 // auto invalid = x << 32;  // Undefined behavior with 32-bit int.
 ```
 
-Signed left shifts require particular care across language versions. In C++14 and C++17, shifting a nonnegative signed value is well-defined if the mathematical result is representable in the promoted left operand's type (whereas shifting a negative signed value or overflowing that signed type is undefined). Since C++20, left shift of a nonnegative value (and certain well-defined cases) follows modular arithmetic with respect to the result type's width, provided the shift count is valid.
+Signed left shifts require particular care across language versions.
+In C++14 and C++17, shifting a nonnegative signed value is well-defined if the mathematical result is representable in the promoted left operand's type (whereas shifting a negative signed value or overflowing that signed type is undefined).
+In C++20, shifting a nonnegative signed value still requires the mathematical result to be representable in the promoted type (overflow remains undefined behavior), whereas unsigned types follow modular arithmetic modulo $2^N$ where $N$ is the width of the promoted type.
 
 For bit masks, prefer an explicitly unsigned left operand of sufficient width:
 
