@@ -32,8 +32,8 @@ int main() {
     string *p3{&s1};
 
     cout << boolalpha;
-    cout << p1 << " == " << p2 << ": " << (p1 == p2) << endl;      // false
-    cout << p1 << " == " << p3 << ": " << (p1 == p3) << endl;      // true
+    cout << p1 << " == " << p2 << ": " << (p1 == p2) << endl;  // false
+    cout << p1 << " == " << p3 << ": " << (p1 == p3) << endl;  // true
 
     cout << *p1 << " == " << *p2 << ": " << (*p1 == *p2) << endl;  // true
     cout << *p1 << " == " << *p3 << ": " << (*p1 == *p3) << endl;  // true
@@ -48,8 +48,8 @@ int main() {
     char *char_ptr1{nullptr};
     char *char_ptr2{nullptr};
 
-    char_ptr1 = &name[0];   // F
-    char_ptr2 = &name[3];   // n
+    char_ptr1 = &name[0];  // F
+    char_ptr2 = &name[3];  // n
 
     cout << "In the string " << name << ", " << *char_ptr2 << " is "
          << (char_ptr2 - char_ptr1) << " characters away from " << *char_ptr1 << endl;
