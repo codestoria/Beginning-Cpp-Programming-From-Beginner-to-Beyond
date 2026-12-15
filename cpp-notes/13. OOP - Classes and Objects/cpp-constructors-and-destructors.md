@@ -30,8 +30,8 @@ public:
 };
 
 int main() {
-    Player p;                 // memory allocated, but health and xp are indeterminate
-    std::cout << p.health;    // undefined behavior: reading an uninitialized int
+    Player p;               // memory allocated, but health and xp are indeterminate
+    std::cout << p.health;  // undefined behavior: reading an uninitialized int
 }
 ```
 
@@ -98,8 +98,8 @@ Note that the second point applies to **default-initialization**, such as `Accou
 ```cpp
 class Account {
 private:
-    std::string name;   // default-constructed to an empty string
-    double balance;     // indeterminate!
+    std::string name;  // default-constructed to an empty string
+    double balance;    // indeterminate!
     // No constructors defined.
 };
 
@@ -123,7 +123,7 @@ private:
     std::string name;
     double balance;
 public:
-    Account() {            // your own default constructor
+    Account() {  // your own default constructor
         name    = "None";
         balance = 0.0;
     }
@@ -209,7 +209,7 @@ So far we have initialized members by assigning values **inside the constructor 
 
 ```cpp
 Player::Player() {
-    name   = "None";   // assignment, not initialization
+    name   = "None";  // assignment, not initialization
     health = 0;
     xp     = 0;
 }
@@ -252,8 +252,8 @@ This is a subtle rule that trips up many beginners:
 ```cpp
 class Example {
 private:
-    int a;   // declared first
-    int b;   // declared second
+    int a;  // declared first
+    int b;  // declared second
 public:
     Example() : b{2}, a{1} {}  // a is initialized first, then b
 };
@@ -286,11 +286,11 @@ For some members, **assignment inside the constructor body is impossible**. You 
 ```cpp
 class Config {
 private:
-    const int    max_players;   // must be initialized in the list
-    std::string& log_file;      // reference member: must be initialized in the list
+    const int    max_players;  // must be initialized in the list
+    std::string& log_file;     // reference member: must be initialized in the list
 public:
     Config(int max, std::string& file)
-        : max_players{max}, log_file{file} {   // required
+        : max_players{max}, log_file{file} {  // required
     }
 };
 ```
@@ -378,10 +378,10 @@ public:
 Now a single constructor handles every call:
 
 ```cpp
-Player empty;                          // name="None",  health=0,   xp=0
-Player hero{"Hero"};                   // name="Hero",  health=0,   xp=0
-Player frank{"Frank", 100};            // name="Frank", health=100, xp=0
-Player villain{"Villain", 100, 55};    // all three supplied
+Player empty;                        // name="None",  health=0,   xp=0
+Player hero{"Hero"};                 // name="Hero",  health=0,   xp=0
+Player frank{"Frank", 100};          // name="Frank", health=100, xp=0
+Player villain{"Villain", 100, 55};  // all three supplied
 ```
 
 This one constructor replaces the no-args, one-arg, two-arg, and three-arg constructors from earlier sections.
@@ -467,7 +467,7 @@ When a block of code ends, local objects are destroyed in **reverse order of the
     Player frank;    // constructed first
     Player hero;     // constructed second
     Player villain;  // constructed third
-}   // villain destroyed first, then hero, then frank
+}  // villain destroyed first, then hero, then frank
 ```
 
 Understanding this order matters when objects depend on each other. For example, if `hero` holds a **reference** to `frank`, you need to know that `frank` outlives `hero` — which is guaranteed by the reverse-order rule.
