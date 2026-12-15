@@ -34,7 +34,7 @@ for (int i = 0, limit = 10; i < limit; ++i) {
 }
 ```
 
-The comma separates declarators; it does not begin a new declaration. Declarators can still modify the shared base type—for example, `int *p, value;` declares a pointer and an integer.
+The comma separates declarators; it does not begin a new declaration. Declarators can still modify the shared base type — for example, `int *p, value;` declares a pointer and an integer.
 
 With `auto`, every declarator in the same declaration must deduce the same placeholder type. In the failing example, `0` deduces `int` and `0.5` deduces `double`.
 
