@@ -22,6 +22,9 @@ When an object is created, the compiler's first step is to **allocate raw memory
 Consider what happens if a class has no constructor:
 
 ```cpp
+#include <iostream>
+#include <string>
+
 class Player {
 public:
     std::string name;

@@ -157,6 +157,8 @@ public:
 Consider passing such an object **by value**:
 
 ```cpp
+#include <iostream>
+
 void displayShallow(Shallow s) {  // s is a copy of the caller's object
     std::cout << *s.data << '\n';
 }  // s destroyed here — destructor runs
@@ -504,6 +506,8 @@ ClassName& operator=(ClassName&& source) noexcept;
 ### 9.2 Implementation
 
 ```cpp
+#include <utility>
+
 class Move {
 private:
     int* data;
@@ -544,7 +548,7 @@ public:
 
 ### 9.3 Why delete *before* steal?
 
-Notice one subtle difference from the copy assignment operator: here we **delete first**, then steal. This is **intentional** — the move assignment operator is declared `noexcept`, meaning it is *designed* not to throw; if it did throw, `std::terminate` would be called. It is therefore written so that it cannot fail halfway. No allocation happens here, and the pointer assignments cannot throw. In this example the resource is an `int`, so `delete` cannot throw either; more generally, resource release in a destructor is expected not to throw. If a `noexcept` move assignment does throw, `std::terminate` is called, so move operations must not rely on throwing. That is why the "allocate-first" reordering we used for the copy assignment is unnecessary here.
+Unlike copy assignment — which allocates new memory before freeing the old in case `new` throws — move assignment usually only transfers pointers without allocating new resources, so it does not fail halfway. Because the operation is `noexcept` (and throwing inside a `noexcept` function invokes `std::terminate`), freeing the existing resource first and then stealing the source pointer is clean, safe, and avoids extra work.
 
 ---
 

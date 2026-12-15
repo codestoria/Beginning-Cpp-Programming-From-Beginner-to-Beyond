@@ -55,6 +55,8 @@ public:
 Because `displayPlayer` is a friend, it can now directly access `p.name`, `p.health`, and `p.xp`:
 
 ```cpp
+#include <iostream>
+
 void displayPlayer(const Player& p) {
     std::cout << p.name << " "
               << p.health << " "
@@ -373,6 +375,8 @@ int Player::get_num_players() {
 > **Can a static function still work with non-static members?** Yes — if you pass an object in as a parameter. It just can't access them *implicitly through `this`*. For example:
 >
 > ```cpp
+> #include <iostream>
+>
 > static void print(const Player& p) {
 >     std::cout << p.name;  // OK: p is an explicit parameter
 > }
