@@ -441,9 +441,12 @@ A destructor is called automatically when:
 - An object **containing a member object** is destroyed; the member object's destructor runs as part of the containing object's destruction.
 
 ```cpp
+#include <iostream>
+#include <string>
+
 class Player {
 public:
-    Player() { /* constructor */ }
+    Player() : name{"Player"}, health{100}, xp{0} {}
 
     ~Player() {
         // Cleanup code here
