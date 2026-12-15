@@ -233,21 +233,20 @@ In this section we use a simplified `Account`/`Player` whose members are `public
 
 ```cpp
 // Simplified Account used only to demonstrate member-access syntax.
-// Note: withdraw() is declared but not defined here — it is not called in this section.
 class Account {
 public:
     std::string name;
     double balance {0.0};
 
     bool deposit(double amount) { balance += amount; return true; }
-    bool withdraw(double amount);
+    bool withdraw(double amount) { return false; }  // placeholder for syntax demo
 };
 
-Account frankAccount;               // balance is initialized to 0.0
-frankAccount.deposit(1000.0);       // call a method; balance is now 1000.0
-frankAccount.balance = 500.0;       // OK here: 'balance' is public in this simplified
-                                    // class — direct assignment bypasses deposit();
-                                    // this line only demonstrates member-access syntax
+Account frankAccount;          // balance is initialized to 0.0
+frankAccount.deposit(1000.0);  // call a method; balance is now 1000.0
+frankAccount.balance = 500.0;  // OK here: 'balance' is public in this simplified
+                               // class — direct assignment bypasses deposit();
+                               // this line only demonstrates member-access syntax
 ```
 
 The object goes to the **left** of the dot operator, so the method is called on that specific object. In this case, `deposit` is called on `frankAccount`.
@@ -304,7 +303,8 @@ For now, you can think of `protected` and `private` as being pretty much the sam
 
 ### 5.2 How to Use Access Modifiers
 
-In the body of the class, you specify the access modifier followed by a colon. Everything declared from that point forward has that access modifier applied to it, until you specify a different one:
+In the body of the class, you specify the access modifier followed by a colon.
+Everything declared from that point forward has that access modifier applied to it, until you specify a different one:
 
 ```cpp
 class Player {
@@ -323,12 +323,14 @@ public:
 
 ### 5.3 Why Hide Data?
 
-The idea is to **control access** to certain data and methods. For example, you want to prevent users from directly setting a player's health to 1000 when the maximum health is 100. Instead, you create a public method that sets the health property, and inside that method you enforce the maximum:
+The idea is to **control access** to certain data and methods.
+For example, you want to prevent users from directly setting a player's health to 1000 when the maximum health is 100.
+Instead, you create a public method that sets the health property, and inside that method you enforce the maximum:
 
 ```cpp
 class Player {
 private:
-    int health {100};   // default value; avoids reading an uninitialized member
+    int health {100};  // default value; avoids reading an uninitialized member
 
 public:
     void setHealth(int h) {
@@ -347,8 +349,8 @@ Simple: you get a **compiler error**. For example:
 
 ```cpp
 Player frank;
-frank.name = "Frank";   // ERROR: 'name' is private within this context
-frank.health = 1000;    // ERROR: 'health' is private
+frank.name = "Frank";  // ERROR: 'name' is private within this context
+frank.health = 1000;   // ERROR: 'health' is private
 ```
 
 The same applies whether you use the dot operator or the arrow operator — access control is independent of how you reach the member.
@@ -559,20 +561,13 @@ Remember: when the program is compiled, **both** `.cpp` files are compiled and t
 
 ### 8.1 The Problem
 
-If the same header file is included more than once **in the same translation unit** — for
-example, because `main.cpp` includes both `account.h` and another header that itself
-includes `account.h` — the compiler will process the class definition more than once. For
-a class definition this leads to a **redefinition** error, and for non-`inline` function or
-variable definitions in the header it also leads to a redefinition error at compile time.
-An include guard ensures the header's contents are processed only once per translation
-unit.
+If the same header file is included more than once **in the same translation unit** — for example, because `main.cpp` includes both `account.h` and another header that itself includes `account.h` — the compiler will process the class definition more than once.
+For a class definition this leads to a **redefinition** error, and for non-`inline` function or variable definitions in the header it also leads to a redefinition error at compile time.
+An include guard ensures the header's contents are processed only once per translation unit.
 
-Note that an include guard does **not** solve the separate problem of multiple definition
-at **link time**. If a header contains a non-`inline` function or variable definition and
-that header is included by several `.cpp` files, each translation unit gets its own copy
-of the definition, and the linker will report a multiple definition error. The fix is to
-move the definition into a single `.cpp` file (or mark it `inline`; C++17 inline variables
-cover the variable case).
+Note that an include guard does **not** solve the separate problem of multiple definition at **link time**.
+If a header contains a non-`inline` function or variable definition and that header is included by several `.cpp` files, each translation unit gets its own copy of the definition, and the linker will report a multiple definition error.
+The fix is to move the definition into a single `.cpp` file (or mark it `inline`; C++17 inline variables cover the variable case).
 
 ### 8.2 The Solution: Include Guards
 
@@ -603,10 +598,8 @@ The symbol name can be anything unique in the program, but a common convention i
 
 For example: `ACCOUNT_H`, `ACCOUNT_H_INCLUDED`, `PLAYER_H`.
 
-**Do not** use identifiers that begin with an underscore followed by an uppercase letter
-(such as `_ACCOUNT_H`), or identifiers containing a double underscore (such as
-`ACCOUNT__H`). Identifiers like these are reserved for the compiler and standard library,
-and user code must not define them.
+**Do not** use identifiers that begin with an underscore followed by an uppercase letter (such as `_ACCOUNT_H`), or identifiers containing a double underscore (such as `ACCOUNT__H`).
+Identifiers like these are reserved for the compiler and standard library, and user code must not define them.
 
 ### 8.5 `#pragma once`
 
@@ -618,7 +611,9 @@ Many compilers also support the `#pragma once` directive:
 // ... class declaration ...
 ```
 
-The effect is the same as an include guard. However, while many compilers support it, some don't — so check your compiler documentation to be sure. Include guards are more portable.
+The effect is the same as an include guard.
+However, while many compilers support it, some don't — so check your compiler documentation to be sure.
+Include guards are more portable.
 
 ---
 
@@ -685,11 +680,11 @@ int main() {
     frankAccount.setBalance(1000.0);
 
     if (frankAccount.deposit(200.0)) {
-        std::cout << "Deposit OK\n";        // balance is now 1200
+        std::cout << "Deposit OK\n";  // balance is now 1200
     }
 
     if (frankAccount.withdraw(500.0)) {
-        std::cout << "Withdrawal OK\n";     // balance is now 700
+        std::cout << "Withdrawal OK\n";  // balance is now 700
     }
 
     if (!frankAccount.withdraw(1500.0)) {
@@ -716,7 +711,8 @@ When running this in a debugger, you can watch the `frankAccount` object change:
 - After `withdraw(500)`: `balance` becomes 700.
 - After `withdraw(1500)`: `withdraw` returns false, `balance` stays 700.
 
-Notice that because `name` and `balance` are private, you **must** use the public methods to change them. This is exactly the point of information hiding.
+Notice that because `name` and `balance` are private, you **must** use the public methods to change them.
+This is exactly the point of information hiding.
 
 ---
 
