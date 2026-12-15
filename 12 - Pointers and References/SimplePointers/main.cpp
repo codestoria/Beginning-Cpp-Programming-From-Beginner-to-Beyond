@@ -44,7 +44,7 @@ int main() {
     cout << "Address of score is: " << &score << endl;
     cout << "Value of score_ptr is: " << score_ptr << endl;
 
-    // score_ptr = &high_temp;     // Compiler error
+    // score_ptr = &high_temp;  // Compiler error
 
     cout << endl;
     return 0;
