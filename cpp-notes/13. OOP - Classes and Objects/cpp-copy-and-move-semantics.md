@@ -133,8 +133,11 @@ Delegation is preferable when the class has several constructors, because it kee
 A **shallow copy** copies the *pointer value*, not the data the pointer points to. After a shallow copy, both objects refer to the **same heap memory**. This is exactly what the compiler-generated copy constructor does for a raw-pointer member.
 
 ```cpp
+class Shallow;
+void displayShallow(Shallow s);
+
 class Shallow {
-    friend void displayShallow(Shallow);  // allows the example below to access data
+    friend void displayShallow(Shallow);  // allows displayShallow to access data
 
 private:
     int* data;
@@ -572,6 +575,8 @@ This is the **preferred modern style**:
 - Your class then gets correct behavior **for free**.
 
 ```cpp
+struct Weapon;  // forward declaration (or #include "weapon.h")
+
 // Rule of Zero: no special members needed
 class Player {
 private:

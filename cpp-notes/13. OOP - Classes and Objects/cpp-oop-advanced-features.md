@@ -259,6 +259,7 @@ std::cout << villain.getName() << std::endl;  // OK
 Occasionally you need a member that **can be modified even inside a `const` method** — for example, a cache that memoizes a result, or a `mutex` that must be locked to make the method thread-safe. The `mutable` keyword allows exactly this:
 
 ```cpp
+// Requires <mutex> and <optional> (C++17+)
 class DataProcessor {
 private:
     mutable std::mutex mtx;            // can be locked in const methods
@@ -415,9 +416,10 @@ is still alive (and still counted) until it is destroyed, so it is not subtracte
 **Beware of constructors and copy/move operations.** If a class has multiple constructors, every path that creates an object must increment the counter. The same applies to the **copy constructor** and the **move constructor**, because they also create new objects. A common way to get this right is to use a **delegating constructor**: put the increment in the "master" constructor that all other constructors delegate to. The copy and move constructors should delegate there too (or increment the counter themselves).
 
 ```cpp
+// Requires <string> and <utility> (C++17+)
 class Player {
 private:
-    inline static int num_players = 0;  // C++17 inline static member
+    static inline int num_players = 0;  // C++17 inline static member
     std::string name;
     int health;
     int xp;

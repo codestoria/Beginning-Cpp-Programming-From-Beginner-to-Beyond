@@ -172,12 +172,19 @@ private:
     std::string name;
     int health;
     int xp;
+
 public:
     Player() { name = "None"; health = 0; xp = 0; }
 
     Player(std::string name_val) {
         name   = name_val;
         health = 0;
+        xp     = 0;
+    }
+
+    Player(std::string name_val, int health_val) {
+        name   = name_val;
+        health = health_val;
         xp     = 0;
     }
 
@@ -191,8 +198,10 @@ public:
 int main() {
     Player  empty;                                 // calls the no-args constructor
     Player  hero("Hero");                          // calls the one-string constructor
-    Player  frank("Frank", 100, 4);                // calls the three-arg constructor
+    Player  frank("Frank", 100);                   // calls the two-arg constructor
+    Player  boss("Boss", 500, 20);                 // calls the three-arg constructor
     Player* enemy = new Player("Enemy", 1000, 0);  // heap allocation, three-arg constructor
+    delete enemy;
 }
 ```
 

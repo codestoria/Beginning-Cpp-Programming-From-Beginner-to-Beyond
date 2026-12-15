@@ -466,7 +466,17 @@ public:
 **account.cpp** — the implementation:
 
 ```cpp
+// account.cpp — the implementation:
+
 #include "account.h"
+
+void Account::setName(const std::string& n) {
+    name = n;
+}
+
+std::string Account::getName() const {
+    return name;
+}
 
 void Account::setBalance(double bal) {
     balance = bal;
@@ -624,7 +634,8 @@ Let's walk through a complete example of implementing the `Account` class with m
 ### 9.1 Step 1: Define the Class with Mixed Method Implementations
 
 ```cpp
-// account.h
+// account.h — the specification:
+
 #ifndef ACCOUNT_H
 #define ACCOUNT_H
 
@@ -636,13 +647,10 @@ private:
     double balance {0.0};
 
 public:
-    // Implemented inline (small, simple)
-    void setName(const std::string& n) { name = n; }
-    std::string getName() const { return name; }
-    void setBalance(double bal) { balance = bal; }
-    double getBalance() const { return balance; }
-
-    // Declared only — implemented outside the class
+    void setName(const std::string& n);
+    std::string getName() const;
+    void setBalance(double bal);
+    double getBalance() const;
     bool deposit(double amount);
     bool withdraw(double amount);
 };
