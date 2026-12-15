@@ -11,10 +11,10 @@ The `<cstdlib>` header provides `std::atoi`, a function that converts a C-style 
 #include <iostream>
 
 int main() {
-    std::cout << std::atoi("42") << '\n';      // 42
-    std::cout << std::atoi("0") << '\n';       // 0
-    std::cout << std::atoi("hello") << '\n';   // 0
-    std::cout << std::atoi("12abc") << '\n';   // 12
+    std::cout << std::atoi("42") << '\n';     // 42
+    std::cout << std::atoi("0") << '\n';      // 0
+    std::cout << std::atoi("hello") << '\n';  // 0
+    std::cout << std::atoi("12abc") << '\n';  // 12
 }
 ```
 
