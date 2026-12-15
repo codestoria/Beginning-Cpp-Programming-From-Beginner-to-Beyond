@@ -30,14 +30,14 @@ int main() {
     vector<string> stooges{"Larry", "Moe", "Curly"};
 
     for (auto str : stooges)
-        str = "Funny";               // str is a COPY of each vector element
+        str = "Funny";  // str is a COPY of each vector element
 
-    for (auto str : stooges)         // No change
+    for (auto str : stooges)  // No change
         cout << str << endl;
 
     cout << "\n---------------------------------" << endl;
 
-    for (auto &str : stooges)        // str is a reference to each vector element
+    for (auto &str : stooges)  // str is a reference to each vector element
         str = "Funny";
 
     for (auto const &str : stooges)  // notice we are using const
