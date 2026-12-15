@@ -325,8 +325,8 @@ To understand **move** semantics, we first need the concept of *value categories
 An **lvalue** (*locator value*) is an expression that names a **stable, addressable** object. You can take its address with `&`.
 
 ```cpp
-int x = 100;    // x is an lvalue
-int* p = &x;    // OK: x has an address
+int x = 100;  // x is an lvalue
+int* p = &x;  // OK: x has an address
 ```
 
 **Intuition:** an lvalue is something **with a name** that persists beyond the current expression.
