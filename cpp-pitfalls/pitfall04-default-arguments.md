@@ -25,7 +25,8 @@ void f(int a, int b = 2);  // Only the last parameter has a default.
 
 ## Why it happens
 
-Default arguments allow callers to omit trailing arguments. Explicit arguments are matched to parameters from left to right:
+Default arguments allow callers to omit trailing arguments.
+Explicit arguments are matched to parameters from left to right:
 
 ```cpp
 void f(int a = 1, int b = 2);
@@ -36,7 +37,8 @@ f();         // a = 1,  b = 2
 // f(, 20);  // Error: cannot skip the first argument.
 ```
 
-C++ does not provide syntax for skipping an earlier argument while supplying a later one. Place required parameters before optional parameters so that callers can omit a contiguous sequence of trailing arguments.
+C++ does not provide syntax for skipping an earlier argument while supplying a later one.
+Place required parameters before optional parameters so that callers can omit a contiguous sequence of trailing arguments.
 
 ## Specify each default only once
 
@@ -52,7 +54,8 @@ double calc_cost(double base_cost, double tax_rate = 0.06) {
 }
 ```
 
-Within the same scope or visible declaration chain, a redeclaration cannot redefine a default argument that is already visible, even if the new default is identical to the original one.
+Within the visible declarations in scope, a redeclaration cannot redefine a default argument that is already visible, even if the new default is identical to the original one.
+Conversely, multiple declarations can incrementally supply defaults for different parameters — for example, declaring `void f(int a, int b = 2);` first and then `void f(int a = 1, int b);` is valid and gives `a = 1, b = 2` — as long as a parameter that already has a default argument is not given `= ...` again.
 
 ## Keep defaults in the declaration
 
@@ -84,7 +87,7 @@ int main() {
 }
 ```
 
-Default arguments are determined from the declarations visible at the call site. Keeping them in the header makes them consistently available to every source file that includes it before the call is made.
+Callers typically only include the header or see a forward declaration rather than the function definition; if a default argument were written only in the `.cpp` definition, callers compiling elsewhere would not know what fallback value to use. Default arguments are determined from the declarations visible at the call site, so keeping them in the header makes them consistently available to every source file that includes it before the call is made. Also make sure any names or constants used inside a default argument expression are already declared where the call occurs.
 
 If there is no separate declaration, specify the default directly in the function definition before the calls that use it:
 
@@ -96,7 +99,6 @@ double calc_cost(double base_cost, double tax_rate = 0.06) {
 
 ## Related traps
 
-- For a non-template function, a later declaration in the same scope can add a previously unspecified default argument. For example, after `void f(int a, int b = 2);`, the declaration `void f(int a = 1, int b);` is valid because the default for `b` is already available.
 - Default arguments are evaluated at each call site when the argument is omitted, not once when the function is declared or defined.
-- Default arguments are not part of a function's type and do not create additional overloads.
+- Default arguments are not part of a function's type and do not create additional overloads; calling through a function pointer does not supply default arguments either.
 - Avoid overloads that become ambiguous when default arguments are used, such as `void f(int);` and `void f(int, int = 0);`. A call to `f(1)` cannot select between them.
