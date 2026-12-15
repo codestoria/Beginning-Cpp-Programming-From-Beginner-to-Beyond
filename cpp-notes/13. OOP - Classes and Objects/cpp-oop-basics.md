@@ -647,10 +647,13 @@ private:
     double balance {0.0};
 
 public:
-    void setName(const std::string& n);
-    std::string getName() const;
-    void setBalance(double bal);
-    double getBalance() const;
+    // Defined inline (short and simple)
+    void setName(const std::string& n) { name = n; }
+    std::string getName() const { return name; }
+    void setBalance(double bal) { balance = bal; }
+    double getBalance() const { return balance; }
+
+    // Declared here; defined in account.cpp
     bool deposit(double amount);
     bool withdraw(double amount);
 };
