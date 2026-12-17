@@ -236,7 +236,7 @@ In this section we use a simplified `Account`/`Player` whose members are `public
 class Account {
 public:
     std::string name;
-    double balance {0.0};
+    double balance{0.0};
 
     bool deposit(double amount) { balance += amount; return true; }
     bool withdraw(double amount) { return false; }  // placeholder for syntax demo
@@ -330,7 +330,7 @@ Instead, you create a public method that sets the health property, and inside th
 ```cpp
 class Player {
 private:
-    int health {100};  // default value; avoids reading an uninitialized member
+    int health{100};  // default value; avoids reading an uninitialized member
 
 public:
     void setHealth(int h) {
@@ -380,7 +380,7 @@ You can define member methods right inside the class declaration:
 ```cpp
 class Account {
 private:
-    double balance {0.0};
+    double balance{0.0};
 
 public:
     void setBalance(double bal) {
@@ -406,7 +406,7 @@ For larger, more complex methods, we tend to implement them **outside** the clas
 ```cpp
 class Account {
 private:
-    double balance {0.0};
+    double balance{0.0};
 
 public:
     void setBalance(double bal);  // declaration only
@@ -451,7 +451,7 @@ For example:
 class Account {
 private:
     std::string name;
-    double balance {0.0};
+    double balance{0.0};
 
 public:
     void setName(const std::string& n);
@@ -646,7 +646,7 @@ Let's walk through a complete example of implementing the `Account` class with m
 class Account {
 private:
     std::string name;
-    double balance {0.0};
+    double balance{0.0};
 
 public:
     // Defined inline (short and simple)
