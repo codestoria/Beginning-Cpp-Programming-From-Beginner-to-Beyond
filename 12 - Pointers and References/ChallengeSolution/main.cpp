@@ -1,7 +1,8 @@
 // Section 12
 // Challenge - Solution
 
-/* Write a C++ function named apply_all that expects two arrays of integers and their sizes and
+/*
+   Write a C++ function named apply_all that expects two arrays of integers and their sizes and
    dynamically allocates a new array of integers whose size is the product of the 2 array sizes.
 
    The function should loop through the second array and multiply each element of array2
