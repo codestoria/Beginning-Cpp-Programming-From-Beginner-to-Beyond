@@ -53,7 +53,7 @@ int main() {
     Box b;
     int first = peek(b);     // OK
     int second = ::peek(b);  // OK
-    auto function = &peek;  // OK
+    auto function = &peek;   // OK
 }
 ```
 
