@@ -165,7 +165,7 @@ In the next section, we focus on the assignment operator, which **must** be a **
 > ```cpp
 > #include <cstring>
 > #include <iostream>
-> #include <utility>   // for std::move
+> #include <utility>  // for std::move
 >
 > class MyString {
 > public:
