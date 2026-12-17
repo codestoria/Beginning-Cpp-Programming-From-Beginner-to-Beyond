@@ -149,9 +149,9 @@ Strictly speaking, the form shown above is a **class definition**, because it in
 ```cpp
 class Player {
 public:
-    std::string name {"Player"};
-    int health {100};
-    int xp {0};
+    std::string name{"Player"};
+    int health{100};
+    int xp{0};
 
     void talk(const std::string& text);  // declaration only
     bool isDead() const;                 // declaration only
@@ -187,10 +187,10 @@ Once you have objects, you can use them like any other variable in C++. For exam
 
 ```cpp
 // Array of Player objects
-Player players[] {frank, hero};
+Player players[]{frank, hero};
 
 // Vector of Player objects
-std::vector<Player> playerVec {frank};
+std::vector<Player> playerVec{frank};
 playerVec.push_back(hero);
 ```
 
@@ -203,15 +203,15 @@ C++11 introduced the ability to provide default initializers directly in the cla
 ```cpp
 class Player {
 public:
-    std::string name {"Player"};
-    int health {100};
-    int xp {0};
+    std::string name{"Player"};
+    int health{100};
+    int xp{0};
     // ...
 };
 
 class Account {
-    std::string name {"Account"};
-    double balance {0.0};
+    std::string name{"Account"};
+    double balance{0.0};
     // ...
 };
 ```
