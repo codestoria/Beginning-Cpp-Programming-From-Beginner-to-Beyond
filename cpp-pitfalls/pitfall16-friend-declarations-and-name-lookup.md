@@ -17,7 +17,7 @@ class Box {
 
 int main() {
     Box b;
-    int value = peek(b);    // OK: argument-dependent lookup
+    int value = peek(b);       // OK: argument-dependent lookup
     // int other = ::peek(b);  // Error: ordinary qualified lookup
 }
 ```
