@@ -57,6 +57,7 @@ Mystring &Mystring::operator=(const Mystring &rhs) {
 // Move assignment
 Mystring &Mystring::operator=(Mystring &&rhs) {
     std::cout << "Using move assignment" << std::endl;
+
     if (this == &rhs)
         return *this;
     delete[] str;
@@ -74,6 +75,7 @@ void Mystring::display() const {
 int Mystring::get_length() const {
     return strlen(str);
 }
+
 const char *Mystring::get_str() const {
     return str;
 }
