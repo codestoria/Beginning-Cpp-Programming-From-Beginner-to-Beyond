@@ -223,20 +223,20 @@ private:
 class Derived : public Base {
 public:
     void access_members() {
-        a = 100;  // OK: public stays public
-        b = 200;  // OK: protected stays protected
+        a = 100;     // OK: public stays public
+        b = 200;     // OK: protected stays protected
         // c = 300;  // COMPILER ERROR: c is private in Base
     }
 };
 
 int main() {
     Base base_obj;
-    base_obj.a = 100;  // OK
+    base_obj.a = 100;     // OK
     // base_obj.b = 200;  // ERROR: protected
     // base_obj.c = 300;  // ERROR: private
 
     Derived derived_obj;
-    derived_obj.a = 100;  // OK
+    derived_obj.a = 100;     // OK
     // derived_obj.b = 200;  // ERROR: protected
     // derived_obj.c = 300;  // ERROR: inaccessible
 }
@@ -341,7 +341,7 @@ If you need a custom copy constructor (e.g., for deep-copying dynamic memory), y
 
 ```cpp
 Derived::Derived(const Derived& other)
-    : Base{other},       // copy the Base subobject of other
+    : Base{other},  // copy the Base subobject of other
       doubled_value{other.doubled_value}
 {
 }
@@ -357,10 +357,10 @@ For custom assignment operators, explicitly call the base class assignment:
 
 ```cpp
 Derived& Derived::operator=(const Derived& rhs) {
-    if (this == &rhs) return *this;       // check self-assignment
+    if (this == &rhs) return *this;     // check self-assignment
 
-    Base::operator=(rhs);                 // assign base part
-    doubled_value = rhs.doubled_value;    // assign derived part
+    Base::operator=(rhs);               // assign base part
+    doubled_value = rhs.doubled_value;  // assign derived part
 
     return *this;
 }
@@ -413,13 +413,13 @@ C++ uses **static binding** by default: the compiler decides which method to cal
 
 ```cpp
 Account acc;
-acc.deposit(100);        // calls Account::deposit
+acc.deposit(100);  // calls Account::deposit
 
 Savings_Account sav;
-sav.deposit(100);        // calls Savings_Account::deposit
+sav.deposit(100);  // calls Savings_Account::deposit
 
 Account* ptr = &sav;
-ptr->deposit(100);       // calls Account::deposit (static binding!)
+ptr->deposit(100);  // calls Account::deposit (static binding!)
 ```
 
 Even though `ptr` points to a `Savings_Account`, the compiler sees only `Account*` and calls the base version. Dynamic (runtime) binding is achieved with `virtual` functions — the topic of polymorphism, covered in advanced courses.
