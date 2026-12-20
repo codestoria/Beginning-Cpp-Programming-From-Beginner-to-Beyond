@@ -136,6 +136,8 @@ class DerivedClassName : access_specifier BaseClassName {
 
 ### Minimal Example
 
+> Note: This snippet illustrates member visibility and method redefinition; see Section 10 for a complete, runnable program.
+
 ```cpp
 // Base class
 class Account {
@@ -322,6 +324,7 @@ public:
 **Caveats**:
 
 - Only the base part is initialized from the inherited constructor's arguments; derived members are default-initialized or use their default member initializers.
+- Virtual base classes cannot have their constructors initialized via inheriting constructors.
 - Default/copy/move constructors are not inherited.
 - If you define a derived constructor with the same signature, it hides that inherited constructor; other inherited constructors remain available.
 
@@ -370,14 +373,14 @@ Derived& Derived::operator=(const Derived& rhs) {
 
 ### Move Semantics
 
-Move constructors and move assignment operators follow the same pattern, except move assignment must explicitly forward to the base move assignment operator so it does not fall back to copy assignment:
+Move constructors and move assignment operators follow the same pattern (requiring `#include <utility>` for `std::move`), except move assignment must explicitly forward to the base move assignment operator so it does not fall back to copy assignment:
 
 ```cpp
 Derived& Derived::operator=(Derived&& rhs) noexcept {
     if (this == &rhs) return *this;
 
     Base::operator=(std::move(rhs));
-    doubled_value = rhs.doubled_value;
+    doubled_value = rhs.doubled_value;  // For owning resource members (e.g., std::string), use std::move(rhs.member).
 
     return *this;
 }
@@ -391,7 +394,7 @@ One of the most powerful uses of inheritance is **redefining** a base class meth
 
 ### How to Redefine (Hide) a Method
 
-Declare a method in the derived class with the **same name and same parameter list** as the base class method. When the base method is non-virtual, this is called **redefinition** or **hiding**. True overriding only applies to virtual functions.
+Declare a method in the derived class with the same name and parameter list as the base class method. For non-virtual base functions, this is redefinition/hiding; true overriding applies only to `virtual` functions.
 
 ```cpp
 class Account {
@@ -408,11 +411,11 @@ protected:
 class Savings_Account : public Account {
 public:
     bool deposit(double amount) {
-        double bonus = amount * (interest_rate / 100.0);
+        double bonus = amount * (int_rate / 100.0);
         return Account::deposit(amount + bonus);  // call base class version
     }
 private:
-    double interest_rate{5.0};
+    double int_rate{5.0};
 };
 ```
 
@@ -512,22 +515,22 @@ std::ostream& operator<<(std::ostream& os, const Account& acc) {
 class Savings_Account : public Account {
     friend std::ostream& operator<<(std::ostream& os, const Savings_Account& acc);
 private:
-    double int_rate;
+    double interest_rate;
 public:
-    Savings_Account() : Account{}, int_rate{0.0} {}
+    Savings_Account() : Account{}, interest_rate{0.0} {}
     Savings_Account(std::string name, double balance, double rate)
-        : Account{std::move(name), balance}, int_rate{rate} {}
+        : Account{std::move(name), balance}, interest_rate{rate} {}
 
     // Redefine deposit with interest bonus
     bool deposit(double amount) {
-        double bonus = amount * (int_rate / 100.0);
+        double bonus = amount * (interest_rate / 100.0);
         return Account::deposit(amount + bonus);
     }
 };
 
 std::ostream& operator<<(std::ostream& os, const Savings_Account& acc) {
-    os << "[Savings] " << acc.name << ": $" << acc.balance
-       << " | Rate: " << acc.int_rate << "%";
+    os << "[Savings] " << static_cast<const Account&>(acc)
+       << " | Rate: " << acc.interest_rate << "%";
     return os;
 }
 
@@ -544,6 +547,7 @@ int main() {
         return 1;
     }
     std::cout << "After deposit: " << sav << "\n";
+    return 0;
 }
 ```
 
