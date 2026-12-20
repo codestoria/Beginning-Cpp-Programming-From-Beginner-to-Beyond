@@ -41,7 +41,6 @@ Mystring::~Mystring() {
 // Copy assignment
 Mystring &Mystring::operator=(const Mystring &rhs) {
     // std::cout << "Using copy assignment" << std::endl;
-
     if (this == &rhs)
         return *this;
     delete[] str;
@@ -64,14 +63,6 @@ Mystring &Mystring::operator=(Mystring &&rhs) {
 // Display method
 void Mystring::display() const {
     std::cout << str << " : " << get_length() << std::endl;
-}
-
-// getters
-int Mystring::get_length() const {
-    return strlen(str);
-}
-const char *Mystring::get_str() const {
-    return str;
 }
 
 // overloaded insertion operator
@@ -142,14 +133,14 @@ Mystring Mystring::operator*(int n) const {
         temp = temp + *this;
     return temp;
     /*
-    size_t buff_size = std::strlen(str) * n + 1;
-    char *buff = new char[buff_size];
-    strcpy(buff, "");
-    for (int i =1; i <=n; i++)
-        strcat(buff, str);
-    Mystring temp{buff};
-    delete [] buff;
-    return temp;
+        size_t buff_size = std::strlen(str) * n + 1;
+        char *buff = new char[buff_size];
+        strcpy(buff, "");
+        for (int i =1; i <=n; i++)
+            strcat(buff, str);
+        Mystring temp{buff};
+        delete [] buff;
+        return temp;
     */
 }
 
@@ -168,7 +159,16 @@ Mystring &Mystring::operator++() {  // pre-increment
 
 //Post-increment - make the string upper-case
 Mystring Mystring::operator++(int) {  // post-increment
-    Mystring temp(*this);  // make a copy
-    operator++();  // call pre-increment - make sure you call preincrement!
-    return temp;  // return the old value
+    Mystring temp(*this);             // make a copy
+    operator++();                     // call pre-increment - make sure you call preincrement!
+    return temp;                      // return the old value
+}
+
+// getters
+int Mystring::get_length() const {
+    return strlen(str);
+}
+
+const char *Mystring::get_str() const {
+    return str;
 }
