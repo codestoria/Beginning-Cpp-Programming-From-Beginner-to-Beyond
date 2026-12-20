@@ -66,16 +66,6 @@ void Mystring::display() const {
     std::cout << str << " : " << get_length() << std::endl;
 }
 
-// length getter
-int Mystring::get_length() const {
-    return std::strlen(str);
-}
-
-// string getter
-const char *Mystring::get_str() const {
-    return str;
-}
-
 // Equality
 bool operator==(const Mystring &lhs, const Mystring &rhs) {
     return (std::strcmp(lhs.str, rhs.str) == 0);
@@ -100,4 +90,14 @@ Mystring operator+(const Mystring &lhs, const Mystring &rhs) {
     Mystring temp{buff};
     delete[] buff;
     return temp;
+}
+
+// string getter
+const char *Mystring::get_str() const {
+    return str;
+}
+
+// length getter
+int Mystring::get_length() const {
+    return std::strlen(str);
 }
