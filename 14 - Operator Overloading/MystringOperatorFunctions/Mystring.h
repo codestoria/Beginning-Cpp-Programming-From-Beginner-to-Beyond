@@ -8,6 +8,7 @@ class Mystring {
 
 private:
     char *str;  // pointer to a char[] that hold a C-style string
+
 public:
     Mystring();
     Mystring(const char *s);
