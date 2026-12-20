@@ -1,5 +1,6 @@
 // Section 14
 // Overloading move constructor and move assignment operator
+
 #include <iostream>
 #include <vector>
 #include "Mystring.h"
@@ -8,20 +9,20 @@ using namespace std;
 
 int main() {
 
-    Mystring a{"Hello"};  // Overloaded constructor
+    Mystring a{"Hello"};   // Overloaded constructor
     a = Mystring{"Hola"};  // Overloaded constructor then move assignment
-    a = "Bonjour";  // Overloaded constructor then move assignment
+    a = "Bonjour";         // Overloaded constructor then move assignment
 
-    Mystring empty;  // no-args constructor
+    Mystring empty;           // no-args constructor
     Mystring larry("Larry");  // overloaded constructor
-    Mystring stooge{larry};  // copy constructor
-    Mystring stooges;  // no-args constructor
+    Mystring stooge{larry};   // copy constructor
+    Mystring stooges;         // no-args constructor
 
     empty = stooge;  // copy assignment operator
-    // stooge is an l-value
+                     // stooge is an l-value
 
     empty = "Funny";  // move assignment operator
-    // The string literal converts to a temporary Mystring, which is an rvalue.
+                      // The string literal converts to a temporary Mystring, which is an rvalue.
 
     empty.display();
     larry.display();
@@ -33,7 +34,7 @@ int main() {
 
     vector<Mystring> stooges_vec;
     stooges_vec.push_back("Larry");  // Move constructor
-    stooges_vec.push_back("Moe");  // Move constructor
+    stooges_vec.push_back("Moe");    // Move constructor
     stooges_vec.push_back("Curly");  // Move constructor
 
     cout << "=== Loop 1 ==================" << endl;
