@@ -1,5 +1,6 @@
 // Section 14
 // Overloading operators as non-member functions
+
 #include <iostream>
 #include <vector>
 #include "Mystring.h"
@@ -7,7 +8,6 @@
 using namespace std;
 
 int main() {
-
     Mystring larry{"Larry"};
     larry.display();  // Larry
 
