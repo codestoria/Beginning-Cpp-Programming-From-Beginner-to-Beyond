@@ -140,8 +140,8 @@ class DerivedClassName : access_specifier BaseClassName {
 // Base class
 class Account {
 public:
-    void deposit(double amount);
-    void withdraw(double amount);
+    bool deposit(double amount);
+    bool withdraw(double amount);
 private:
     double balance;
 };
@@ -150,7 +150,7 @@ private:
 class Savings_Account : public Account {
 public:
     // specialized deposit with interest bonus
-    void deposit(double amount);
+    bool deposit(double amount);
 private:
     double interest_rate;
 };
@@ -315,7 +315,7 @@ You can explicitly inherit base class constructors:
 ```cpp
 class Derived : public Base {
 public:
-    using Base::Base;  // inherit all non-special base constructors
+    using Base::Base;  // inherit eligible base constructors
 };
 ```
 
@@ -370,7 +370,18 @@ Derived& Derived::operator=(const Derived& rhs) {
 
 ### Move Semantics
 
-Move constructors and move assignment operators follow the exact same pattern: explicitly call the base class move version from the derived class.
+Move constructors and move assignment operators follow the same pattern, except move assignment must explicitly forward to the base move assignment operator so it does not fall back to copy assignment:
+
+```cpp
+Derived& Derived::operator=(Derived&& rhs) noexcept {
+    if (this == &rhs) return *this;
+
+    Base::operator=(std::move(rhs));
+    doubled_value = rhs.doubled_value;
+
+    return *this;
+}
+```
 
 ---
 
@@ -385,8 +396,10 @@ Declare a method in the derived class with the **same name and same parameter li
 ```cpp
 class Account {
 public:
-    void deposit(double amount) {
+    bool deposit(double amount) {
+        if (amount < 0) return false;
         balance += amount;
+        return true;
     }
 protected:
     double balance{0};
@@ -394,9 +407,9 @@ protected:
 
 class Savings_Account : public Account {
 public:
-    void deposit(double amount) {
+    bool deposit(double amount) {
         double bonus = amount * (interest_rate / 100.0);
-        Account::deposit(amount + bonus);  // call base class version
+        return Account::deposit(amount + bonus);  // call base class version
     }
 private:
     double interest_rate{5.0};
@@ -527,7 +540,9 @@ int main() {
 
     Savings_Account sav{"High Yield", 1000.0, 5.0};
     std::cout << sav << "\n";
-    sav.deposit(1000.0);  // deposits 1000 + 50 bonus
+    if (!sav.deposit(1000.0)) {  // deposits 1000 + 50 bonus
+        return 1;
+    }
     std::cout << "After deposit: " << sav << "\n";
 }
 ```
