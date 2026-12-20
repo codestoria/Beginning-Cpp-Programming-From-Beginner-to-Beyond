@@ -92,12 +92,12 @@ Mystring operator+(const Mystring &lhs, const Mystring &rhs) {
     return temp;
 }
 
-// string getter
-const char *Mystring::get_str() const {
-    return str;
-}
-
 // length getter
 int Mystring::get_length() const {
     return std::strlen(str);
+}
+
+// string getter
+const char *Mystring::get_str() const {
+    return str;
 }
