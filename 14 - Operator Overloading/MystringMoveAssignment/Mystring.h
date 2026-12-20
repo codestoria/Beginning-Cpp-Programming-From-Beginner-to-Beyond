@@ -13,7 +13,7 @@ public:
     ~Mystring();                       // Destructor
 
     Mystring &operator=(const Mystring &rhs);  // Copy assignment
-    Mystring &operator=(Mystring &&rhs);  // Move assignment
+    Mystring &operator=(Mystring &&rhs);       // Move assignment
 
     void display() const;
 
