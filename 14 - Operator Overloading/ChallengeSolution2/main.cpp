@@ -1,13 +1,13 @@
 // Section 14
 // Challenge - Solution 2
 // Non-Member methods
+
 #include <iostream>
 #include "Mystring.h"
 
 using namespace std;
 
 int main() {
-
     cout << boolalpha << endl;
     Mystring a{"frank"};
     Mystring b{"frank"};
@@ -43,6 +43,7 @@ int main() {
     cout << "Enter a string to repeat: " << endl;
     if (!(cin >> repeat_string))
         return 1;
+
     cout << "How many times would you like it repeated? " << endl;
     if (!(cin >> repeat_times))
         return 1;
@@ -60,6 +61,7 @@ int main() {
 
     s = -s;
     cout << s << endl;  // frank
+
     Mystring result;
     result = ++s;
     cout << s << endl;  // FRANK
@@ -74,5 +76,6 @@ int main() {
     result = s++;
     cout << s << endl;  // FRANK
     cout << result << endl;  // frank
+
     return 0;
 }
