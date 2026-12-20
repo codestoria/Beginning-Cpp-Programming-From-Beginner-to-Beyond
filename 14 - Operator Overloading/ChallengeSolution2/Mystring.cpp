@@ -41,7 +41,6 @@ Mystring::~Mystring() {
 // Copy assignment
 Mystring &Mystring::operator=(const Mystring &rhs) {
     // std::cout << "Using copy assignment" << std::endl;
-
     if (this == &rhs)
         return *this;
     delete[] str;
@@ -64,14 +63,6 @@ Mystring &Mystring::operator=(Mystring &&rhs) {
 // Display method
 void Mystring::display() const {
     std::cout << str << " : " << get_length() << std::endl;
-}
-
-// getters
-int Mystring::get_length() const {
-    return strlen(str);
-}
-const char *Mystring::get_str() const {
-    return str;
 }
 
 // overloaded insertion operator
@@ -161,4 +152,13 @@ Mystring operator++(Mystring &obj, int) {
     Mystring temp{obj};
     ++obj;  // make sure you call the pre-increment!
     return temp;
+}
+
+// getters
+int Mystring::get_length() const {
+    return strlen(str);
+}
+
+const char *Mystring::get_str() const {
+    return str;
 }
