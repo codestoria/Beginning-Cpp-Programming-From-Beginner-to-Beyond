@@ -5,16 +5,16 @@ class Mystring {
 private:
     char *str;  // pointer to a char[] that hold a C-style string
 public:
-    Mystring();  // No-args constructor
-    Mystring(const char *s);  // Overloaded constructor
+    Mystring();                        // No-args constructor
+    Mystring(const char *s);           // Overloaded constructor
     Mystring(const Mystring &source);  // Copy constructor
-    Mystring(Mystring &&source);  // Move constructiror
-    ~Mystring();  // Destructor
+    Mystring(Mystring &&source);       // Move constructiror
+    ~Mystring();                       // Destructor
 
     Mystring &operator=(const Mystring &rhs);  // Copy assignment
-    Mystring &operator=(Mystring &&rhs);  // Move assignment
+    Mystring &operator=(Mystring &&rhs);       // Move assignment
 
-    Mystring operator-() const;  // make lowercase
+    Mystring operator-() const;                     // make lowercase
     Mystring operator+(const Mystring &rhs) const;  // concatenate
     bool operator==(const Mystring &rhs) const;
 
