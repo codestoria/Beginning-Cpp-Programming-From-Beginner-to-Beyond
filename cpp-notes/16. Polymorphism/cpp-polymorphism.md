@@ -81,7 +81,7 @@ What happens when we use a base class pointer?
 
 ```cpp
 Account* p = new Trust();
-p->withdraw(1000); // Which version runs?
+p->withdraw(1000);  // Which version runs?
 // Note: do NOT delete p here — Account has no virtual destructor yet,
 // so deleting through a base pointer would be undefined behavior.
 ```
@@ -102,7 +102,7 @@ void do_withdraw(Account& obj) {
 }
 
 Trust t;
-do_withdraw(t); // Calls Account::withdraw, not Trust::withdraw
+do_withdraw(t);  // Calls Account::withdraw, not Trust::withdraw
 ```
 
 Again, static binding uses only the type of the reference (`Account&`), not the actual object type.
@@ -256,7 +256,7 @@ Consider what happens when you `delete` a derived class object through a base cl
 
 ```cpp
 Account* p = new Trust();
-delete p; // What happens here?
+delete p;  // What happens here?
 ```
 
 If the destructor is **not** virtual:
@@ -369,7 +369,7 @@ class MyClass final {
     // ...
 };
 
-class Derived : public MyClass { }; // Compiler error
+class Derived : public MyClass { };  // Compiler error
 ```
 
 #### 2. At the method level
@@ -384,11 +384,11 @@ public:
 
 class Derived : public Base {
 public:
-    void do_something() override final; // Cannot be overridden again
+    void do_something() override final;  // Cannot be overridden again
 };
 
 class MoreDerived : public Derived {
-    void do_something() override; // Compiler error
+    void do_something() override;  // Compiler error
 };
 ```
 
@@ -429,10 +429,10 @@ Savings s;
 Checking c;
 Trust t;
 
-do_withdraw(a, 1000); // Account::withdraw
-do_withdraw(s, 1000); // Savings::withdraw
-do_withdraw(c, 1000); // Checking::withdraw
-do_withdraw(t, 1000); // Trust::withdraw
+do_withdraw(a, 1000);  // Account::withdraw
+do_withdraw(s, 1000);  // Savings::withdraw
+do_withdraw(c, 1000);  // Checking::withdraw
+do_withdraw(t, 1000);  // Trust::withdraw
 ```
 
 You write the function once, and it works for the entire hierarchy — and for any new classes you add later.
@@ -477,9 +477,9 @@ A pure virtual function is declared with `= 0` at the end:
 ```cpp
 class Shape {
 public:
-    virtual void draw() = 0;       // pure virtual
-    virtual void rotate() = 0;     // pure virtual
-    virtual ~Shape() = default;    // virtual destructor
+    virtual void draw() = 0;     // pure virtual
+    virtual void rotate() = 0;   // pure virtual
+    virtual ~Shape() = default;  // virtual destructor
 };
 ```
 
@@ -488,8 +488,8 @@ public:
 A class with at least one pure virtual function is an **abstract class**. You cannot create an object of an abstract class:
 
 ```cpp
-Shape s;               // Compiler error: cannot instantiate abstract class
-Shape* p = new Shape(); // Compiler error
+Shape s;                 // Compiler error: cannot instantiate abstract class
+Shape* p = new Shape();  // Compiler error
 ```
 
 ### 8.4 Rules for Derived Classes
@@ -615,8 +615,8 @@ public:
 Account a;
 Dog d;
 
-std::cout << a << '\n'; // Account display
-std::cout << d << '\n'; // Woof woof
+std::cout << a << '\n';  // Account display
+std::cout << d << '\n';  // Woof woof
 ```
 
 You can also write functions that accept `IPrintable` and work with *any* printable object:
