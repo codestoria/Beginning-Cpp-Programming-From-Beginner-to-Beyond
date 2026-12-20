@@ -36,6 +36,7 @@ int main() {
     // Displays Larry, Moe, and Curly.
     for (const Mystring &s : stooges_vec)
         s.display();
+
     cout << "=== Loop 2 ==================" << endl;
     for (Mystring &s : stooges_vec)
         s = "Changed";  // copy assignment
